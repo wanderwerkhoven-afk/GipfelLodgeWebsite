@@ -275,7 +275,7 @@ data changed; `der-gipfel-lodge.html` untouched in this proof.
 Homepage booking uses the existing MyTourist booking-engine widget
 ("Kalender", stay, all room types) embedded in a new `#boeken` section in
 `index.html` (`.booking-section`/`.booking-card`/`.booking-widget` in
-`assets/css/home.css`, cache key `20261229-booking-widget2`). The widget
+`assets/css/home.css`, cache key `20261229-booking-heading-fix`). The widget
 markup is a single `<div widget="07370-78937-24081" language="nl">` plus one
 third-party script,
 `https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.js` (end of

@@ -1317,8 +1317,9 @@ a.btn:focus-visible,
    hairline card, generous whitespace. Widget-internal colours are set in
    MyTourist itself; only the container is styled here. */
 .booking-section{background:var(--color-section-taupe);color:var(--color-section-text);padding:clamp(80px,9vw,130px) 0}
-.booking-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.35fr);gap:clamp(36px,6vw,90px);align-items:start}
-.booking-heading h2{font:400 clamp(43px,5vw,68px)/1.05 var(--serif);margin:16px 0 24px}
+.booking-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr);gap:clamp(36px,5vw,72px);align-items:start}
+.booking-heading{min-width:0}
+.booking-heading h2{font:400 clamp(40px,4vw,56px)/1.08 var(--serif);margin:16px 0 24px;overflow-wrap:break-word}
 .booking-heading p{max-width:440px;color:var(--color-warm-graphite);margin:0 0 18px}
 .booking-heading .booking-note{font-size:14px}
 .booking-note a,.booking-fallback a{border-bottom:1px solid var(--color-natural-oak);padding-bottom:1px}

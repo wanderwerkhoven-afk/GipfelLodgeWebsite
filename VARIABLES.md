@@ -317,4 +317,4 @@ The desktop composition now references the broad layout rhythm of `https://gipfe
 | `https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.js` | `index.html` end of body, no `async` (async misses DOMContentLoaded init) | Third-party MyTourist widget script, homepage only (account embed still shows older `assets.mytourist.cloud/widget.js`, HTTP 521 on 2026-12-29) |
 | `https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.css` | `index.html` head | Companion widget stylesheet; without it the widget is unstyled |
 | `.booking-note`, `.booking-fallback`, `#contact` | `index.html`, `assets/css/home.css` | E-mail fallback; `#contact` anchor retained for old links |
-CSS cache key `20261229-booking-widget2`. No API token anywhere.
+CSS cache key `20261229-booking-heading-fix`. No API token anywhere.
