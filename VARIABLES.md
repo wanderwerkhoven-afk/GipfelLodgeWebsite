@@ -297,3 +297,12 @@ The desktop composition now references the broad layout rhythm of `https://gipfe
 
 ## KPI and collage placement — 2026-11-16
 `index.html` `.intro-visual-row` now holds `.intro` followed by `.kpi-band` rather than the image collage. `.lodge-collage` is now the full-width content-width section beneath the row. Desktop `@media(min-width:1024px) and (pointer:fine)` defines a 1fr/1fr text/KPI split and `.intro-visual-row .kpi-grid` as `repeat(2,minmax(0,1fr))` columns and three rows, with a taupe card background. The collage occupies up to 1220px width below. At tablet/mobile breakpoints KPIs remain two columns by three rows. CSS cache version `20261116-kpi-collage-swap`.
+
+## Homepage calm-luxury proof — 2026-12-29
+| Symbol | Location | Role |
+|---|---|---|
+| `.hero-secondary-link` | `index.html`, `assets/css/home.css` | Quiet text link beside the single primary hero CTA |
+| `.language-current` | `index.html`, `assets/css/home.css` | Static NL indicator; replaces `#languageToggle`/`#languageMenu` on homepage |
+| `.nav-calm` | `index.html`, `assets/css/home.css` | Simplified navigation with real links only (no `.nav-future`) |
+| `carouselReady`, `splashActive` | `assets/js/home.js` | Delay carousel autoplay until the splash has faded |
+| splash timings | `index.html` stripes, `assets/css/splash.css`, `assets/js/splash.js` | Fade at 1.65s, gone ~2.1s; click/tap/key skips |

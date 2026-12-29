@@ -63,9 +63,15 @@ function startCarousel(){
 }
 function goToSlide(next){show(next);startCarousel();}
 // Autoplay continues even when the cursor rests over the hero on initial load.
-document.addEventListener('visibilitychange',()=>document.hidden?stopCarousel():startCarousel());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCarousel();else if(carouselReady)startCarousel();});
 show(0);
-startCarousel();
+// Do not advance slides behind the splash: the first photo stays put until
+// the splash has faded (~2s), so visitors actually see it.
+const splashActive=Boolean(document.getElementById('splash-screen'))&&
+  !document.documentElement.classList.contains('skip-daily-splash');
+let carouselReady=!splashActive;
+if(splashActive){window.setTimeout(()=>{carouselReady=true;startCarousel();},2100);}
+else{startCarousel();}
 
 // Native pointer gestures: horizontal swipes change slides; vertical page scrolling stays native.
 if(hero&&slides.length>1){

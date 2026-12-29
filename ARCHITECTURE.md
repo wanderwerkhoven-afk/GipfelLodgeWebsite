@@ -255,3 +255,18 @@ The homepage's content keeps the same semantic sections and all existing interac
 
 ## Introductory KPI and photo collage section order — 2026-11-16
 The homepage introduction now precedes six KPI tiles in the shared desktop grid (`.intro-visual-row`), followed by the separate draggable `.lodge-collage` block. This replaces the earlier text + collage desktop split. KPI content and original collage DOM IDs/classes were retained; existing pointer/touch movement and accessibility references remain intact. Styling applies layout-only overrides, with no JS changes.
+
+## Homepage calm-luxury proof — 2026-12-29 (local, not yet published)
+Splash shortened from 5.8s + fade to ~2.1s total (`assets/js/splash.js` fade at
+1.65s, 0.45s fade in `assets/css/splash.css`, stripe/logo timings in
+`index.html`/`splash.css` overlap); click/tap/key skips it, once-per-day and
+reduced-motion behaviour unchanged. Hero carousel no longer advances behind
+the splash (`carouselReady` in `assets/js/home.js`); hero slides and gallery
+use the existing local WebP files instead of multi-MB PNGs, the hero has a
+photographic CSS fallback and a lighter overlay, one primary CTA plus a text
+link (`.hero-secondary-link`). Homepage navigation (`.nav-calm`) contains only
+real links; the language control is a static NL indicator
+(`.language-current`, no `#languageToggle`/`#languageMenu` on the homepage)
+until translations exist. Dutch labels throughout the homepage (Aanvraag,
+Voorzieningen, "Rust & luxe in de Alpen"). No booking system, prices or contact
+data changed; `der-gipfel-lodge.html` untouched in this proof.

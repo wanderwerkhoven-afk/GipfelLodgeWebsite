@@ -12,8 +12,11 @@
     dismissed=true;
     splash.classList.add('is-leaving');
     root.classList.remove('splash-playing');
-    window.setTimeout(function(){splash.remove()},900);
+    window.setTimeout(function(){splash.remove()},500);
   }
-  window.setTimeout(leave,5800);
+  // ~2s total: fade starts at 1.65s, splash is gone by ~2.1s.
+  window.setTimeout(leave,1650);
+  splash.addEventListener('click',leave);
+  window.addEventListener('keydown',leave,{once:true});
   window.addEventListener('pageshow',function(event){if(event.persisted)leave()});
 })();

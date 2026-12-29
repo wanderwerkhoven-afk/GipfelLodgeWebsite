@@ -1256,3 +1256,59 @@ a.btn:focus-visible,
 @media(prefers-reduced-motion:reduce){
   .nav-structured .nav-expand-icon{transition:none}
 }
+
+/* Homepage calm-luxury proof (2026-12-29): quieter hero, gallery, facilities
+   and reviews. Same palette, type and photography; less competing chrome. */
+/* Hero photo must always read: photographic fallback under the slides and a
+   lighter overlay than before, with text shadow carrying the contrast. */
+.hero{background:#4a4238 url("../images/pictures/winter-outside.webp") center/cover no-repeat}
+.hero .slide img{width:100%;height:100%}
+.hero:after{background:linear-gradient(180deg,rgba(var(--hero-overlay-color),.16) 0%,rgba(var(--hero-overlay-color),.22) 55%,rgba(var(--hero-overlay-color),.38) 100%)}
+.hero .hero-content h1,.hero .hero-subtitle,.hero .hero-content p.lead{text-shadow:0 2px 18px rgba(30,28,24,.35)}
+.hero .hero-content .actions{gap:26px}
+.hero-secondary-link{color:#fff;font:600 11px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.65);padding-bottom:5px}
+.hero-secondary-link:hover{border-bottom-color:#fff}
+.hero-secondary-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.hero-dots{bottom:20px;opacity:.75}
+.hero-dot{padding:10px 3px;min-width:18px;min-height:26px}
+.hero-dot::after{width:6px;height:6px}
+/* Static language indicator: only NL exists, so no menu of unavailable tongues. */
+.language-current{display:inline-flex;align-items:center;gap:7px;color:inherit}
+.topbar.is-scrolled .language-current{color:var(--color-stone-charcoal)}
+/* Simplified navigation: real links only, generous line spacing. */
+.nav-calm .nav-group-single{padding:9px 0}
+.nav-calm .nav-primary-link{font-size:clamp(24px,2.4vw,29px)}
+/* Gallery captions: small quiet labels instead of heavy black bars. */
+.gallery-section .gallery--mosaic .gallery-trigger span{
+  padding:34px 16px 12px;background:linear-gradient(transparent,rgba(38,34,28,.42));
+  font:600 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+}
+.gallery-section .gallery--mosaic .photo:hover img{transform:scale(1.03)}
+/* Facilities: editorial rows with a hairline, no filled cards. */
+.facility-card{background:transparent;border-top:1px solid var(--color-travertine);min-height:0;padding:20px 4px 8px}
+.facility-card svg{width:22px;height:22px;margin-bottom:13px}
+.facility-card strong{font-size:clamp(23px,2vw,29px)}
+@media(max-width:560px){
+  .facilities-highlights .facility-card{background:transparent;border-radius:0;padding:16px 2px 6px;min-height:0}
+  .facilities-highlights .facility-card strong{font-size:clamp(19px,5.2vw,22px)}
+}
+/* Reviews: pale cards, smaller stars, text-link action. Content unchanged. */
+.review-card{background:#FBF9F4;border:1px solid var(--color-travertine);border-left:1px solid var(--color-travertine)}
+.reviews-score-stars,.review-card-stars,.review-dialog-stars{width:92px;height:17px;background-size:18.4px 17px}
+.review-open-btn,.review-open-btn:hover{
+  background:transparent;color:var(--reviews-text);clip-path:none;-webkit-clip-path:none;
+  min-height:0;padding:4px 0;border-bottom:1px solid var(--reviews-accent);
+  font-size:11px;letter-spacing:.09em;transform:none;
+}
+.reviews-arrow{border-radius:50%;width:38px;height:38px;font-size:21px}
+/* Lining figures so 135 / 5,0 do not read as old-style numerals. */
+.kpi-item strong,.reviews-score strong{font-feature-settings:"lnum" 1}
+/* Footer now has contact + three link columns. */
+.footer-columns{grid-template-columns:1.65fr repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.footer-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px){
+  .topbar .topbar-book{font-size:9.5px;padding:8px 11px;letter-spacing:.07em}
+  .hero .hero-content .actions{flex-direction:column;gap:18px}
+}
+.footer-brand,.footer-top-email{text-decoration:none}
+.footer .footer-brand,.footer .footer-top-email{text-decoration:none}
