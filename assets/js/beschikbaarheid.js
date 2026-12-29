@@ -27,7 +27,7 @@ const MOCK_BOOKING_FLOW = {
       rates: [
         {
           id: 1,
-          name: "Long-Stay",
+          name: "",
           rate_available: true,
           total_price: 6594.50,
           reasons: [],
@@ -36,33 +36,12 @@ const MOCK_BOOKING_FLOW = {
             { description: "Eindschoonmaak", amount: 260.00 },
             { description: "Linnengoed", amount: 150.00 },
             { description: "Administratiekosten", amount: 25.00 },
-            { description: "Long-Stay korting 10%", amount: -300.50 }
+            { description: "Verblijfskorting 10%", amount: -300.50 }
           ]
-        },
-        {
-          id: 2,
-          name: "Short-Stay",
-          rate_available: false,
-          total_price: 0,
-          reasons: ["maxstay"]
-        },
-        {
-          id: 3,
-          name: "Mid-Stay",
-          rate_available: false,
-          total_price: 0,
-          reasons: ["maxstay"]
         }
       ]
     }
   ]
-};
-
-const REASON_LABELS = {
-  closedonarrival: "Aankomst is op deze dag niet mogelijk voor dit arrangement.",
-  closedondeparture: "Vertrek is op deze dag niet mogelijk voor dit arrangement.",
-  minstay: "Een minimale verblijfsduur is van toepassing op dit arrangement.",
-  maxstay: "Een maximale verblijfsduur is van toepassing op dit arrangement."
 };
 
 const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
@@ -73,8 +52,7 @@ function parseDate(iso) {
   return new Date(y, m - 1, d);
 }
 
-/* Shared persons state: the date-card stepper and the rate pill-stepper
-   stay in sync, like one selection. */
+/* Persons state for the single date-card stepper. */
 const personsState = {
   value: MOCK_BOOKING_FLOW.stay.persons,
   max: MOCK_BOOKING_FLOW.stay.max_persons,
@@ -102,42 +80,15 @@ function renderStay(flow) {
   document.getElementById("stayDeparture").textContent = dateLong.format(parseDate(flow.stay.departure));
 }
 
-function personIcon() {
-  const span = document.createElement("span");
-  span.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
-  return span.firstChild;
-}
-
 function renderAvailableRate(rate, container) {
   const choose = document.createElement("div");
   choose.className = "rate-choose";
-
-  const stepper = document.createElement("div");
-  stepper.className = "rate-stepper";
-  stepper.setAttribute("role", "group");
-  stepper.setAttribute("aria-label", "Kies aantal personen");
-  const minus = document.createElement("button");
-  minus.type = "button";
-  minus.innerHTML = "&minus;";
-  minus.setAttribute("aria-label", "Eén persoon minder");
-  const output = document.createElement("output");
-  output.setAttribute("aria-live", "polite");
-  const plus = document.createElement("button");
-  plus.type = "button";
-  plus.textContent = "+";
-  plus.setAttribute("aria-label", "Eén persoon meer");
-  stepper.append(personIcon(), minus, output, plus);
-  bindStepper(minus, plus, output);
-
-  const label = document.createElement("span");
-  label.className = "rate-choose-label";
-  label.textContent = "Kies aantal";
 
   const status = document.createElement("span");
   status.className = "rate-status";
   status.innerHTML = "&#10003; beschikbaar";
 
-  choose.append(stepper, label, status);
+  choose.append(status);
   container.append(choose);
 
   const divider = document.createElement("hr");
@@ -217,42 +168,12 @@ function renderAvailableRate(rate, container) {
   container.append(button, statusMsg);
 }
 
-function renderUnavailableRate(rate, container) {
-  const row = document.createElement("div");
-  row.className = "rate-unavailable";
-  const name = document.createElement("span");
-  name.className = "rate-unavailable-name";
-  name.textContent = rate.name;
-  const toggle = document.createElement("button");
-  toggle.type = "button";
-  toggle.className = "rate-unavailable-toggle";
-  toggle.setAttribute("aria-expanded", "false");
-  toggle.innerHTML = 'Niet beschikbaar <span class="reason-mark" aria-hidden="true">?</span>';
-  row.append(name, toggle);
-  container.append(row);
-
-  if (rate.reasons && rate.reasons.length) {
-    const reason = document.createElement("p");
-    reason.className = "rate-reason";
-    reason.hidden = true;
-    reason.textContent = rate.reasons.map((r) => REASON_LABELS[r] || r).join(" ");
-    toggle.addEventListener("click", () => {
-      const open = reason.hidden;
-      reason.hidden = !open;
-      toggle.setAttribute("aria-expanded", String(open));
-    });
-    container.append(reason);
-  }
-}
-
 function renderRates(flow) {
   const roomtype = flow.availability[0];
   const container = document.getElementById("rates");
   container.innerHTML = "";
-  roomtype.rates.forEach((rate) => {
-    if (rate.rate_available) renderAvailableRate(rate, container);
-    else renderUnavailableRate(rate, container);
-  });
+  const rate = roomtype.rates.find((r) => r.rate_available);
+  if (rate) renderAvailableRate(rate, container);
 }
 
 /* Meer informatie modal with photo carousel */
