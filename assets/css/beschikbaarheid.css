@@ -17,10 +17,18 @@ body.availability-page :focus-visible{outline:3px solid var(--oak);outline-offse
 /* Header: small logo left, step circles right */
 .flow-header{display:flex;align-items:center;justify-content:space-between;gap:20px;
   padding:14px clamp(18px,4vw,36px);background:var(--ivory);border-bottom:1px solid var(--travertine)}
-.flow-logo{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-decoration:none;color:var(--oak);line-height:1.15}
-.flow-logo-mountains{margin-bottom:2px}
-.flow-logo-name{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.22em;color:var(--charcoal)}
-.flow-logo-place{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--graphite)}
+/* Official topbar logo, identical markup/asset to index.html and
+   boeken.html: stacked GIPFEL / LODGE beside logo-Topbar.png,
+   gold on ivory (same filter as the scrolled homepage topbar). */
+.flow-logo{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;
+  grid-template-areas:"gipfel icon" "lodge icon";align-items:center;
+  column-gap:12px;row-gap:2px;text-decoration:none}
+.flow-logo .logo-text-part{font-family:var(--serif);font-size:.95rem;font-weight:600;
+  letter-spacing:.12em;color:var(--oak);text-transform:uppercase;line-height:1}
+.flow-logo .logo-text-part.left{grid-area:gipfel;justify-self:end;text-align:right}
+.flow-logo .logo-text-part.right{grid-area:lodge;justify-self:end;text-align:right}
+.flow-logo img{grid-area:icon;height:44px;width:auto;max-width:72px;object-fit:contain;flex-shrink:0;
+  filter:brightness(0) saturate(100%) invert(61%) sepia(13%) saturate(996%) hue-rotate(347deg) brightness(91%) contrast(87%)}
 .booking-steps{display:flex;align-items:center;list-style:none;margin:0;padding:0}
 .booking-steps li{display:flex;align-items:center}
 .booking-steps .step-dot{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
@@ -131,8 +139,9 @@ body.availability-page :focus-visible{outline:3px solid var(--oak);outline-offse
 .amenities li::before{content:"\2713  ";color:var(--olive);font-weight:700}
 
 @media(max-width:430px){
-  .flow-logo-name{font-size:14px;letter-spacing:.16em;white-space:nowrap}
-  .flow-logo-place{font-size:9px;white-space:nowrap}
+  .flow-logo{column-gap:9px}
+  .flow-logo .logo-text-part{font-size:.85rem;letter-spacing:.1em;white-space:nowrap}
+  .flow-logo img{height:38px}
   .booking-steps .step-line{width:20px}
   .lodge-features{grid-template-columns:1fr 1fr;gap:12px 14px}
   .lodge-features li{font-size:13.5px;gap:8px}
