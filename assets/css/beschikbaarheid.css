@@ -1,0 +1,143 @@
+/* Beschikbaarheid proof (2026-12-29): same layout as the MyTourist
+   availability page (narrow centred column, header with steps, date
+   card, accommodation card with cream rate block), in Gipfel Lodge
+   style. Mock data in MyTourist API shape; not linked from the site. */
+:root{
+  --charcoal:#383936; --limestone:#F2EFE8; --ivory:#FBF9F4; --oak:#A88B6B;
+  --travertine:#D7CABB; --graphite:#65615B; --olive:#68705A; --olive-dark:#525A45;
+  --grey-unavailable:#8A8174; --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:Inter,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body.availability-page{margin:0;background:var(--limestone);color:var(--charcoal);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font-family:inherit;cursor:pointer}
+body.availability-page :focus-visible{outline:3px solid var(--oak);outline-offset:3px}
+
+/* Header: small logo left, step circles right */
+.flow-header{display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:14px clamp(18px,4vw,36px);background:var(--ivory);border-bottom:1px solid var(--travertine)}
+.flow-logo{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-decoration:none;color:var(--oak);line-height:1.15}
+.flow-logo-mountains{margin-bottom:2px}
+.flow-logo-name{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.22em;color:var(--charcoal)}
+.flow-logo-place{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--graphite)}
+.booking-steps{display:flex;align-items:center;list-style:none;margin:0;padding:0}
+.booking-steps li{display:flex;align-items:center}
+.booking-steps .step-dot{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+  border:1.5px solid var(--travertine);background:#fff;color:var(--graphite);font-size:14px;font-weight:600;flex:none}
+.booking-steps li.is-done .step-dot{background:var(--olive);border-color:var(--olive);color:#fff}
+.booking-steps li.is-current .step-dot{background:var(--charcoal);border-color:var(--charcoal);color:var(--limestone)}
+.booking-steps .step-line{width:clamp(26px,6vw,52px);height:1.5px;background:var(--travertine);margin:0 6px}
+
+/* Narrow centred column, same on desktop and mobile */
+.flow-main{width:min(94%,620px);margin:0 auto;padding:clamp(20px,4vw,34px) 0 10px;display:grid;gap:clamp(16px,3vw,24px)}
+.flow-card{background:#fff;border:1px solid var(--travertine);border-radius:26px;box-shadow:0 14px 40px rgba(56,57,54,.06)}
+
+/* Date / persons card */
+.stay-card{padding:clamp(20px,4vw,28px)}
+.stay-dates{display:grid;grid-template-columns:1fr 1fr}
+.stay-date{padding-right:18px}
+.stay-date + .stay-date{border-left:1px solid var(--travertine);padding-left:clamp(18px,4vw,28px);padding-right:0}
+.stay-label{display:block;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--graphite);margin-bottom:7px}
+.stay-value{display:block;font-size:clamp(16px,3.4vw,19px);font-weight:700;color:var(--charcoal)}
+.stay-persons{border-top:1px solid var(--travertine);margin-top:20px;padding-top:18px;text-align:center}
+.stay-persons .stay-label{margin-bottom:12px}
+.person-stepper{display:flex;align-items:center;justify-content:center;gap:26px}
+.person-stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--travertine);background:#fff;
+  color:var(--charcoal);font-size:22px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:border-color .25s,background .25s}
+.person-stepper button:hover:not(:disabled){border-color:var(--oak);background:var(--limestone)}
+.person-stepper button:disabled{opacity:.35;cursor:default}
+.person-stepper output{font-size:20px;font-weight:700;min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* Accommodation card */
+.lodge-card{overflow:hidden}
+.lodge-photo{position:relative}
+.lodge-photo img{display:block;width:100%;height:clamp(240px,52vw,360px);object-fit:cover}
+.more-info-pill{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--charcoal);
+  border:1px solid var(--travertine);border-radius:999px;padding:11px 22px;font-size:14px;font-weight:600;
+  box-shadow:0 10px 26px rgba(56,57,54,.18);white-space:nowrap;transition:background .25s}
+.more-info-pill:hover{background:var(--limestone)}
+.more-info-pill svg{color:var(--oak)}
+.lodge-body{padding:clamp(22px,4.5vw,32px)}
+.lodge-body h2{font:500 clamp(32px,6vw,42px)/1.12 var(--serif);margin:0 0 12px;color:var(--charcoal)}
+.lodge-description{margin:0;color:var(--graphite);line-height:1.75;font-size:15px}
+.read-more{background:none;border:0;padding:0;font-size:15px;font-weight:700;color:var(--olive-dark);text-decoration:underline;text-underline-offset:3px}
+.read-more:hover{color:var(--charcoal)}
+.lodge-features{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;list-style:none;margin:22px 0 0;padding:0}
+.lodge-features li{display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--charcoal)}
+.lodge-features svg{color:var(--olive);flex:none}
+
+/* Cream rate block inside the card */
+.rates{margin-top:26px;background:var(--limestone);border:1px solid var(--travertine);border-radius:20px;padding:clamp(18px,4vw,26px)}
+.rate-choose{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rate-stepper{display:inline-flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--travertine);border-radius:999px;padding:7px 16px 7px 14px}
+.rate-stepper svg{color:var(--oak)}
+.rate-stepper button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--charcoal);
+  font-size:19px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.rate-stepper button:hover:not(:disabled){background:var(--limestone)}
+.rate-stepper button:disabled{opacity:.35;cursor:default}
+.rate-stepper output{font-size:16px;font-weight:700;min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.rate-choose-label{font-size:14px;color:var(--graphite)}
+.rate-status{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--olive-dark)}
+.rate-divider{border:0;border-top:1px solid var(--travertine);margin:20px 0}
+.rate-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px 0;font-size:15px;color:var(--graphite)}
+.rate-row .rate-amount{font-size:19px;font-weight:700;color:var(--charcoal);font-variant-numeric:tabular-nums}
+.price-info-button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--oak);background:transparent;color:var(--oak);
+  font-family:var(--serif);font-style:italic;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.price-info-button:hover{background:#fff}
+.price-lines{background:#fff;border:1px solid var(--travertine);border-radius:14px;padding:8px 18px;margin:12px 0 4px;box-shadow:0 12px 30px rgba(56,57,54,.08)}
+.price-lines ul{list-style:none;margin:0;padding:0}
+.price-lines li{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid rgba(215,202,187,.55);font-size:14px;color:var(--graphite)}
+.price-lines li:last-child{border-bottom:0}
+.price-lines li span:last-child{color:var(--charcoal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-lines li.is-discount span:last-child{color:var(--olive-dark)}
+.price-lines li.is-total{font-weight:700;color:var(--charcoal);border-top:1px solid var(--travertine)}
+.rate-book-button{display:block;width:100%;border:0;border-radius:999px;background:var(--charcoal);color:var(--limestone);
+  padding:17px 28px;margin-top:18px;font-size:16px;font-weight:700;transition:background .3s}
+.rate-book-button:hover{background:var(--olive-dark)}
+.rate-book-status{margin:14px 0 0;font-size:14px;color:var(--graphite);text-align:center}
+.rate-unavailable{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0 2px}
+.rate-unavailable + .rate-unavailable{border-top:1px solid rgba(215,202,187,.7);margin-top:14px}
+.rate-unavailable-name{font-size:16px;font-weight:600;color:var(--charcoal)}
+.rate-unavailable-toggle{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;
+  font-size:14px;font-weight:600;color:var(--grey-unavailable)}
+.rate-unavailable-toggle .reason-mark{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+  border-radius:50%;border:1.5px solid var(--grey-unavailable);font-size:12px}
+.rate-reason{margin:6px 0 4px;font-size:14px;color:var(--graphite)}
+.rate-reason::before{content:"\2022  "}
+
+.flow-footer{text-align:center;font-size:12.5px;letter-spacing:.06em;color:var(--graphite);padding:26px 16px 34px}
+
+/* Meer informatie modal */
+.info-modal{position:fixed;inset:0;z-index:50;background:rgba(56,57,54,.45);overflow-y:auto;padding:clamp(10px,3vw,32px)}
+.info-modal[hidden]{display:none}
+.info-modal-panel{position:relative;max-width:680px;margin:0 auto;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(56,57,54,.3)}
+.info-close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--travertine);
+  background:#fff;color:var(--charcoal);font-size:24px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.info-carousel{position:relative}
+.info-carousel img{display:block;width:100%;height:clamp(240px,52vw,380px);object-fit:cover}
+.carousel-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--travertine);
+  background:rgba(255,255,255,.92);color:var(--charcoal);font-size:26px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.carousel-nav.is-prev{left:14px}.carousel-nav.is-next{right:14px}
+.carousel-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+.carousel-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}
+.carousel-dots span.is-active{background:#fff}
+.info-body{padding:clamp(22px,4.5vw,34px)}
+.info-body h2{font:500 clamp(30px,6vw,40px)/1.12 var(--serif);margin:0 0 14px}
+.info-body h3{font:500 26px/1.2 var(--serif);margin:28px 0 12px}
+.info-body p{color:var(--graphite);line-height:1.75;font-size:15px;margin:16px 0 0}
+.amenities{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;list-style:none;margin:0;padding:0;font-size:14.5px}
+.amenities li::before{content:"\2713  ";color:var(--olive);font-weight:700}
+
+@media(max-width:430px){
+  .flow-logo-name{font-size:14px;letter-spacing:.16em;white-space:nowrap}
+  .flow-logo-place{font-size:9px;white-space:nowrap}
+  .booking-steps .step-line{width:20px}
+  .lodge-features{grid-template-columns:1fr 1fr;gap:12px 14px}
+  .lodge-features li{font-size:13.5px;gap:8px}
+  .amenities{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .person-stepper button,.rate-book-button,.more-info-pill{transition:none}
+}
