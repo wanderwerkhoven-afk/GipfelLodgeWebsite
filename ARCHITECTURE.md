@@ -272,14 +272,20 @@ Voorzieningen, "Rust & luxe in de Alpen"). No booking system, prices or contact
 data changed; `der-gipfel-lodge.html` untouched in this proof.
 
 ## MyTourist booking widget — 2026-12-29 (local proof, not published)
-Homepage booking uses the existing MyTourist booking-engine widget
-("Kalender", stay, all room types) embedded in a new `#boeken` section in
-`index.html` (`.booking-section`/`.booking-card`/`.booking-widget` in
-`assets/css/home.css`, cache key `20261229-booking-heading-fix`). The widget
+Booking uses the existing MyTourist booking-engine widget
+("Kalender", stay, all room types) on its own page, `boeken.html`
+(owner request 2026-12-29; local proof, not published), in a quiet
+`.booking-section`/`.booking-card`/`.booking-widget` layout
+(`assets/css/home.css`, cache key `20261229-booking-page`). The homepage
+no longer loads the widget: after the reviews it keeps only a compact
+`.booking-cta-section` linking to `boeken.html`, so the homepage stays
+calmer and lighter. `boeken.html` reuses the homepage topbar/footer (solid
+`is-scrolled` topbar, Boeken marked `aria-current="page"`, no splash) and
+links back to `index.html` anchors. The widget
 markup is a single `<div widget="07370-78937-24081" language="nl">` plus one
 third-party script,
 `https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.js` (end of
-body, homepage only; **not** `async` — with `async` the script can miss
+body, `boeken.html` only; **not** `async` — with `async` the script can miss
 `DOMContentLoaded` and never initialise, verified locally 2026-12-29) plus
 its companion stylesheet
 `https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.css` in the
@@ -291,9 +297,10 @@ public booking-engine page currently shows and was reachable (HTTP 200)
 that day, and the Dutch calendar rendered locally with it. This is an external dependency: MyTourist serves the
 calendar/availability/prices and the booking flow; no API token or secret is
 in the static site, and no availability or price is fabricated locally.
-Hero/topbar/menu/footer booking CTAs now link to `#boeken`; e-mail remains as
-fallback (`.booking-fallback`, `#contact` anchor retained there, plus a
-`<noscript>` message). Widget-internal colours are configured in MyTourist,
+Hero/topbar/menu/footer booking CTAs link to `boeken.html` (no `#boeken`
+anchor remains); e-mail remains as fallback (`.booking-fallback` on
+`boeken.html`, `#contact` retained on both pages, plus a `<noscript>`
+message). Widget-internal colours are configured in MyTourist,
 not overridden with fragile site CSS. Open: payment provider (Mollie/Stripe)
 appears not yet activated in MyTourist while direct payment is required —
 confirm before guests can complete a paid booking.
