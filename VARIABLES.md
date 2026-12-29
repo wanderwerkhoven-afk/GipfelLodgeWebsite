@@ -310,11 +310,12 @@ The desktop composition now references the broad layout rhythm of `https://gipfe
 ## MyTourist booking widget — 2026-12-29
 | Symbol | Location | Role |
 |---|---|---|
-| `#boeken`, `#bookingTitle` | `index.html` | Booking section anchor + heading |
-| `.booking-section`, `.booking-layout`, `.booking-heading` | `index.html`, `assets/css/home.css` | Editorial two-column booking section |
-| `.booking-card`, `.booking-widget`, `#bookingWidget` | `index.html`, `assets/css/home.css` | Hairline card containing the widget |
-| `<div widget="07370-78937-24081" language="nl">` | `index.html` | Existing MyTourist "Kalender" widget (stay, all room types) |
-| `https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.js` | `index.html` end of body, no `async` (async misses DOMContentLoaded init) | Third-party MyTourist widget script, homepage only (account embed still shows older `assets.mytourist.cloud/widget.js`, HTTP 521 on 2026-12-29) |
-| `https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.css` | `index.html` head | Companion widget stylesheet; without it the widget is unstyled |
-| `.booking-note`, `.booking-fallback`, `#contact` | `index.html`, `assets/css/home.css` | E-mail fallback; `#contact` anchor retained for old links |
-CSS cache key `20261229-booking-heading-fix`. No API token anywhere.
+| `boeken.html`, `#bookingTitle` | `boeken.html` | Separate booking page + heading (homepage CTA links here) |
+| `.booking-section`, `.booking-layout`, `.booking-heading` | `boeken.html`, `assets/css/home.css` | Editorial two-column booking section |
+| `.booking-cta-section`, `.booking-cta-button` | `index.html`, `assets/css/home.css` | Compact homepage CTA to `boeken.html` (no widget on homepage) |
+| `.booking-card`, `.booking-widget`, `#bookingWidget` | `boeken.html`, `assets/css/home.css` | Hairline card containing the widget |
+| `<div widget="07370-78937-24081" language="nl">` | `boeken.html` | Existing MyTourist "Kalender" widget (stay, all room types) |
+| `https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.js` | `boeken.html` end of body, no `async` (async misses DOMContentLoaded init) | Third-party MyTourist widget script, booking page only (account embed still shows older `assets.mytourist.cloud/widget.js`, HTTP 521 on 2026-12-29) |
+| `https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.css` | `boeken.html` head | Companion widget stylesheet; without it the widget is unstyled |
+| `.booking-note`, `.booking-fallback`, `#contact` | `index.html` + `boeken.html`, `assets/css/home.css` | E-mail fallback; `#contact` anchor retained for old links |
+CSS cache key `20261229-booking-page`. No API token anywhere.
