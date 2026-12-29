@@ -1391,3 +1391,92 @@ a.btn.booking-cta-button:focus-visible{outline:2px solid var(--color-natural-oak
       url('../images/pictures/readingcorner.webp') 32% 0/240% auto no-repeat #2A2B27;
   }
 }
+
+/* Booking page section-to-footer transition (2026-12-29).
+   Desktop: no fade — the reading-corner photo runs full-bleed to the
+   bottom of the section and meets the mountain divider directly, with
+   only the charcoal readability gradient over it. The crème sky of the
+   divider then reads as the homepage divider, not a loose strip.
+   Mobile (below): approved crème fade, unchanged.
+   Scoped to this page only; homepage unchanged. */
+body.booking-page{background:var(--color-section-ivory)}
+.booking-page-section{
+  background:
+    linear-gradient(90deg,rgba(34,35,32,.80) 0%,rgba(34,35,32,.62) 44%,rgba(34,35,32,.36) 100%),
+    linear-gradient(0deg,rgba(34,35,32,.30) 0%,rgba(34,35,32,0) 52%),
+    url('../images/pictures/readingcorner.webp') 38% 58%/cover no-repeat var(--color-section-ivory);
+  padding-bottom:clamp(56px,5vw,72px);
+}
+body.booking-page .footer-wood-region .footer-mountain-edge::before{background-color:var(--color-section-ivory)}
+@media(max-width:900px){
+  /* Photo is 240% wide (~624px tall at 390px): fade it fully into crème
+     across its bottom edge so no photo line shows beside the card, then
+     the card continues calmly over crème to the divider. */
+  .booking-page-section{
+    background:
+      linear-gradient(180deg,rgba(242,239,232,0) 320px,rgba(242,239,232,.30) 460px,rgba(242,239,232,.68) 550px,rgba(242,239,232,.94) 610px,#F2EFE8 660px,#F2EFE8 100%),
+      linear-gradient(180deg,rgba(34,35,32,.66) 0%,rgba(34,35,32,.50) 480px,rgba(34,35,32,0) 660px),
+      url('../images/pictures/readingcorner.webp') 32% 0/240% auto no-repeat var(--color-section-ivory);
+    padding-bottom:88px;
+  }
+}
+
+/* Booking photo flows into the footer edge (2026-12-29, desktop):
+   the footer region is pulled up over the bottom of the photo section,
+   the divider sky becomes transparent and the wood is painted only
+   inside the mountain silhouette, so the reading-corner photo stays
+   visible between/behind the peaks with no crème strip or seam.
+   Mobile keeps the approved crème fade (rules above untouched). */
+@media(min-width:901px){
+  .booking-page-section{
+    /* Room for the divider (100vw * 245/2172, minus its -8px overlap)
+       plus a calm gap, so the peaks never touch the card. */
+    padding-bottom:calc(11.28vw + 56px);
+  }
+  body.booking-page .footer-wood-region{
+    background:transparent;
+    margin-top:calc(-11.28vw + 8px);
+    position:relative;
+    z-index:2;
+  }
+  /* Sky transparent: no ivory layer over the photo. */
+  body.booking-page .footer-wood-region .footer-mountain-edge::before{
+    content:none;
+    display:none;
+  }
+  /* Wood only inside the silhouette. Same texture scale/offset as the
+     footer below, so the grain continues across the join. */
+  body.booking-page .footer-wood-region .footer-mountain-edge::after{
+    content:"";
+    display:block;
+    position:absolute;
+    inset:0;
+    background-color:#36271c;
+    background-image:
+      linear-gradient(rgba(31,22,16,.62),rgba(31,22,16,.70)),
+      var(--footer-wood);
+    background-size:100% 100%,auto 820px;
+    background-position:center top,center top;
+    background-repeat:no-repeat,repeat-x;
+    -webkit-mask-image:url("../images/dividers/footer-mountain-silhouette.png");
+    -webkit-mask-repeat:no-repeat;
+    -webkit-mask-position:center bottom;
+    -webkit-mask-size:100% 100%;
+    mask-image:url("../images/dividers/footer-mountain-silhouette.png");
+    mask-repeat:no-repeat;
+    mask-position:center bottom;
+    mask-size:100% 100%;
+    mask-mode:alpha;
+    pointer-events:none;
+  }
+  body.booking-page .footer-wood-region .footer{
+    background-color:#36271c;
+    background-image:
+      linear-gradient(rgba(31,22,16,.62),rgba(31,22,16,.70)),
+      var(--footer-wood);
+    background-size:100% 100%,auto 820px;
+    /* Offset by the divider height so planks/grain align with ::after. */
+    background-position:center top,center calc(-11.28vw + 8px);
+    background-repeat:no-repeat,repeat-x;
+  }
+}
