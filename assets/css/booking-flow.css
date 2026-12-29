@@ -1,0 +1,146 @@
+/* Booking flow steps 3 + thank-you proof (2026-12-29). Loaded after
+   beschikbaarheid.css, which supplies the palette, official logo
+   header, step circles and faceted site buttons. Mock only: no real
+   booking, payment or submission. */
+body.availability-page.booking-flow-page .flow-main{width:min(94%,680px)}
+.flow-title{font:500 clamp(34px,6vw,46px)/1.12 var(--serif);margin:2px 0 0;color:var(--charcoal)}
+.flow-intro{margin:0;color:var(--graphite);line-height:1.75;font-size:15px}
+.date-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:18px clamp(20px,4vw,28px)}
+.date-bar .dates{font-size:16.5px;font-weight:700;color:var(--charcoal)}
+.date-bar .dates .arrow{color:var(--oak);margin:0 6px}
+.date-bar .meta{font-size:13.5px;color:var(--graphite)}
+
+.booking-grid{display:grid;gap:22px}
+.booking-form{display:grid;gap:22px}
+
+/* Form sections */
+.form-card{padding:clamp(22px,4.5vw,32px)}
+.form-card h2{font:500 clamp(26px,4.5vw,32px)/1.15 var(--serif);margin:0 0 6px;color:var(--charcoal)}
+.form-card .section-note{margin:0 0 20px;color:var(--graphite);font-size:14px;line-height:1.7}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.field{display:grid;gap:7px}
+.field.is-wide{grid-column:1/-1}
+.field label,.field .field-label{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--graphite)}
+.field label .optional{letter-spacing:.04em;text-transform:none;font-weight:500}
+.field input,.field select,.field textarea{width:100%;font:400 15px var(--sans);color:var(--charcoal);
+  background:var(--ivory);border:1px solid var(--travertine);border-radius:8px;padding:13px 15px;appearance:none}
+.field textarea{min-height:96px;resize:vertical;line-height:1.6}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23A88B6B' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 15px center;padding-right:38px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--oak);outline-offset:1px;border-color:var(--oak)}
+.field.is-invalid input,.field.is-invalid select,.field.is-invalid textarea{border-color:#B4553F;background:#FDF3F0}
+.field-error{display:none;font-size:13px;color:#9C4230}
+.field.is-invalid .field-error{display:block}
+
+/* Date of birth rows */
+.dob-row{display:grid;grid-template-columns:auto 1fr 1fr 1.2fr;gap:12px;align-items:end;padding:14px 0;border-top:1px solid var(--travertine)}
+.dob-row:first-of-type{border-top:0;padding-top:2px}
+.dob-guest{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;color:var(--charcoal);padding-bottom:13px;white-space:nowrap}
+.dob-guest svg{color:var(--olive);flex:none}
+
+/* Payment choice */
+.pay-options{display:grid;gap:12px}
+.pay-option{display:flex;align-items:center;gap:14px;border:1px solid var(--travertine);border-radius:8px;
+  background:var(--ivory);padding:16px 18px;cursor:pointer;transition:border-color .2s,background .2s}
+.pay-option:hover{border-color:var(--oak)}
+.pay-option:has(input:checked){border-color:var(--olive);background:#fff;box-shadow:0 10px 26px rgba(56,57,54,.07)}
+.pay-option input{width:20px;height:20px;accent-color:var(--olive);flex:none;margin:0}
+.pay-option .pay-name{font-size:15.5px;font-weight:600;color:var(--charcoal)}
+.pay-option .pay-note{display:block;font-size:13px;color:var(--graphite);margin-top:2px}
+/* Identical badges for every payment option. Creditcard stacks
+   Mastercard as the main mark with a small Visa logo underneath. */
+.pay-badge{margin-left:auto;flex:none;display:flex;align-items:center;justify-content:center;
+  width:100px;height:46px;box-sizing:border-box;
+  border:1px solid var(--travertine);border-radius:6px;background:#fff}
+.pay-badge--stack{flex-direction:column;gap:1px;padding:3px 6px}
+.pay-logo{display:block;height:28px;width:auto;max-width:88px;object-fit:contain}
+.pay-logo--mastercard{height:25px;max-width:76px}
+.pay-logo--visa-small{height:11px;max-width:42px}
+.pay-secure{display:flex;gap:9px;align-items:flex-start;margin:18px 0 0;font-size:13.5px;color:var(--graphite);line-height:1.65}
+.pay-secure svg{color:var(--olive);flex:none;margin-top:2px}
+
+/* Terms + submit */
+.terms{display:flex;gap:13px;align-items:flex-start;font-size:14px;line-height:1.7;color:var(--graphite);cursor:pointer}
+.terms input{width:20px;height:20px;accent-color:var(--olive);flex:none;margin:2px 0 0}
+.terms a{color:var(--oak);font-weight:600;text-underline-offset:3px}
+.terms-wrap.is-invalid .terms{color:#9C4230}
+.terms-wrap .field-error{margin-top:8px}
+.terms-wrap.is-invalid .field-error{display:block}
+.submit-button{margin-top:22px;display:flex;align-items:center;justify-content:center;width:100%;text-decoration:none;
+  background:var(--charcoal);color:var(--limestone);border:0;padding:16px 34px;min-height:56px;
+  text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:600;
+  -webkit-clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,28px 100%,0 50%);
+  clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,28px 100%,0 50%);
+  transition:background-color 200ms ease,color 200ms ease,transform 200ms ease}
+.submit-button:hover{background:var(--oak);color:var(--charcoal);transform:translateY(-2px)}
+.submit-button:focus-visible{-webkit-clip-path:none;clip-path:none;border-radius:3px;outline:3px solid var(--oak);outline-offset:4px}
+.submit-button.is-secondary{background:var(--travertine);color:var(--charcoal)}
+.submit-button.is-secondary:hover{background:var(--oak)}
+.form-error-summary{margin:18px 0 0;display:none;border:1px solid #E3B7AB;background:#FDF3F0;border-radius:8px;
+  padding:14px 18px;font-size:14px;color:#9C4230;line-height:1.6}
+.form-error-summary.is-visible{display:block}
+.mobile-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  border-top:1px solid var(--travertine);padding-top:16px;font-size:15px;color:var(--graphite)}
+.mobile-total strong{font-size:21px;color:var(--charcoal);font-variant-numeric:tabular-nums}
+
+/* Summary card */
+.summary-card{overflow:hidden}
+.summary-photo{display:block;width:100%;height:190px;object-fit:cover}
+.summary-body{padding:24px clamp(20px,4vw,28px) 26px}
+.summary-body h2{font:500 28px/1.15 var(--serif);margin:0 0 6px;color:var(--charcoal)}
+.summary-dates{font-size:14px;color:var(--graphite);line-height:1.65;margin:0 0 18px}
+.summary-lines{list-style:none;margin:0;padding:0;border-top:1px solid var(--travertine)}
+.summary-lines li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;
+  border-bottom:1px solid rgba(215,202,187,.55);font-size:14.5px;color:var(--graphite)}
+.summary-lines li span:last-child{color:var(--charcoal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.summary-lines li.is-total{font-weight:700;color:var(--charcoal);font-size:16px}
+.summary-lines li.is-due{border-bottom:0;padding-bottom:2px}
+.summary-lines li.is-due span:last-child{font-weight:700;color:var(--olive-dark)}
+.summary-note{margin:10px 0 0;font-size:13px;color:var(--graphite);line-height:1.65}
+.summary-details summary{cursor:pointer;font-size:11px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--oak);padding:6px 0 12px;list-style:none}
+.summary-details summary::-webkit-details-marker{display:none}
+.summary-details summary::after{content:" +"}
+.summary-details[open] summary::after{content:" \2212"}
+
+/* Thank-you page */
+.thanks-card{overflow:hidden;text-align:center}
+.thanks-photo{display:block;width:100%;height:clamp(200px,38vw,300px);object-fit:cover}
+.thanks-body{padding:clamp(30px,6vw,48px) clamp(22px,6vw,56px) clamp(34px,6vw,52px)}
+.thanks-check{width:72px;height:72px;border-radius:50%;background:var(--olive);color:#fff;
+  display:flex;align-items:center;justify-content:center;margin:-76px auto 22px;position:relative;
+  border:5px solid #fff;box-shadow:0 16px 36px rgba(56,57,54,.18)}
+.thanks-body h1{font:500 clamp(38px,7vw,52px)/1.1 var(--serif);margin:0 0 14px;color:var(--charcoal)}
+.thanks-body .lead{margin:0 auto;max-width:52ch;color:var(--graphite);line-height:1.8;font-size:15.5px}
+.thanks-summary{max-width:520px;margin:32px auto 0;text-align:left;border-top:1px solid var(--travertine)}
+.thanks-actions .submit-button{margin-top:0}
+.thanks-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin:34px auto 0}
+
+@media(max-width:640px){
+  .pay-option{gap:10px;padding:14px}
+  .pay-badge{width:76px;height:40px}
+  .pay-badge--stack{gap:0;padding:2px 4px}
+  .pay-logo{height:22px;max-width:68px}
+  .pay-logo--mastercard{height:21px;max-width:62px}
+  .pay-logo--visa-small{height:9px;max-width:34px}
+  .field-grid{grid-template-columns:1fr}
+  .dob-row{grid-template-columns:1fr 1fr 1.2fr}
+  .dob-guest{grid-column:1/-1;padding-bottom:0}
+  .thanks-actions{grid-template-columns:1fr}
+  .summary-photo{height:150px}
+}
+@media(prefers-reduced-motion:reduce){.submit-button,.pay-option{transition:none}.submit-button:hover{transform:none}}
+
+/* Desktop: form left, sticky summary right */
+@media(min-width:901px){
+  body.availability-page.booking-flow-page .flow-header{
+    padding-left:max(36px,calc((100% - 1180px)/2));padding-right:max(36px,calc((100% - 1180px)/2))}
+  body.availability-page.booking-flow-page .flow-main{width:min(1180px,calc(100% - 56px));padding:40px 0 16px;gap:22px}
+  .booking-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:26px;align-items:start}
+  .booking-form{display:grid;gap:22px;order:1}
+  .summary-card{position:sticky;top:26px;order:2}
+  .summary-photo{height:210px}
+  .mobile-total{display:none}
+  body.availability-page.thanks-page .flow-main{width:min(880px,calc(100% - 56px))}
+}

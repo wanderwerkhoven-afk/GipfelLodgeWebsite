@@ -150,7 +150,7 @@ body.availability-page :focus-visible{outline:3px solid var(--oak);outline-offse
 .more-info-pill{background:var(--ivory);color:var(--charcoal);padding:13px 32px;min-height:44px;box-shadow:none}
 .more-info-pill:hover{background:var(--travertine);transform:translateX(-50%) translateY(-2px)}
 .more-info-pill svg{color:var(--oak)}
-.rate-book-button{display:flex;align-items:center;justify-content:center;width:100%;
+.rate-book-button{display:flex;align-items:center;justify-content:center;width:100%;text-decoration:none;
   background:var(--charcoal);color:var(--limestone);padding:16px 34px;min-height:52px;margin-top:18px;
   /* full width: fixed-px facets, same silhouette as booking-cta-button
      (its 7% would become oversized arrow points at this width) */

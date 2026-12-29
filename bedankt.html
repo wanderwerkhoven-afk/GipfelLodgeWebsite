@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Uw betaling is voltooid en uw boeking bij Gipfel Lodge is bevestigd.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F2EFE8">
+<link rel="icon" href="site_manifest/favicon_website/favicon.ico" sizes="any">
+<link rel="icon" href="site_manifest/favicon_website/favicon.svg" type="image/svg+xml">
+<title>Betaling voltooid — Gipfel Lodge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/beschikbaarheid.css?v=20261229-booking-step3-proof">
+<link rel="stylesheet" href="assets/css/booking-flow.css?v=20261229-booking-step3-proof">
+</head>
+<body class="availability-page booking-flow-page thanks-page">
+<!-- Proof page (2026-12-29): payment-completed page of the mock flow.
+     In production the guest lands here after a successful Mollie
+     payment, once the backend has registered it on the MyTourist
+     invoice; amounts then come from the real booking. -->
+<svg class="button-shape-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="gipfelRoundedHex" clipPathUnits="objectBoundingBox">
+      <path d="M .116 0 L .884 0 Q .9 0 .908 .035 L .99 .465 Q 1 .5 .99 .535 L .908 .965 Q .9 1 .884 1 L .116 1 Q .1 1 .092 .965 L .01 .535 Q 0 .5 .01 .465 L .092 .035 Q .1 0 .116 0 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+<header class="flow-header">
+  <a class="flow-logo topbar-logo" href="index.html" aria-label="Gipfel Lodge — naar de homepage"><span class="logo-text-part left">GIPFEL</span><img src="assets/images/logo-Topbar.png" alt="Gipfel Lodge"><span class="logo-text-part right">LODGE</span></a>
+  <ol class="booking-steps" aria-label="Boeking afgerond">
+    <li class="is-done"><span class="step-dot" aria-hidden="true">&#10003;</span><span class="sr-only">Stap 1 afgerond: datum gekozen</span></li>
+    <li class="step-line" aria-hidden="true"></li>
+    <li class="is-done"><span class="step-dot" aria-hidden="true">&#10003;</span><span class="sr-only">Stap 2 afgerond: verblijf gekozen</span></li>
+    <li class="step-line" aria-hidden="true"></li>
+    <li class="is-done"><span class="step-dot" aria-hidden="true">&#10003;</span><span class="sr-only">Stap 3 afgerond: gegevens en betaling</span></li>
+  </ol>
+</header>
+
+<main class="flow-main">
+  <article class="flow-card thanks-card">
+    <img class="thanks-photo" src="assets/images/pictures/readingcorner.webp" alt="Leeshoek met twee fauteuils en uitzicht over de bergen bij Gipfel Lodge">
+    <div class="thanks-body">
+      <div class="thanks-check" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h1>Betaling voltooid</h1>
+      <p class="lead">Dank u wel — uw aanbetaling is ontvangen en uw verblijf bij Gipfel Lodge is bevestigd. U ontvangt de bevestiging met alle details per e-mail. Voor het restant sturen wij u voor aankomst een betaallink.</p>
+
+      <ul class="summary-lines thanks-summary" aria-label="Samenvatting van uw boeking">
+        <li><span>Verblijf</span><span>Gipfel Lodge Eben - Flachau</span></li>
+        <li><span>Aankomst</span><span>za 1 mei 2027, vanaf 15.00</span></li>
+        <li><span>Vertrek</span><span>za 22 mei 2027, tot 10.00</span></li>
+        <li><span>Personen</span><span>2</span></li>
+        <li><span>Totaal</span><span>&euro; 6.594,50</span></li>
+        <li class="is-due"><span>Aanbetaling betaald</span><span>&euro; 1.978,35</span></li>
+        <li><span>Restant &mdash; te betalen voor aankomst</span><span>&euro; 4.616,15</span></li>
+      </ul>
+
+      <div class="thanks-actions">
+        <a class="submit-button" href="index.html">Terug naar home</a>
+        <a class="submit-button is-secondary" href="index.html#lodge">Bekijk de lodge</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="flow-footer">Gipfel Lodge &middot; Eben im Pongau</footer>
+</body></html>
