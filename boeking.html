@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Uw gegevens en betaling voor uw verblijf bij Gipfel Lodge in Eben im Pongau.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F2EFE8">
+<link rel="icon" href="site_manifest/favicon_website/favicon.ico" sizes="any">
+<link rel="icon" href="site_manifest/favicon_website/favicon.svg" type="image/svg+xml">
+<title>Uw gegevens — Gipfel Lodge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/beschikbaarheid.css?v=20261229-booking-step3-proof">
+<link rel="stylesheet" href="assets/css/booking-flow.css?v=20261229-pay-icons-visa-under-mastercard">
+</head>
+<body class="availability-page booking-flow-page">
+<!-- Proof page (2026-12-29): step 3 of the mock booking flow. Nothing
+     is sent, stored or paid; a valid demo submit only navigates to the
+     bedankt.html proof. In production this posts to our own backend,
+     which creates the MyTourist booking and starts the Mollie payment. -->
+<svg class="button-shape-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="gipfelRoundedHex" clipPathUnits="objectBoundingBox">
+      <path d="M .116 0 L .884 0 Q .9 0 .908 .035 L .99 .465 Q 1 .5 .99 .535 L .908 .965 Q .9 1 .884 1 L .116 1 Q .1 1 .092 .965 L .01 .535 Q 0 .5 .01 .465 L .092 .035 Q .1 0 .116 0 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+<header class="flow-header">
+  <a class="flow-logo topbar-logo" href="index.html" aria-label="Gipfel Lodge — naar de homepage"><span class="logo-text-part left">GIPFEL</span><img src="assets/images/logo-Topbar.png" alt="Gipfel Lodge"><span class="logo-text-part right">LODGE</span></a>
+  <ol class="booking-steps" aria-label="Persoonlijke gegevens">
+    <li class="is-done"><span class="step-dot" aria-hidden="true">&#10003;</span><span class="sr-only">Stap 1 afgerond: datum gekozen</span></li>
+    <li class="step-line" aria-hidden="true"></li>
+    <li class="is-done"><span class="step-dot" aria-hidden="true">&#10003;</span><span class="sr-only">Stap 2 afgerond: verblijf gekozen</span></li>
+    <li class="step-line" aria-hidden="true"></li>
+    <li class="is-current" aria-current="step"><span class="step-dot" aria-hidden="true">3</span><span class="sr-only">Stap 3: persoonlijke gegevens en betalen</span></li>
+  </ol>
+</header>
+
+<main class="flow-main">
+  <div>
+    <h1 class="flow-title">Uw gegevens</h1>
+    <p class="flow-intro">Nog één stap: uw gegevens, daarna betaalt u de aanbetaling veilig via Mollie.</p>
+  </div>
+
+  <section class="flow-card date-bar" aria-label="Uw gekozen periode">
+    <span class="dates">za 1 mei 2027<span class="arrow" aria-hidden="true">&rarr;</span>za 22 mei 2027</span>
+    <span class="meta">21 nachten &middot; 2 personen</span>
+  </section>
+
+  <div class="booking-grid">
+    <aside class="flow-card summary-card" aria-label="Samenvatting van uw boeking">
+      <img class="summary-photo" src="assets/images/pictures/winter-outside.webp" alt="Gipfel Lodge in de sneeuw, aan de voet van de bergen bij Eben im Pongau">
+      <div class="summary-body">
+        <h2>Gipfel Lodge<br>Eben - Flachau</h2>
+        <p class="summary-dates">za 1 mei &rarr; za 22 mei 2027<br>21 nachten &middot; 2 personen</p>
+        <details class="summary-details" id="summaryDetails">
+          <summary>Prijsopbouw</summary>
+          <ul class="summary-lines">
+            <li><span>Verblijf</span><span>&euro; 5.460,00</span></li>
+            <li><span>Toeristenbelasting</span><span>&euro; 525,00</span></li>
+            <li><span>Bedlinnen / handdoeken</span><span>&euro; 209,50</span></li>
+            <li><span>Mobiliteitsbijdrage</span><span>&euro; 105,00</span></li>
+            <li><span>Eindschoonmaak</span><span>&euro; 295,00</span></li>
+          </ul>
+        </details>
+        <ul class="summary-lines">
+          <li class="is-total"><span>Totaal</span><span>&euro; 6.594,50</span></li>
+          <li class="is-due"><span>Aanbetaling (30%) &mdash; nu te betalen</span><span>&euro; 1.978,35</span></li>
+          <li><span>Restant &mdash; te betalen voor aankomst</span><span>&euro; 4.616,15</span></li>
+        </ul>
+        <p class="summary-note">U betaalt nu alleen de aanbetaling. Het restant betaalt u voor aankomst; u ontvangt daarvoor tijdig een betaallink per e-mail.</p>
+      </div>
+    </aside>
+
+    <form class="booking-form" id="bookingForm" novalidate>
+      <section class="flow-card form-card" aria-labelledby="dobTitle">
+        <h2 id="dobTitle">Geboortedatums</h2>
+        <p class="section-note">Voor de gastenregistratie in Oostenrijk hebben wij de geboortedatum van elke gast nodig.</p>
+        <div id="dobRows"></div>
+      </section>
+
+      <section class="flow-card form-card" aria-labelledby="contactTitle">
+        <h2 id="contactTitle">Contactgegevens</h2>
+        <p class="section-note">Hierop ontvangt u de bevestiging en de betaallink voor het restant.</p>
+        <div class="field-grid">
+          <div class="field is-wide">
+            <label for="email">E-mailadres</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <span class="field-error">Vul een geldig e-mailadres in.</span>
+          </div>
+          <div class="field is-wide">
+            <label for="phone">Telefoonnummer</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            <span class="field-error">Vul uw telefoonnummer in.</span>
+          </div>
+          <div class="field">
+            <label for="firstName">Voornaam</label>
+            <input id="firstName" name="firstName" type="text" autocomplete="given-name" required>
+            <span class="field-error">Vul uw voornaam in.</span>
+          </div>
+          <div class="field">
+            <label for="lastName">Achternaam</label>
+            <input id="lastName" name="lastName" type="text" autocomplete="family-name" required>
+            <span class="field-error">Vul uw achternaam in.</span>
+          </div>
+          <div class="field is-wide">
+            <label for="address">Adres</label>
+            <input id="address" name="address" type="text" autocomplete="street-address" required>
+            <span class="field-error">Vul uw adres in.</span>
+          </div>
+          <div class="field">
+            <label for="postcode">Postcode</label>
+            <input id="postcode" name="postcode" type="text" autocomplete="postal-code" required>
+            <span class="field-error">Vul uw postcode in.</span>
+          </div>
+          <div class="field">
+            <label for="city">Plaats</label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" required>
+            <span class="field-error">Vul uw woonplaats in.</span>
+          </div>
+          <div class="field is-wide">
+            <label for="country">Land</label>
+            <select id="country" name="country" autocomplete="country-name" required>
+              <option value="">Selecteer&hellip;</option>
+              <option>Nederland</option>
+              <option>België</option>
+              <option>Duitsland</option>
+              <option>Oostenrijk</option>
+              <option>Zwitserland</option>
+              <option>Frankrijk</option>
+              <option>Verenigd Koninkrijk</option>
+              <option>Anders</option>
+            </select>
+            <span class="field-error">Kies uw land.</span>
+          </div>
+          <div class="field is-wide">
+            <label for="remark">Opmerking <span class="optional">(optioneel)</span></label>
+            <textarea id="remark" name="remark"></textarea>
+          </div>
+          <div class="field is-wide">
+            <label for="arrivalTime">Verwachte aankomsttijd</label>
+            <select id="arrivalTime" name="arrivalTime" required>
+              <option value="">Selecteer&hellip;</option>
+            </select>
+            <span class="field-error">Kies uw verwachte aankomsttijd (inchecken 15.00 - 20.00).</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="flow-card form-card" aria-labelledby="payTitle">
+        <h2 id="payTitle">Betalen</h2>
+        <p class="section-note">U betaalt nu de aanbetaling van &euro; 1.978,35. Kies hoe u wilt betalen.</p>
+        <div class="pay-options" role="radiogroup" aria-label="Betaalmethode">
+          <label class="pay-option">
+            <input type="radio" name="payment" value="ideal" checked>
+            <span><span class="pay-name">iDEAL</span><span class="pay-note">Direct betalen via uw eigen bank</span></span>
+            <span class="pay-badge"><img class="pay-logo" src="assets/images/payments/ideal.svg" alt="" aria-hidden="true"></span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payment" value="creditcard">
+            <span><span class="pay-name">Creditcard</span><span class="pay-note">Visa, Mastercard en American Express</span></span>
+            <span class="pay-badge pay-badge--stack"><img class="pay-logo pay-logo--mastercard" src="assets/images/payments/mastercard.svg" alt="" aria-hidden="true"><img class="pay-logo pay-logo--visa-small" src="assets/images/payments/visa.svg" alt="" aria-hidden="true"></span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payment" value="applepay">
+            <span><span class="pay-name">Apple Pay</span><span class="pay-note">Bevestigen met Face ID of Touch ID</span></span>
+            <span class="pay-badge"><img class="pay-logo" src="assets/images/payments/apple-pay.svg" alt="" aria-hidden="true"></span>
+          </label>
+        </div>
+        <p class="pay-secure">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span>De betaling loopt veilig via Mollie. U wordt na bevestigen doorgestuurd naar uw bank of betaalprovider; wij zien uw betaalgegevens nooit.</span>
+        </p>
+      </section>
+
+      <section class="flow-card form-card" aria-label="Bevestigen">
+        <div class="terms-wrap" id="termsWrap">
+          <label class="terms">
+            <input type="checkbox" id="terms" required>
+            <span>Ik ga akkoord met de <a href="#">algemene voorwaarden</a>, <a href="#">huisregels</a>, het <a href="#">privacystatement</a> en de <a href="#">annuleringsvoorwaarden</a>. De boeking is pas definitief zodra wij dit per e-mail bevestigen.</span>
+          </label>
+          <span class="field-error">Ga akkoord met de voorwaarden om verder te gaan.</span>
+        </div>
+        <p class="form-error-summary" id="errorSummary" role="alert"></p>
+        <div class="mobile-total"><span>Nu te betalen (aanbetaling)</span><strong>&euro; 1.978,35</strong></div>
+        <button type="submit" class="submit-button">Bevestigen en betalen</button>
+      </section>
+    </form>
+  </div>
+</main>
+
+<footer class="flow-footer">Gipfel Lodge &middot; Eben im Pongau</footer>
+
+<script src="assets/js/boeking.js?v=20261229-booking-step3-proof" defer></script>
+</body></html>

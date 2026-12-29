@@ -31,12 +31,14 @@ const MOCK_BOOKING_FLOW = {
           rate_available: true,
           total_price: 6594.50,
           reasons: [],
+          /* Corrected 2026-12-29 from the MyTourist step-3 page:
+             these lines sum exactly to the €6.594,50 total. */
           price_lines: [
-            { description: "Verblijfskosten", amount: 5460.00 },
-            { description: "Eindschoonmaak", amount: 260.00 },
-            { description: "Linnengoed", amount: 150.00 },
-            { description: "Administratiekosten", amount: 25.00 },
-            { description: "Verblijfskorting 10%", amount: -300.50 }
+            { description: "Verblijf", amount: 5460.00 },
+            { description: "Toeristenbelasting", amount: 525.00 },
+            { description: "Bedlinnen / handdoeken", amount: 209.50 },
+            { description: "Mobiliteitsbijdrage", amount: 105.00 },
+            { description: "Eindschoonmaak", amount: 295.00 }
           ]
         }
       ]
@@ -155,17 +157,13 @@ function renderAvailableRate(rate, container) {
   container.append(totalRow);
   if (linesWrap) container.append(linesWrap);
 
-  const button = document.createElement("button");
-  button.type = "button";
+  /* Proof flow: step 2 links through to the step-3 proof page so the
+     whole mock flow can be walked. No booking is made. */
+  const button = document.createElement("a");
   button.className = "rate-book-button";
+  button.href = "boeking.html";
   button.textContent = "Direct boeken";
-  const statusMsg = document.createElement("p");
-  statusMsg.className = "rate-book-status";
-  statusMsg.setAttribute("role", "status");
-  button.addEventListener("click", () => {
-    statusMsg.textContent = "Stap 3 — uw gegevens en betalen — volgt in de volgende versie. Er is nog geen boeking gemaakt.";
-  });
-  container.append(button, statusMsg);
+  container.append(button);
 }
 
 function renderRates(flow) {
