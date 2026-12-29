@@ -381,3 +381,12 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [x] Keep mobile/tablet KPI arrangement two by three and retain existing photo carousel, reviews and footer.
 - [x] Verify HTML section nesting, all six KPI cards and four draggable photo elements, and balanced CSS braces.
 - [ ] Confirm visual spacing and collage behavior on desktop/iPhone in a browser.
+
+### Homepage calm-luxury proof — 2026-12-29 [LOCAL, UNPUBLISHED]
+- [x] Splash shortened to ~2s total with click/tap/key skip; once-per-day and reduced-motion retained.
+- [x] Hero photo reliably visible: WebP slides, photographic fallback, lighter overlay, carousel starts after splash, one primary CTA + text link.
+- [x] Menu reduced to real links only; unavailable languages/future pages no longer shown; Dutch labels on homepage.
+- [x] Gallery captions, facilities and reviews visually quietened; review content unchanged.
+- [ ] Owner review of the local proof screenshots, then decide on commit/PR/publish.
+- [ ] Confirm what "vanaf € 620" covers (per night/week, conditions) before clarifying the label.
+- [ ] Apply the same treatment to `der-gipfel-lodge.html` and decide booking route (mail vs. PMS) separately.
