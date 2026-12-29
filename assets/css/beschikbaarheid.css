@@ -39,7 +39,7 @@ body.availability-page :focus-visible{outline:3px solid var(--oak);outline-offse
 
 /* Narrow centred column, same on desktop and mobile */
 .flow-main{width:min(94%,620px);margin:0 auto;padding:clamp(20px,4vw,34px) 0 10px;display:grid;gap:clamp(16px,3vw,24px)}
-.flow-card{background:#fff;border:1px solid var(--travertine);border-radius:26px;box-shadow:0 14px 40px rgba(56,57,54,.06)}
+.flow-card{background:#fff;border:1px solid var(--travertine);border-radius:8px;box-shadow:0 14px 40px rgba(56,57,54,.06)}
 
 /* Date / persons card */
 .stay-card{padding:clamp(20px,4vw,28px)}
@@ -76,25 +76,17 @@ body.availability-page :focus-visible{outline:3px solid var(--oak);outline-offse
 .lodge-features li{display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--charcoal)}
 .lodge-features svg{color:var(--olive);flex:none}
 
-/* Cream rate block inside the card */
-.rates{margin-top:26px;background:var(--limestone);border:1px solid var(--travertine);border-radius:20px;padding:clamp(18px,4vw,26px)}
-.rate-choose{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.rate-stepper{display:inline-flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--travertine);border-radius:999px;padding:7px 16px 7px 14px}
-.rate-stepper svg{color:var(--oak)}
-.rate-stepper button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--charcoal);
-  font-size:19px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-.rate-stepper button:hover:not(:disabled){background:var(--limestone)}
-.rate-stepper button:disabled{opacity:.35;cursor:default}
-.rate-stepper output{font-size:16px;font-weight:700;min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
-.rate-choose-label{font-size:14px;color:var(--graphite)}
+/* Price block: typography only, no inner card (2026-12-29 v2) */
+.rates{margin-top:28px;border-top:1px solid var(--travertine);padding-top:22px}
+.rate-choose{display:flex;align-items:center;justify-content:flex-start}
 .rate-status{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--olive-dark)}
-.rate-divider{border:0;border-top:1px solid var(--travertine);margin:20px 0}
+.rate-divider{border:0;border-top:1px solid var(--travertine);margin:16px 0 14px}
 .rate-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px 0;font-size:15px;color:var(--graphite)}
 .rate-row .rate-amount{font-size:19px;font-weight:700;color:var(--charcoal);font-variant-numeric:tabular-nums}
 .price-info-button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--oak);background:transparent;color:var(--oak);
   font-family:var(--serif);font-style:italic;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .price-info-button:hover{background:#fff}
-.price-lines{background:#fff;border:1px solid var(--travertine);border-radius:14px;padding:8px 18px;margin:12px 0 4px;box-shadow:0 12px 30px rgba(56,57,54,.08)}
+.price-lines{background:var(--ivory);border:1px solid var(--travertine);border-radius:6px;padding:8px 18px;margin:12px 0 4px;box-shadow:0 12px 30px rgba(56,57,54,.08)}
 .price-lines ul{list-style:none;margin:0;padding:0}
 .price-lines li{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid rgba(215,202,187,.55);font-size:14px;color:var(--graphite)}
 .price-lines li:last-child{border-bottom:0}
@@ -105,22 +97,13 @@ body.availability-page :focus-visible{outline:3px solid var(--oak);outline-offse
   padding:17px 28px;margin-top:18px;font-size:16px;font-weight:700;transition:background .3s}
 .rate-book-button:hover{background:var(--olive-dark)}
 .rate-book-status{margin:14px 0 0;font-size:14px;color:var(--graphite);text-align:center}
-.rate-unavailable{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0 2px}
-.rate-unavailable + .rate-unavailable{border-top:1px solid rgba(215,202,187,.7);margin-top:14px}
-.rate-unavailable-name{font-size:16px;font-weight:600;color:var(--charcoal)}
-.rate-unavailable-toggle{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;
-  font-size:14px;font-weight:600;color:var(--grey-unavailable)}
-.rate-unavailable-toggle .reason-mark{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
-  border-radius:50%;border:1.5px solid var(--grey-unavailable);font-size:12px}
-.rate-reason{margin:6px 0 4px;font-size:14px;color:var(--graphite)}
-.rate-reason::before{content:"\2022  "}
 
 .flow-footer{text-align:center;font-size:12.5px;letter-spacing:.06em;color:var(--graphite);padding:26px 16px 34px}
 
 /* Meer informatie modal */
 .info-modal{position:fixed;inset:0;z-index:50;background:rgba(56,57,54,.45);overflow-y:auto;padding:clamp(10px,3vw,32px)}
 .info-modal[hidden]{display:none}
-.info-modal-panel{position:relative;max-width:680px;margin:0 auto;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(56,57,54,.3)}
+.info-modal-panel{position:relative;max-width:680px;margin:0 auto;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 30px 80px rgba(56,57,54,.3)}
 .info-close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--travertine);
   background:#fff;color:var(--charcoal);font-size:24px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .info-carousel{position:relative}
@@ -149,4 +132,90 @@ body.availability-page :focus-visible{outline:3px solid var(--oak);outline-offse
 }
 @media(prefers-reduced-motion:reduce){
   .person-stepper button,.rate-book-button,.more-info-pill{transition:none}
+}
+
+/* Website button style (2026-12-29, user request): exact treatment of
+   home.css unified buttons — faceted micro-rounded hexagon clip
+   (#gipfelRoundedHex, same SVG defs as index.html), uppercase 11px,
+   letter-spacing .13em, weight 600, hover lift; primary = charcoal
+   with limestone text like a.btn.booking-cta-button, hover oak.
+   Card radius reduced to site values: 8px cards/photo/modal (gallery
+   mosaic), 6px inner blocks (mobile facility cards). */
+.button-shape-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.more-info-pill,.rate-book-button{
+  border:0;border-radius:0;text-transform:uppercase;letter-spacing:.13em;
+  font-size:11px;font-weight:600;
+  -webkit-clip-path:url("#gipfelRoundedHex");clip-path:url("#gipfelRoundedHex");
+  transition:background-color 200ms ease,color 200ms ease,transform 200ms ease}
+.more-info-pill{background:var(--ivory);color:var(--charcoal);padding:13px 32px;min-height:44px;box-shadow:none}
+.more-info-pill:hover{background:var(--travertine);transform:translateX(-50%) translateY(-2px)}
+.more-info-pill svg{color:var(--oak)}
+.rate-book-button{display:flex;align-items:center;justify-content:center;width:100%;
+  background:var(--charcoal);color:var(--limestone);padding:16px 34px;min-height:52px;margin-top:18px;
+  /* full width: fixed-px facets, same silhouette as booking-cta-button
+     (its 7% would become oversized arrow points at this width) */
+  -webkit-clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,28px 100%,0 50%);
+  clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,28px 100%,0 50%)}
+.rate-book-button:hover{background:var(--oak);color:var(--charcoal);transform:translateY(-2px)}
+.more-info-pill:focus-visible,.rate-book-button:focus-visible{
+  -webkit-clip-path:none;clip-path:none;border-radius:3px;outline:3px solid var(--oak);outline-offset:4px}
+/* The single persons stepper stays round/functional, in site colours. */
+.person-stepper button:hover:not(:disabled){border-color:var(--oak)}
+.read-more{color:var(--oak)}
+.read-more:hover{color:var(--charcoal)}
+@media(max-width:590px){
+  .more-info-pill{padding:12px 25px;min-height:42px}
+  .rate-book-button{padding:14px 25px;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .more-info-pill,.rate-book-button{transition:none}
+  .more-info-pill:hover{transform:translateX(-50%)}
+  .rate-book-button:hover{transform:none}
+}
+
+/* Desktop layout v2 (2026-12-29, user: previous desktop not
+   beautiful enough; stay types removed). Editorial split card like
+   the website: full-height photo left (~54%), calm content column
+   right with price as typography, no cream panel. Mobile <=900px
+   keeps the stacked card. */
+@media(min-width:901px){
+  .flow-header{padding-left:max(36px,calc((100% - 1180px)/2));
+    padding-right:max(36px,calc((100% - 1180px)/2))}
+  .flow-main{width:min(1180px,calc(100% - 56px));padding:40px 0 16px;gap:22px}
+
+  /* Slim date bar, three columns */
+  .stay-card{display:grid;grid-template-columns:1fr 1fr 1.1fr;align-items:center;
+    padding:22px 36px}
+  .stay-dates{display:contents}
+  .stay-date{padding-right:30px}
+  .stay-date + .stay-date{padding-left:30px}
+  .stay-persons{border-top:0;border-left:1px solid var(--travertine);
+    margin-top:0;padding:0 0 0 30px;text-align:left}
+  .stay-persons .stay-label{margin-bottom:8px}
+  .person-stepper{justify-content:flex-start;gap:20px}
+  .person-stepper button{width:38px;height:38px;font-size:19px}
+
+  /* Split card: photo full height, content column */
+  .lodge-card{display:grid;grid-template-columns:minmax(0,54fr) minmax(380px,46fr);
+    padding:0;align-items:stretch}
+  .lodge-photo{position:relative;min-height:600px;border-radius:8px 0 0 8px;overflow:hidden}
+  .lodge-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .more-info-pill{left:28px;bottom:26px;transform:none}
+  .more-info-pill:hover{transform:translateY(-2px)}
+  .lodge-body{padding:52px 54px 48px;display:flex;flex-direction:column}
+  .lodge-body h2{font-size:46px;margin:0 0 16px}
+  .lodge-description{font-size:15.5px;max-width:46ch}
+  .lodge-features{margin-top:30px;gap:16px 26px}
+  .rates{margin-top:auto;padding-top:26px}
+  .lodge-features{margin-bottom:34px}
+  .rate-row{font-size:15.5px;padding:6px 0}
+  .rate-row .rate-amount{font-size:22px}
+  .rate-book-button{margin-top:22px;min-height:56px}
+
+  /* Wider modal, roomier photos, amenities in three columns */
+  .info-modal-panel{max-width:880px}
+  .info-carousel img{height:460px}
+  .info-body{padding:36px 44px 40px}
+  .info-body .lodge-features{grid-template-columns:repeat(3,1fr)}
+  .amenities{grid-template-columns:repeat(3,1fr)}
 }

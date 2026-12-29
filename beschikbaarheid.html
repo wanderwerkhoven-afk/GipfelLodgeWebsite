@@ -10,10 +10,18 @@
 <title>Kies uw verblijf — Gipfel Lodge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/beschikbaarheid.css?v=20261229-availability-official-logo">
+<link rel="stylesheet" href="assets/css/beschikbaarheid.css?v=20261229-availability-desktop-v2">
 <link rel="preload" as="image" href="assets/images/pictures/winter-outside.webp">
 </head>
 <body class="availability-page">
+<!-- Subtly rounded hexagonal corners, shared by all faceted calls-to-action (same defs as index.html). -->
+<svg class="button-shape-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="gipfelRoundedHex" clipPathUnits="objectBoundingBox">
+      <path d="M .116 0 L .884 0 Q .9 0 .908 .035 L .99 .465 Q 1 .5 .99 .535 L .908 .965 Q .9 1 .884 1 L .116 1 Q .1 1 .092 .965 L .01 .535 Q 0 .5 .01 .465 L .092 .035 Q .1 0 .116 0 Z"/>
+    </clipPath>
+  </defs>
+</svg>
 <header class="flow-header">
   <a class="flow-logo topbar-logo" href="index.html" aria-label="Gipfel Lodge — naar de homepage"><span class="logo-text-part left">GIPFEL</span><img src="assets/images/logo-Topbar.png" alt="Gipfel Lodge"><span class="logo-text-part right">LODGE</span></a>
   <ol class="booking-steps" aria-label="Kies je verblijf">
@@ -58,7 +66,7 @@
       </button>
     </div>
     <div class="lodge-body">
-      <h2>Gipfel Lodge Eben - Flachau</h2>
+      <h2>Gipfel Lodge<br>Eben - Flachau</h2>
       <p class="lodge-description">Luxe, comfort en de rust van de Oostenrijkse Alpen: een ruim chalet in alpiene stijl met sauna, open haard en een leeshoek die uitkijkt over de bergen&hellip; <button type="button" class="read-more" data-open-info>Lees meer</button></p>
       <ul class="lodge-features">
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Max. 10 Personen</span></li>
@@ -107,5 +115,5 @@
   </div>
 </div>
 
-<script src="assets/js/beschikbaarheid.js?v=20261229-availability-mytourist-layout" defer></script>
+<script src="assets/js/beschikbaarheid.js?v=20261229-availability-desktop-v2" defer></script>
 </body></html>
