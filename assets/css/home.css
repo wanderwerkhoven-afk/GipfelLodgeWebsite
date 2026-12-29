@@ -1365,3 +1365,29 @@ a.btn.booking-cta-button:focus-visible{outline:2px solid var(--color-natural-oak
   .booking-cta-section{padding:64px 0}
   .booking-page-section{padding-top:calc(70px + 40px)}
 }
+
+/* Booking page background proof (2026-12-29): full-bleed reading-corner photo
+   under a charcoal gradient; the calendar card stays opaque for readability. */
+.booking-page-section{
+  background:
+    linear-gradient(90deg,rgba(34,35,32,.80) 0%,rgba(34,35,32,.62) 44%,rgba(34,35,32,.36) 100%),
+    linear-gradient(0deg,rgba(34,35,32,.48) 0%,rgba(34,35,32,0) 52%),
+    url('../images/pictures/readingcorner.webp') 38% 58%/cover no-repeat;
+  color:var(--color-limestone);
+  padding-bottom:clamp(84px,9vw,132px);
+}
+.booking-page-section .booking-back-link{color:rgba(242,239,232,.92);border-bottom-color:rgba(215,202,187,.65);text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.booking-page-section .booking-back-link:hover{color:#E4D2B4;border-bottom-color:#E4D2B4}
+.booking-page-section .booking-heading .kicker{color:#DCC5A2;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.booking-page-section .booking-heading h1{color:#FBF9F4;text-shadow:0 2px 28px rgba(0,0,0,.38)}
+.booking-page-section .booking-heading p{color:rgba(242,239,232,.90);text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.booking-page-section .booking-note a{border-bottom-color:#DCC5A2}
+.booking-page-section .booking-note a:hover{color:#E4D2B4}
+.booking-page-section .booking-card{border-color:rgba(242,239,232,.55);box-shadow:0 28px 70px rgba(18,18,16,.34)}
+@media(max-width:900px){
+  .booking-page-section{
+    background:
+      linear-gradient(180deg,rgba(34,35,32,.66) 0%,rgba(34,35,32,.50) 100%),
+      url('../images/pictures/readingcorner.webp') 32% 0/240% auto no-repeat #2A2B27;
+  }
+}
