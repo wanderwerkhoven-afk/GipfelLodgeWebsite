@@ -270,3 +270,30 @@ real links; the language control is a static NL indicator
 until translations exist. Dutch labels throughout the homepage (Aanvraag,
 Voorzieningen, "Rust & luxe in de Alpen"). No booking system, prices or contact
 data changed; `der-gipfel-lodge.html` untouched in this proof.
+
+## MyTourist booking widget — 2026-12-29 (local proof, not published)
+Homepage booking uses the existing MyTourist booking-engine widget
+("Kalender", stay, all room types) embedded in a new `#boeken` section in
+`index.html` (`.booking-section`/`.booking-card`/`.booking-widget` in
+`assets/css/home.css`, cache key `20261229-booking-widget2`). The widget
+markup is a single `<div widget="07370-78937-24081" language="nl">` plus one
+third-party script,
+`https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.js` (end of
+body, homepage only; **not** `async` — with `async` the script can miss
+`DOMContentLoaded` and never initialise, verified locally 2026-12-29) plus
+its companion stylesheet
+`https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.css` in the
+head (without it the widget renders completely unstyled). Note: the embed
+code shown in the MyTourist account still points to the older host
+`https://assets.mytourist.cloud/widget.js`, which returned HTTP 521 (host
+down) on 2026-12-29; the CDN script above is the embed MyTourist's own
+public booking-engine page currently shows and was reachable (HTTP 200)
+that day, and the Dutch calendar rendered locally with it. This is an external dependency: MyTourist serves the
+calendar/availability/prices and the booking flow; no API token or secret is
+in the static site, and no availability or price is fabricated locally.
+Hero/topbar/menu/footer booking CTAs now link to `#boeken`; e-mail remains as
+fallback (`.booking-fallback`, `#contact` anchor retained there, plus a
+`<noscript>` message). Widget-internal colours are configured in MyTourist,
+not overridden with fragile site CSS. Open: payment provider (Mollie/Stripe)
+appears not yet activated in MyTourist while direct payment is required —
+confirm before guests can complete a paid booking.

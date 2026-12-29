@@ -390,3 +390,11 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [ ] Owner review of the local proof screenshots, then decide on commit/PR/publish.
 - [ ] Confirm what "vanaf € 620" covers (per night/week, conditions) before clarifying the label.
 - [ ] Apply the same treatment to `der-gipfel-lodge.html` and decide booking route (mail vs. PMS) separately.
+
+### MyTourist booking widget — 2026-12-29 [LOCAL PROOF, UNPUBLISHED]
+- [x] Embed existing MyTourist "Kalender" widget in a calm `#boeken` homepage section; hero/topbar/menu/footer CTAs link there; e-mail fallback + noscript retained.
+- [x] No API token in the static site; third-party widget script documented in ARCHITECTURE.md. Script host switched to `cdn.mytourist.cloud/.../core.js` + companion `core.css`, script without `async` (MyTourist's current public embed, HTTP 200 on 2026-12-29; Dutch calendar verified rendering locally) because the account embed's older `assets.mytourist.cloud/widget.js` returned HTTP 521 that day.
+- [ ] Owner review of local proof screenshots, then decide on PR/publish.
+- [ ] Activate/confirm payment provider (Mollie/Stripe) in MyTourist; direct payment is required but no provider appears active yet.
+- [x] Widget colours restyled in MyTourist to the site palette on 2026-12-29 (charcoal #383936, natural oak #A88B6B, limestone #F2EFE8, card #FBF9F4, travertine #D7CABB, taupe #B8AA98), replacing the bright blue/green/red; verified in local desktop/mobile proof renders that day.
+- [ ] Test a full booking end-to-end (owner-approved test) before announcing direct booking.

@@ -1312,3 +1312,28 @@ a.btn:focus-visible,
 }
 .footer-brand,.footer-top-email{text-decoration:none}
 .footer .footer-brand,.footer .footer-top-email{text-decoration:none}
+
+/* MyTourist booking widget (2026-12-29, local proof): quiet editorial section,
+   hairline card, generous whitespace. Widget-internal colours are set in
+   MyTourist itself; only the container is styled here. */
+.booking-section{background:var(--color-section-taupe);color:var(--color-section-text);padding:clamp(80px,9vw,130px) 0}
+.booking-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.35fr);gap:clamp(36px,6vw,90px);align-items:start}
+.booking-heading h2{font:400 clamp(43px,5vw,68px)/1.05 var(--serif);margin:16px 0 24px}
+.booking-heading p{max-width:440px;color:var(--color-warm-graphite);margin:0 0 18px}
+.booking-heading .booking-note{font-size:14px}
+.booking-note a,.booking-fallback a{border-bottom:1px solid var(--color-natural-oak);padding-bottom:1px}
+.booking-note a:hover,.booking-fallback a:hover{color:var(--color-natural-oak)}
+.booking-note a:focus-visible,.booking-fallback a:focus-visible{outline:2px solid var(--color-natural-oak);outline-offset:3px}
+.booking-card{background:#FBF9F4;border:1px solid var(--color-travertine);padding:clamp(22px,3.5vw,44px);min-width:0}
+.booking-widget{min-height:280px;min-width:0;overflow:hidden}
+.booking-widget [widget]{max-width:100%}
+.booking-fallback{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--color-travertine);font-size:13.5px;color:var(--color-warm-graphite)}
+@media(max-width:900px){
+  .booking-layout{grid-template-columns:minmax(0,1fr);gap:34px}
+  .booking-heading p{max-width:560px}
+}
+@media(max-width:560px){
+  .booking-section{padding:68px 0}
+  .booking-card{padding:20px 16px}
+  .booking-widget{min-height:220px}
+}
