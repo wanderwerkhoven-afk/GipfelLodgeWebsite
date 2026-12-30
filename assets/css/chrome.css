@@ -356,12 +356,45 @@ body[data-topbar-variant="v6"] .topbar.is-scrolled .menu-circle{background:var(-
 body[data-topbar-variant="v6"] .topbar.is-scrolled .menu-circle span{background:var(--color-stone-charcoal)}
 
 /* V7 Glas: zwevende pill met transparante blur (backdrop-filter), ook over
-   hero; charcoal tekst, goud logo, taupe cirkel — leesbaar op glas. */
+   hero; charcoal tekst én charcoal logo (niet goud), taupe cirkel. */
 body[data-topbar-variant="v7"]>.topbar,body[data-topbar-variant="v7"]>.topbar.is-scrolled{background:transparent;border-bottom-color:transparent;box-shadow:none;padding:14px clamp(14px,3vw,36px) 0}
 body[data-topbar-variant="v7"] .topbar-inner{background:rgba(251,249,244,.48);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.65);border-radius:999px;box-shadow:0 12px 34px rgba(56,57,54,.16);padding:8px 12px 8px clamp(20px,3vw,36px);height:64px}
 body[data-topbar-variant="v7"] .topbar-logo-left{color:var(--color-stone-charcoal);text-shadow:none}
-body[data-topbar-variant="v7"] .topbar-logo-left img{filter:brightness(0) saturate(100%) invert(61%) sepia(13%) saturate(996%) hue-rotate(347deg) brightness(91%) contrast(87%)}
+body[data-topbar-variant="v7"] .topbar-logo-left img{filter:brightness(0) saturate(100%) invert(20%) sepia(5%) saturate(500%) hue-rotate(60deg) brightness(95%) contrast(90%)}
 body[data-topbar-variant="v7"] .topbar-lang,body[data-topbar-variant="v7"] .menu-trigger-label{color:var(--color-stone-charcoal);text-shadow:none}
 body[data-topbar-variant="v7"] .menu-circle{background:var(--color-section-taupe);width:46px;height:46px}
 body[data-topbar-variant="v7"] .menu-circle span{background:var(--color-stone-charcoal)}
 @media(max-width:760px){body[data-topbar-variant="v7"] .topbar-inner{height:56px;padding:6px 8px 6px 18px}body[data-topbar-variant="v7"] .menu-circle{width:42px;height:42px}}
+
+/* ---------- PROOF 2026-12-30: pill-knoppen + logo dikker/groter ----------
+   Alle knoppen volledig rond (999px) i.p.v. faceted hexagon.
+   Logo: logo-Topbar-dik.svg (lijnen verdikt via alpha-dilatatie),
+   iets groter, woorden vetter. Default topbar-variant V7 glas. */
+.btn,.cal-continue,.rate-book-button,.submit-button,.lodge-outline-cta,
+.lodge-solid-cta,.der-plan-btn,.topbar .topbar-book,.booking-cta-button,
+.hero-book,.price-info-button,.more-info-pill,.review-open-btn,.menu-button,
+a.btn.booking-cta-button{
+  -webkit-clip-path:none!important;clip-path:none!important;
+  border-radius:999px!important}
+.btn:focus-visible,.cal-continue:focus-visible,.rate-book-button:focus-visible,
+.submit-button:focus-visible{border-radius:999px;outline:3px solid var(--color-natural-oak);outline-offset:3px}
+/* Bodembar als zwevende pill, segmenten erin; Buchen-ronding via bar-clip */
+.booking-bar{bottom:14px;border-radius:999px;box-shadow:0 14px 38px rgba(30,30,28,.28)}
+.booking-bar .bar-buchen{border-radius:0}
+@media(max-width:760px){.booking-bar{width:calc(100vw - 24px);bottom:12px}}
+/* Logo iets groter + woorden vetter (afbeelding zelf heeft dikkere lijnen) */
+.topbar-logo-left{gap:12px}
+.topbar-logo-left .logo-word{font-size:clamp(19px,1.9vw,24px);font-weight:600}
+.topbar-logo-left img{height:44px;max-width:62px}
+.footer-logo{gap:12px}
+.footer-logo img{width:58px;height:58px}
+.footer-logo span{font-size:21px;font-weight:600}
+@media(max-width:760px){
+  .topbar-logo-left{gap:8px}
+  .topbar-logo-left .logo-word{font-size:16px}
+  .topbar-logo-left img{height:34px}
+  body.chrome-menu-standalone .topbar-logo-left .logo-word{font-size:13px}
+  body.chrome-menu-standalone .topbar-logo-left img{height:27px}
+}
+
+.cal-nav button{border-radius:50%!important}
