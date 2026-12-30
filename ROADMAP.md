@@ -442,3 +442,8 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
   bodembar, reviews weg; zie ARCHITECTURE.md). Open: adres + telefoon
   invullen, legal-pagina's/PDF's koppelen, FAQ-pagina, aanvraagpagina
   (Anfragen is nu mailto), nieuwsbrief-backend, Facebook-URL.
+- [x] Fase 2: Der Gipfel Lodge-pagina herbouwd (hero, in-pagina menu,
+  KPI's, indeling-cards, uitrusting, galerij, FAQ; zie
+  ARCHITECTURE.md) en homepage-sectieteksten gecentreerd. Open:
+  plattegronden per verdieping aanleveren, indeling per verdieping
+  bevestigen, FAQ-pagina.

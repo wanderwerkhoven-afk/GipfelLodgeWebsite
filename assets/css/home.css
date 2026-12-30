@@ -1480,3 +1480,15 @@ body.booking-page .footer-wood-region .footer-mountain-edge::before{background-c
     background-repeat:no-repeat,repeat-x;
   }
 }
+
+/* Centered section text (user request 2026-12-30): kickers, headings and
+   intro/body copy centered with a readable max-width, desktop and mobile.
+   KPI block, facilities grid and gallery labels stay left-aligned for calm
+   structure; footer columns unchanged. */
+.intro>div:first-child{text-align:center;margin-inline:auto}
+.intro p{margin-inline:auto;max-width:560px}
+.facilities-heading{text-align:center}
+.facilities-heading p{margin-inline:auto;max-width:460px}
+.booking-cta-heading,.booking-cta-action{text-align:center}
+.booking-cta-action p{margin-inline:auto;max-width:560px}
+.booking-cta-action .booking-note{margin-inline:auto}
