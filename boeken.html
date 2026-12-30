@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/home.css?v=20261229-booking-photo-footer-flow">
-<link rel="stylesheet" href="https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.css">
+<link rel="stylesheet" href="assets/css/calendar.css?v=20261230-wire-real-data">
 <link rel="preload" as="image" href="assets/images/pictures/readingcorner.webp">
 <link rel="preload" as="image" href="assets/images/textures/footer-barnwood-vertical.png">
 </head>
@@ -57,8 +57,34 @@
         <p class="booking-note">Liever eerst een vraag stellen? Mail naar <a href="mailto:info@gipfellodge.at">info@gipfellodge.at</a>.</p>
       </div>
       <div class="booking-card">
-        <div class="booking-widget" id="bookingWidget">
-          <div widget="07370-78937-24081" language="nl"></div>
+        <div class="booking-calendar" id="bookingCalendar">
+          <div class="cal-head">
+            <span class="cal-month" id="calMonth"></span>
+            <span class="cal-nav">
+              <button type="button" id="calPrev" aria-label="Vorige maand">&lsaquo;</button>
+              <button type="button" id="calNext" aria-label="Volgende maand">&rsaquo;</button>
+            </span>
+          </div>
+          <p class="cal-hint" id="calHint" aria-live="polite"></p>
+          <div class="cal-weekdays" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <p class="cal-legend">
+            <span><span class="cal-swatch" aria-hidden="true"></span>Beschikbaar</span>
+            <span><span class="cal-swatch is-unavailable" aria-hidden="true"></span>Niet beschikbaar</span>
+            <span><span class="cal-swatch is-selected" aria-hidden="true"></span>Uw keuze</span>
+          </p>
+          <div class="cal-footer">
+            <div class="cal-persons">
+              <span class="cal-persons-label" id="calPersonsLabel">Personen</span>
+              <span class="cal-stepper" role="group" aria-labelledby="calPersonsLabel">
+                <button type="button" id="calPersonsMinus" aria-label="Eén persoon minder">&minus;</button>
+                <output id="calPersonsCount" aria-live="polite">2</output>
+                <button type="button" id="calPersonsPlus" aria-label="Eén persoon meer">+</button>
+              </span>
+            </div>
+            <p class="cal-summary" id="calSummary"></p>
+            <a class="cal-continue is-disabled" id="calContinue" href="#" aria-disabled="true">Bekijk uw verblijf</a>
+          </div>
           <noscript><p class="booking-fallback">Voor online boeken is JavaScript nodig. Mail ons gerust op <a href="mailto:info@gipfellodge.at">info@gipfellodge.at</a>, dan helpen wij u persoonlijk verder.</p></noscript>
         </div>
         <p class="booking-fallback" id="contact">Boeken lukt niet? Mail <a href="mailto:info@gipfellodge.at?subject=Boeking%20Gipfel%20Lodge">info@gipfellodge.at</a> en wij reageren persoonlijk.</p>
@@ -115,5 +141,5 @@
 </footer>
 </div>
 <script src="assets/js/home.js?v=20261229-calm-proof" defer></script>
-<script src="https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.js"></script>
+<script src="assets/js/calendar.js?v=20261230-wire-real-data" defer></script>
 </body></html>

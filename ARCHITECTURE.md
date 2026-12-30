@@ -305,7 +305,7 @@ not overridden with fragile site CSS. Open: payment provider (Mollie/Stripe)
 appears not yet activated in MyTourist while direct payment is required —
 confirm before guests can complete a paid booking.
 
-## Booking backend (PHP on SiteGround, not yet live)
+## Booking backend (PHP on SiteGround)
 `api/` holds a small PHP backend for the own booking flow
 (`beschikbaarheid.html` → `boeking.html` → `bedankt.html`), replacing the
 MyTourist widget once proven: `calendar.php` (month view),
@@ -317,6 +317,14 @@ MyTourist widget once proven: `calendar.php` (month view),
 the deposit is paid. Secrets live outside `public_html` in
 `gipfel-config.php` (one level above the site root, gitignored, owner-filled;
 see `gipfel-config.example.php` and `BACKEND-SITEGROUND.md`). No keys in
-repo, front-end, responses or logs. Status: code in PR, not merged/deployed;
-pages still run on mock data until dummy-profile + Mollie test-key testing
-passes.
+repo, front-end, responses or logs. Status 2026-12-30: backend merged
+(PR #10) and deployed by the owner to the test subdomain
+test.gipfellodge.at with the real-profile MyTourist token and a Mollie test
+key in the config; `api/health.php` and the read-only calendar/availability
+endpoints verified live. The three flow pages are wired to that read-only
+data in a local proof (own calendar on `boeken.html` replacing the widget,
+`assets/js/calendar.js` + `assets/css/calendar.css`; logies-only price
+labelled as such on steps 2–3, no invented total/deposit). Submitting is
+behind `BOOKING_SUBMIT_ENABLED = false` in `assets/js/boeking.js` until a
+dummy-profile test booking passes — the real token must never receive a
+test booking. Flow pages keep `noindex` until go-live.

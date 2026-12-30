@@ -10,14 +10,14 @@
 <title>Uw gegevens — Gipfel Lodge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/beschikbaarheid.css?v=20261229-booking-step3-proof">
-<link rel="stylesheet" href="assets/css/booking-flow.css?v=20261229-pay-icons-visa-under-mastercard">
+<link rel="stylesheet" href="assets/css/beschikbaarheid.css?v=20261230-wire-real-data">
+<link rel="stylesheet" href="assets/css/booking-flow.css?v=20261230-sticky-summary">
 </head>
 <body class="availability-page booking-flow-page">
-<!-- Proof page (2026-12-29): step 3 of the mock booking flow. Nothing
-     is sent, stored or paid; a valid demo submit only navigates to the
-     bedankt.html proof. In production this posts to our own backend,
-     which creates the MyTourist booking and starts the Mollie payment. -->
+<!-- Step 3 (wired to real read-only data 2026-12-30): dates/persons come
+     from the query string, the logies price from api/availability.php.
+     Submitting is behind BOOKING_SUBMIT_ENABLED in assets/js/boeking.js,
+     currently OFF, so no booking can be created yet. -->
 <svg class="button-shape-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <clipPath id="gipfelRoundedHex" clipPathUnits="objectBoundingBox">
@@ -43,8 +43,8 @@
   </div>
 
   <section class="flow-card date-bar" aria-label="Uw gekozen periode">
-    <span class="dates">za 1 mei 2027<span class="arrow" aria-hidden="true">&rarr;</span>za 22 mei 2027</span>
-    <span class="meta">21 nachten &middot; 2 personen</span>
+    <span class="dates" id="dateBarDates">Uw periode</span>
+    <span class="meta" id="dateBarMeta"></span>
   </section>
 
   <div class="booking-grid">
@@ -52,23 +52,11 @@
       <img class="summary-photo" src="assets/images/pictures/winter-outside.webp" alt="Gipfel Lodge in de sneeuw, aan de voet van de bergen bij Eben im Pongau">
       <div class="summary-body">
         <h2>Gipfel Lodge<br>Eben - Flachau</h2>
-        <p class="summary-dates">za 1 mei &rarr; za 22 mei 2027<br>21 nachten &middot; 2 personen</p>
-        <details class="summary-details" id="summaryDetails">
-          <summary>Prijsopbouw</summary>
-          <ul class="summary-lines">
-            <li><span>Verblijf</span><span>&euro; 5.460,00</span></li>
-            <li><span>Toeristenbelasting</span><span>&euro; 525,00</span></li>
-            <li><span>Bedlinnen / handdoeken</span><span>&euro; 209,50</span></li>
-            <li><span>Mobiliteitsbijdrage</span><span>&euro; 105,00</span></li>
-            <li><span>Eindschoonmaak</span><span>&euro; 295,00</span></li>
-          </ul>
-        </details>
+        <p class="summary-dates" id="summaryDates"></p>
         <ul class="summary-lines">
-          <li class="is-total"><span>Totaal</span><span>&euro; 6.594,50</span></li>
-          <li class="is-due"><span>Aanbetaling (30%) &mdash; nu te betalen</span><span>&euro; 1.978,35</span></li>
-          <li><span>Restant &mdash; te betalen voor aankomst</span><span>&euro; 4.616,15</span></li>
+          <li class="is-total"><span>Logiesprijs</span><span id="summaryLogies">Laden&hellip;</span></li>
         </ul>
-        <p class="summary-note">U betaalt nu alleen de aanbetaling. Het restant betaalt u voor aankomst; u ontvangt daarvoor tijdig een betaallink per e-mail.</p>
+        <p class="summary-note" id="summaryNote">De logiesprijs is exclusief vaste kosten (zoals eindschoonmaak en linnengoed) en toeristenbelasting. Het totaal en de aanbetaling berekent ons boekingssysteem bij het bevestigen; u betaalt nu alleen de aanbetaling en ontvangt voor het restant tijdig een betaallink per e-mail.</p>
       </div>
     </aside>
 
@@ -122,14 +110,14 @@
             <label for="country">Land</label>
             <select id="country" name="country" autocomplete="country-name" required>
               <option value="">Selecteer&hellip;</option>
-              <option>Nederland</option>
-              <option>België</option>
-              <option>Duitsland</option>
-              <option>Oostenrijk</option>
-              <option>Zwitserland</option>
-              <option>Frankrijk</option>
-              <option>Verenigd Koninkrijk</option>
-              <option>Anders</option>
+              <option value="NL">Nederland</option>
+              <option value="BE">België</option>
+              <option value="DE">Duitsland</option>
+              <option value="AT">Oostenrijk</option>
+              <option value="CH">Zwitserland</option>
+              <option value="FR">Frankrijk</option>
+              <option value="GB">Verenigd Koninkrijk</option>
+              <option value="">Anders</option>
             </select>
             <span class="field-error">Kies uw land.</span>
           </div>
@@ -149,7 +137,7 @@
 
       <section class="flow-card form-card" aria-labelledby="payTitle">
         <h2 id="payTitle">Betalen</h2>
-        <p class="section-note">U betaalt nu de aanbetaling van &euro; 1.978,35. Kies hoe u wilt betalen.</p>
+        <p class="section-note">U betaalt nu alleen de aanbetaling. Kies hoe u wilt betalen.</p>
         <div class="pay-options" role="radiogroup" aria-label="Betaalmethode">
           <label class="pay-option">
             <input type="radio" name="payment" value="ideal" checked>
@@ -182,7 +170,7 @@
           <span class="field-error">Ga akkoord met de voorwaarden om verder te gaan.</span>
         </div>
         <p class="form-error-summary" id="errorSummary" role="alert"></p>
-        <div class="mobile-total"><span>Nu te betalen (aanbetaling)</span><strong>&euro; 1.978,35</strong></div>
+        <div class="mobile-total"><span>Logiesprijs (excl. vaste kosten)</span><strong id="mobileLogies">Laden&hellip;</strong></div>
         <button type="submit" class="submit-button">Bevestigen en betalen</button>
       </section>
     </form>
@@ -191,5 +179,5 @@
 
 <footer class="flow-footer">Gipfel Lodge &middot; Eben im Pongau</footer>
 
-<script src="assets/js/boeking.js?v=20261229-booking-step3-proof" defer></script>
+<script src="assets/js/boeking.js?v=20261230-wire-real-data" defer></script>
 </body></html>

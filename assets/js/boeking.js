@@ -1,11 +1,89 @@
-/* Step 3 proof (2026-12-29): mock only. Builds the date-of-birth rows
-   for the mock party size, fills the arrival-time options, opens the
-   price breakdown on desktop, and validates the form. A valid demo
-   submit sends and stores nothing — it only navigates to the
-   bedankt.html proof. In production this posts to our own backend,
-   which creates the MyTourist booking and starts the Mollie payment;
-   no token or payment data ever touches this file. */
-const MOCK_PERSONS = 2;
+/* Step 3 (wired to real read-only data 2026-12-30).
+   Dates/persons come from the query string (boeken.html -> beschikbaarheid.html
+   -> here); the logies price is fetched read-only from
+   api/availability.php. That price excludes fixed costs and tourist tax,
+   so this page never shows an invented total or deposit: MyTourist
+   calculates those on the invoice when the booking is created.
+
+   SUBMIT IS DELIBERATELY OFF. BOOKING_SUBMIT_ENABLED must stay false until
+   a test booking has been done against a dummy MyTourist profile; the
+   live backend token belongs to the real profile, so a submit here would
+   create a real booking and block dates on other channels. When the flag
+   is flipped, the form POSTs to api/bookings.php (same-origin relative
+   path) and redirects to the Mollie checkoutUrl it returns. */
+const BOOKING_SUBMIT_ENABLED = false;
+
+const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
+const dateShort = new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+
+function parseDate(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return null;
+  const [y, m, d] = iso.split("-").map(Number);
+  const date = new Date(y, m - 1, d);
+  return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d ? date : null;
+}
+
+const params = new URLSearchParams(window.location.search);
+const stay = {
+  arrival: params.get("arrival"),
+  departure: params.get("departure"),
+  persons: Math.min(10, Math.max(1, parseInt(params.get("persons"), 10) || 2))
+};
+const arrivalDate = parseDate(stay.arrival);
+const departureDate = parseDate(stay.departure);
+const stayValid = arrivalDate && departureDate && departureDate > arrivalDate;
+const nights = stayValid ? Math.round((departureDate - arrivalDate) / 86400000) : 0;
+
+function renderStay() {
+  const meta = stayValid
+    ? `${nights} ${nights === 1 ? "nacht" : "nachten"} · ${stay.persons} ${stay.persons === 1 ? "persoon" : "personen"}`
+    : "";
+  const dates = stayValid
+    ? `${dateShort.format(arrivalDate)} → ${dateShort.format(departureDate)}`
+    : "Kies eerst uw datums";
+  document.getElementById("dateBarDates").textContent = dates;
+  document.getElementById("dateBarMeta").textContent = meta;
+  document.getElementById("summaryDates").innerHTML = "";
+  document.getElementById("summaryDates").append(
+    document.createTextNode(dates),
+    document.createElement("br"),
+    document.createTextNode(meta)
+  );
+}
+
+function loadLogiesPrice() {
+  const summaryEl = document.getElementById("summaryLogies");
+  const mobileEl = document.getElementById("mobileLogies");
+  if (!stayValid) {
+    summaryEl.textContent = "—";
+    mobileEl.textContent = "—";
+    document.getElementById("summaryNote").textContent =
+      "Er zijn geen geldige datums gekozen. Ga terug naar de kalender om uw periode te kiezen.";
+    return;
+  }
+  fetch(`api/availability.php?arrival=${stay.arrival}&departure=${stay.departure}`, {
+    headers: { Accept: "application/json" }
+  }).then((response) =>
+    response.json().catch(() => ({})).then((data) => {
+      if (!response.ok) throw new Error(data.error || "availability_unavailable");
+      return data;
+    })
+  ).then((data) => {
+    if (data.available && data.logiesTotal != null) {
+      const formatted = euro.format(Number(data.logiesTotal));
+      summaryEl.textContent = formatted;
+      mobileEl.textContent = formatted;
+    } else {
+      summaryEl.textContent = "Niet beschikbaar";
+      mobileEl.textContent = "Niet beschikbaar";
+      document.getElementById("summaryNote").textContent =
+        "Deze periode is niet meer beschikbaar. Kies andere datums in de kalender.";
+    }
+  }).catch(() => {
+    summaryEl.textContent = "—";
+    mobileEl.textContent = "—";
+  });
+}
 
 function fillSelect(select, values, placeholder) {
   const first = document.createElement("option");
@@ -45,7 +123,7 @@ function buildDobRows() {
   const months = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
   const thisYear = new Date().getFullYear();
   const years = Array.from({ length: thisYear - 1929 }, (_, i) => String(thisYear - i));
-  for (let guest = 1; guest <= MOCK_PERSONS; guest += 1) {
+  for (let guest = 1; guest <= stay.persons; guest += 1) {
     const row = document.createElement("div");
     row.className = "dob-row";
     const who = document.createElement("span");
@@ -72,14 +150,6 @@ function buildArrivalTimes() {
     option.textContent = `${hh}.${mm}`;
     select.append(option);
   }
-}
-
-function initSummaryDetails() {
-  const details = document.getElementById("summaryDetails");
-  const desktop = window.matchMedia("(min-width: 901px)");
-  const sync = () => { details.open = desktop.matches; };
-  sync();
-  desktop.addEventListener("change", sync);
 }
 
 function fieldWrap(input) {
@@ -125,12 +195,83 @@ function initForm() {
       return;
     }
     summary.classList.remove("is-visible");
-    /* Demo only: no data is sent or stored. */
-    window.location.href = "bedankt.html";
+    if (!stayValid) {
+      summary.textContent = "Er zijn geen geldige datums gekozen. Ga terug naar de kalender.";
+      summary.classList.add("is-visible");
+      return;
+    }
+    if (!BOOKING_SUBMIT_ENABLED) {
+      /* Proof safeguard: never POST while the backend token is the real
+         MyTourist profile. See the flag comment at the top of this file. */
+      summary.textContent = "Online bevestigen is nog niet geopend: er is niets verstuurd " +
+        "en er is geen boeking gemaakt. Mail ons gerust op info@gipfellodge.at, " +
+        "dan helpen wij u persoonlijk verder.";
+      summary.classList.add("is-visible");
+      summary.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    submitBooking(form, summary);
   });
 }
 
+/* Real submit path, only reachable when BOOKING_SUBMIT_ENABLED is true.
+   Payload matches api/bookings.php; the backend re-checks availability,
+   creates the (optional) MyTourist booking + invoice and starts the
+   Mollie payment for the deposit from that invoice. */
+function submitBooking(form, summary) {
+  const value = (id) => document.getElementById(id).value.trim();
+  const birthdates = [];
+  for (let guest = 1; guest <= stay.persons; guest += 1) {
+    birthdates.push(
+      `${value(`dob${guest}Year`)}-${value(`dob${guest}Month`)}-${value(`dob${guest}Day`)}`
+    );
+  }
+  const payload = {
+    arrival: stay.arrival,
+    departure: stay.departure,
+    guests: stay.persons,
+    /* Backend does not forward birthdates yet (MyTourist guests endpoint);
+       sent along so the field is ready when it does. */
+    guestsBirthdates: birthdates,
+    guest: {
+      firstName: value("firstName"),
+      lastName: value("lastName"),
+      email: value("email"),
+      phone: value("phone"),
+      address: value("address"),
+      zipcode: value("postcode"),
+      city: value("city"),
+      country: value("country")
+    },
+    remark: value("remark"),
+    /* Select shows 15.00 style; backend validation expects HH:MM. */
+    expectedArrivalTime: value("arrivalTime").replace(".", ":"),
+    paymentMethod: (form.querySelector('input[name="payment"]:checked') || {}).value || "ideal",
+    termsAccepted: document.getElementById("terms").checked
+  };
+  const button = form.querySelector(".submit-button");
+  button.disabled = true;
+  fetch("api/bookings.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(payload)
+  }).then((response) =>
+    response.json().catch(() => ({})).then((data) => {
+      if (!response.ok || !data.checkoutUrl) {
+        throw new Error(data.error || "booking_failed");
+      }
+      window.location.href = data.checkoutUrl;
+    })
+  ).catch(() => {
+    button.disabled = false;
+    summary.textContent = "Het bevestigen is niet gelukt. Controleer uw gegevens " +
+      "en probeer het opnieuw, of mail naar info@gipfellodge.at.";
+    summary.classList.add("is-visible");
+  });
+}
+
+renderStay();
+loadLogiesPrice();
 buildDobRows();
 buildArrivalTimes();
-initSummaryDetails();
 initForm();
