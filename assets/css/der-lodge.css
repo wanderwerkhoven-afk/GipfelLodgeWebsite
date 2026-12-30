@@ -89,3 +89,16 @@
 .der-plan-btn{border-radius:999px}
 @media(max-width:900px){.der-floors{grid-template-columns:1fr;max-width:560px}}
 @media(prefers-reduced-motion:reduce){.der-floor-card,.der-floor-track,.der-floor-track img{transition:none}.der-floor-card{opacity:1;transform:none}}
+/* Galerie als Prechtlgut bilder-chalet: titelblok + verticale fotoreeks */
+.der-gallery-section{background:#fff;padding:110px 0 30px}
+.der-gallery-head{text-align:center;margin:0 auto 64px;padding:0 20px}
+.der-gallery-head h2{font:500 clamp(52px,7vw,92px)/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;margin:18px 0 30px;color:var(--color-stone-charcoal)}
+.der-gallery-rule{display:flex;align-items:center;justify-content:center;gap:14px}
+.der-gallery-rule span{display:block;width:72px;height:1px;background:var(--color-natural-oak)}
+.der-gallery-rule i{display:block;width:7px;height:7px;background:var(--color-natural-oak);transform:rotate(45deg)}
+.der-gallery-stream{max-width:1160px;margin:0 auto;padding:0 24px;display:grid;gap:30px}
+.der-gallery-photo{margin:0;aspect-ratio:3/2;background:var(--color-section-taupe);overflow:hidden;opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.der-gallery-photo.in{opacity:1;transform:none}
+.der-gallery-photo img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+@media(max-width:760px){.der-gallery-section{padding:80px 0 0}.der-gallery-head{margin-bottom:44px}.der-gallery-stream{padding:0;max-width:none}}
+@media(prefers-reduced-motion:reduce){.der-gallery-photo{opacity:1;transform:none;transition:none}}
