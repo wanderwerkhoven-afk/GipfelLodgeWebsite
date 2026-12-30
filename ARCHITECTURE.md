@@ -373,7 +373,8 @@ Facebook bewust niet. Nieuwsbriefformulier is nog niet aangesloten.
 
 `der-gipfel-lodge.html` herbouwd in Prechtlgut-structuur met
 `assets/css/der-lodge.css`: hero "DER / Gipfel Lodge" zonder knop,
-sticky in-pagina menu (De Lodge – Uitrusting – Galerie), premium-chalet
+niet-sticky in-pagina menu (01. DE LODGE – 02. UITRUSTING –
+03. GALERIE), premium-chalet
 infoblok, 6 KPI-kaarten met oak iconen (135 m², 2–10 personen,
 115 m² tuin, sauna privé, open living, 4 slaapkamers; 3×2 desktop,
 2×3 mobiel), indeling-cards per verdieping (Begane grond / 1e / 2e
