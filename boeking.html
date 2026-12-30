@@ -11,9 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/beschikbaarheid.css?v=20261230-quote-breakdown">
+<link rel="stylesheet" href="assets/css/chrome.css?v=20261230-chrome-uitrol3">
 <link rel="stylesheet" href="assets/css/booking-flow.css?v=20261230-quote-breakdown">
 </head>
-<body class="availability-page booking-flow-page">
+<body class="availability-page booking-flow-page chrome-menu-standalone">
 <!-- Step 3 (wired to real read-only data 2026-12-30): dates/persons come
      from the query string, the logies price from api/availability.php.
      Submitting is behind BOOKING_SUBMIT_ENABLED in assets/js/boeking.js,
@@ -25,16 +26,26 @@
     </clipPath>
   </defs>
 </svg>
-<header class="flow-header">
-  <a class="flow-logo topbar-logo" href="index.html" aria-label="Gipfel Lodge — naar de homepage"><span class="logo-text-part left">GIPFEL</span><img src="assets/images/logo-Topbar.png" alt="Gipfel Lodge"><span class="logo-text-part right">LODGE</span></a>
-  <ol class="booking-steps" aria-label="Persoonlijke gegevens">
+<header class="topbar is-scrolled"><div class="topbar-inner">
+<a class="topbar-logo-left" href="index.html" aria-label="Gipfel Lodge — naar de homepage"><span class="logo-word">Gipfel</span><img src="assets/images/logo-Topbar.png" alt=""><span class="logo-word">Lodge</span></a>
+<ol class="booking-steps" aria-label="Persoonlijke gegevens">
     <li class="is-done"><span class="step-dot" aria-hidden="true">&#10003;</span><span class="sr-only">Stap 1 afgerond: datum gekozen</span></li>
     <li class="step-line" aria-hidden="true"></li>
     <li class="is-done"><span class="step-dot" aria-hidden="true">&#10003;</span><span class="sr-only">Stap 2 afgerond: verblijf gekozen</span></li>
     <li class="step-line" aria-hidden="true"></li>
     <li class="is-current" aria-current="step"><span class="step-dot" aria-hidden="true">3</span><span class="sr-only">Stap 3: persoonlijke gegevens en betalen</span></li>
-  </ol>
-</header>
+  </ol><div class="topbar-right"><span class="topbar-lang" lang="nl" aria-label="Huidige taal: Nederlands">NL</span>
+<button class="menu-trigger" id="menuToggle" type="button" aria-label="Open navigatie" aria-controls="navigation" aria-expanded="false"><span class="menu-trigger-label">Menu</span><span class="menu-circle" aria-hidden="true"><span></span><span></span></span></button></div>
+<nav class="nav chrome-nav" id="navigation" aria-label="Hoofdnavigatie" aria-hidden="true" inert><span class="nav-eyebrow">Ontdek Gipfel Lodge</span><div class="nav-menu-items">
+<div class="nav-group nav-group-single"><a class="nav-primary-link" href="index.html">Home</a></div>
+<details class="nav-group"><summary><a class="nav-primary-link" href="der-gipfel-lodge.html">Der Gipfel Lodge</a><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><a href="der-gipfel-lodge.html#der-lodge">Der Lodge</a></li><li><a href="der-gipfel-lodge.html#wellness">Wellness</a></li><li><a href="der-gipfel-lodge.html#uitrusting">Uitrusting</a></li><li><a href="der-gipfel-lodge.html#plattegrond">Plattegrond</a></li></ul></details>
+<details class="nav-group"><summary><span class="nav-primary-label">Activiteiten / Regio</span><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><span class="nav-future" title="Pagina wordt voorbereid">Winter</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Zomer</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Bezienswaardigheden</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Regio</span></li></ul></details>
+<details class="nav-group"><summary><span class="nav-primary-label">Gastronomie</span><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><span class="nav-future" title="Pagina wordt voorbereid">Restaurants</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Berghutten</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Broodjes service</span></li></ul></details>
+<details class="nav-group"><summary><a class="nav-primary-link" href="boeken.html">Boeken / Aanvraag</a><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><a href="boeken.html">Boeken</a></li><li><a href="mailto:info@gipfellodge.at?subject=Aanvraag%20verblijf%20Gipfel%20Lodge">Aanvragen</a></li></ul></details>
+<details class="nav-group"><summary><span class="nav-primary-label">Info / Service</span><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><a href="mailto:info@gipfellodge.at">Contact</a></li><li><span class="nav-future" title="Pagina wordt voorbereid">Route</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">FAQ</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Boekingsvoorwaarden</span></li></ul></details>
+</div><span class="nav-footnote"><span>Eben im Pongau · Oostenrijk</span><span class="nav-lang">NL</span></span></nav>
+</div></header>
+<div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
 
 <main class="flow-main">
   <div>
@@ -177,7 +188,52 @@
   </div>
 </main>
 
-<footer class="flow-footer">Gipfel Lodge &middot; Eben im Pongau</footer>
+<footer class="footer" aria-label="Voettekst">
+  <div class="footer-newsletter">
+    <div class="nl-accent" aria-hidden="true"></div>
+    <h2>Blijf op de hoogte</h2>
+    <p>Ontvang als eerste nieuws over Gipfel Lodge, seizoensmomenten en beschikbaarheid in Eben im Pongau.</p>
+    <form class="nl-form" id="newsletterForm" novalidate>
+      <input type="text" name="voornaam" placeholder="Voornaam" autocomplete="given-name" aria-label="Voornaam">
+      <input type="text" name="achternaam" placeholder="Achternaam" autocomplete="family-name" aria-label="Achternaam">
+      <input type="email" name="email" placeholder="E-mailadres" autocomplete="email" aria-label="E-mailadres">
+      <button type="submit">Aanmelden</button>
+    </form>
+    <p class="nl-proof-note" id="newsletterNote">Proof: de nieuwsbrief-aanmelding is nog niet aangesloten.</p>
+  </div>
+  <div class="footer-main">
+    <div class="footer-col">
+      <a class="footer-logo" href="index.html" aria-label="Gipfel Lodge — naar de homepage"><img src="assets/images/logo-Topbar.png" alt="" loading="lazy"><span>Gipfel<br>Lodge</span></a>
+      <p class="footer-tagline">Rust &amp; luxe in de Alpen, in Eben im Pongau vlak bij Flachau.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <p>Gipfel Lodge<br><span class="footer-placeholder">[adres volgt]</span><br>Eben im Pongau · Salzburgerland</p>
+      <p><span class="footer-placeholder">[telefoon volgt]</span></p>
+      <a href="mailto:info@gipfellodge.at">info@gipfellodge.at</a>
+    </div>
+    <nav class="footer-col" aria-label="Rechtliches">
+      <h3>Rechtliches</h3>
+      <a href="#" title="PDF wordt later gekoppeld">Allgemeine Bedingungen</a>
+      <a href="#" title="Pagina wordt later gemaakt">Datenschutz &amp; Cookies</a>
+      <a href="#" title="Pagina wordt later gemaakt">Impressum</a>
+      <a href="#" title="Pagina wordt later gemaakt">Hausordnung</a>
+      <a href="#" title="FAQ-pagina wordt later gemaakt">FAQ</a>
+    </nav>
+    <div class="footer-col">
+      <h3>Folge uns</h3>
+      <div class="social-row">
+        <a class="social-circle" href="https://www.instagram.com/gipfellodge" target="_blank" rel="noopener noreferrer" aria-label="Gipfel Lodge op Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg></a>
+        <span class="social-circle is-inactive" aria-label="Facebook volgt later" title="Facebook volgt later"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H9.5v3H12v7h2.5z"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottombar">
+    <span>&copy; <span id="year">2026</span> Gipfel Lodge</span>
+    <span>Eben im Pongau · Salzburgerland · Oostenrijk</span>
+  </div>
+</footer>
 
 <script src="assets/js/boeking.js?v=20261230-guestid-submit" defer></script>
+<script src="assets/js/chrome.js?v=20261230-chrome-uitrol3" defer></script>
 </body></html>

@@ -351,3 +351,20 @@ button + dynamic summary on `bedankt.html`. Expected arrival time is
 converted to the MyTourist docs format (`15.00`). Flow pages keep
 `noindex` until go-live; live Mollie keys (backend + MyTourist) only
 after the go-live checklist.
+
+## Chrome fase 1 (2026-12-30)
+
+Eén gedeelde chrome op alle pagina's (`assets/css/chrome.css` +
+`assets/js/chrome.js`, geladen na de pagina-CSS): topbar met logo links
+als "Gipfel – logo – Lodge" en menu rechts (transparant over de hero,
+wit gescrold), menu-overlay in de structuur van der-gipfel-lodge zonder
+Reviews, footer in Onkl Xonna-structuur (nieuwsbriefblok + Contact /
+Rechtliches / Folge uns) in het lichte huisstijlpalet, en een sticky
+bodembar (desktop Anreise | Abreise | Anfragen | Buchen, mobiel alleen
+Anfragen | Buchen; charcoal van Anfragen loopt door achter de afgeronde
+Buchen-hoek). Bodembar alleen op index/der-gipfel-lodge/boeken, niet
+tijdens checkout-stappen 2–3 en bedankt; daar staat de
+stappenindicator in de topbar. Reviews-sectie is van de homepage
+verwijderd. Adres/telefoon zijn zichtbare placeholders, legal-links
+wijzen naar `#` tot de pagina's/PDF's er zijn, Instagram is gelinkt,
+Facebook bewust niet. Nieuwsbriefformulier is nog niet aangesloten.
