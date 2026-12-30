@@ -368,3 +368,20 @@ stappenindicator in de topbar. Reviews-sectie is van de homepage
 verwijderd. Adres/telefoon zijn zichtbare placeholders, legal-links
 wijzen naar `#` tot de pagina's/PDF's er zijn, Instagram is gelinkt,
 Facebook bewust niet. Nieuwsbriefformulier is nog niet aangesloten.
+
+## Der Gipfel Lodge fase 2 + tekst centreren (2026-12-30)
+
+`der-gipfel-lodge.html` herbouwd in Prechtlgut-structuur met
+`assets/css/der-lodge.css`: hero "DER / Gipfel Lodge" zonder knop,
+sticky in-pagina menu (De Lodge – Uitrusting – Galerie), premium-chalet
+infoblok, 6 KPI-kaarten met oak iconen (135 m², 2–10 personen,
+115 m² tuin, sauna privé, open living, 4 slaapkamers; 3×2 desktop,
+2×3 mobiel), indeling-cards per verdieping (Begane grond / 1e / 2e
+verdieping) met disabled "Plattegrond volgt"-knoppen tot de
+plattegronden er zijn, uitrusting in 6 blokken, galerij als verticale
+fotostapel links met sticky tekstkolom rechts (mobiel gestapeld), en
+FAQ uit bekende feiten met placeholder-link naar de toekomstige
+FAQ-pagina. Duitse mengeling eruit. Homepage-sectieteksten (Welkom,
+Voorzieningen-intro, Direct boeken) gecentreerd via override onderaan
+`assets/css/home.css`; KPI-blok, voorzieningen-grid, galerij-labels en
+footer-kolommen blijven links.
