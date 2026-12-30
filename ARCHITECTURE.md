@@ -407,23 +407,21 @@ Footer-inhoud gecentreerd zoals Onkl Xonna: kolommen als blok in het
 midden, tekst/logo/social-iconen per kolom gecentreerd, onderbalk
 gecentreerd (desktop en mobiel).
 
-## Topbar-varianten proof (2026-12-30)
+## Topbar V7 glas vastgezet (2026-12-30)
 
-Proof-mechaniek om 7 topbar-stijlen te vergelijken: in het
-menu-overlay staat een sectie "Topbar-variant (proof)" met 7 knoppen
-(V1 Oak-bruin huidig, V2 Ivory/wit, V3 Altijd transparant, V4 Hout,
-V5 Charcoal, V6 Taupe zacht, V7 Glas = zwevende pill met
-backdrop-blur). Klik zet `body[data-topbar-variant]`, keuze blijft in
-localStorage; `?topbar=v3` forceert een variant. Stijlen staan
-onderaan `assets/css/chrome.css`, knoppen worden geïnjecteerd door
-`assets/js/chrome.js` (alle pagina's). Logo gecentreerd en hamburger
-rechts in alle varianten. Na keuze: winnende variant vastzetten en
-proof-mechaniek verwijderen.
+V7 Glas (zwevende pill met backdrop-blur, charcoal logo/tekst, taupe
+hamburgercirkel over hero en charcoal cirkel met ivory lijnen gescrold)
+is gekozen uit 7 proof-varianten en staat nu onvoorwaardelijk in
+`assets/css/chrome.css`. De proof-mechaniek (variant-knoppen in het
+menu, `body[data-topbar-variant]`, localStorage-keuze en
+`?topbar=`-parameter in `assets/js/chrome.js`) is verwijderd; een oude
+opgeslagen variantkeuze heeft geen effect meer. Logo gecentreerd,
+hamburger rechts.
 
 Pill-knoppen (2026-12-30): alle knoppen pill-vormig (ronde zijkanten,
 geen hexagon-clip). Bodembar terug naar Onkl-vorm: flush onderaan,
 rechte onderkant, alleen bovenhoeken rond, Buchen met grote ronde
-linkerbovenhoek over Anfragen heen. Logo iets dikker en groter
-(`assets/images/logo-Topbar-half.svg`, lijnen halverwege oud en dik),
-in topbar charcoal/zwart in plaats van goud, footer ivory op hout.
-Topbar standaard V7 glas; variant-knoppen blijven voorlopig in het menu.
+linkerbovenhoek over Anfragen heen. Logo originele dunne lijnen
+(`assets/images/logo-Topbar.png`), iets groter weergegeven, in topbar
+charcoal/zwart in plaats van goud, footer ivory op hout. De
+verdikte logo-varianten (logo-Topbar-dik/half) zijn verwijderd.

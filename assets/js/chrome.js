@@ -92,51 +92,27 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 })();
 
-/* PROOF 2026-12-30: 7 topbar-varianten, wisselknoppen in menu-overlay.
-   Keuze in localStorage; ?topbar=v3 forceert een variant (screenshot-hulp). */
+/* Menu-gedrag: 1e klik op hoofdpagina met submenu klapt uit,
+   2e klik op hetzelfde item navigeert naar die pagina.
+   Zonder pagina (Info / Service) klapt het alleen uit/in.
+   Items zonder submenu navigeren direct. */
 (() => {
   'use strict';
-  const variants = [
-    ['v1', 'V1 · Oak-bruin (huidig)'],
-    ['v2', 'V2 · Ivory/wit'],
-    ['v3', 'V3 · Altijd transparant'],
-    ['v4', 'V4 · Hout'],
-    ['v5', 'V5 · Charcoal'],
-    ['v6', 'V6 · Taupe zacht'],
-    ['v7', 'V7 · Glas'],
-  ];
-  const KEY = 'gipfel-topbar-variant-proof';
-  const fromUrl = new URLSearchParams(location.search).get('topbar');
-  let current = variants.some(([v]) => v === fromUrl) ? fromUrl
-    : (localStorage.getItem(KEY) || 'v7');
-  if (!variants.some(([v]) => v === current)) current = 'v1';
-
-  const nav = document.querySelector('.chrome-nav');
-  let buttons = [];
-  function apply(v) {
-    current = v;
-    document.body.dataset.topbarVariant = v;
-    try { localStorage.setItem(KEY, v); } catch (e) {}
-    buttons.forEach((b) => b.classList.toggle('is-active', b.dataset.variant === v));
-  }
-  if (nav) {
-    const section = document.createElement('div');
-    section.className = 'topbar-variant-proof';
-    section.innerHTML = '<span class="tvp-label">Topbar-variant (proof)</span>';
-    const row = document.createElement('div');
-    row.className = 'tvp-buttons';
-    buttons = variants.map(([v, label]) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.dataset.variant = v;
-      b.textContent = label;
-      b.addEventListener('click', () => apply(v));
-      row.appendChild(b);
-      return b;
+  document.querySelectorAll('.chrome-nav details.nav-group > summary').forEach((summary) => {
+    summary.addEventListener('click', (e) => {
+      const details = summary.parentElement;
+      const link = summary.querySelector('a.nav-primary-link');
+      if (!link) return; // alleen uit-/inklappen
+      if (!details.open) {
+        e.preventDefault();
+        document.querySelectorAll('.chrome-nav details.nav-group[open]')
+          .forEach((d) => { if (d !== details) d.open = false; });
+        details.open = true;
+      } else if (!e.target.closest('a')) {
+        e.preventDefault();
+        window.location.href = link.href;
+      }
+      // open + klik op de link zelf: normale navigatie
     });
-    section.appendChild(row);
-    const footnote = nav.querySelector('.nav-footnote');
-    if (footnote) nav.insertBefore(section, footnote); else nav.appendChild(section);
-  }
-  apply(current);
+  });
 })();

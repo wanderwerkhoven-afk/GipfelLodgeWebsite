@@ -29,15 +29,9 @@
 .chrome-nav .nav-primary-link,.chrome-nav .nav-primary-label{font:500 clamp(24px,2.6vw,34px)/1.2 var(--serif);color:var(--chrome-ivory);text-decoration:none}
 .chrome-nav summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .chrome-nav summary::-webkit-details-marker{display:none}
-.chrome-nav .nav-expand-icon{flex:none;width:26px;height:26px;border:1px solid rgba(255,255,255,.35);border-radius:50%;position:relative}
-.chrome-nav .nav-expand-icon::before,.chrome-nav .nav-expand-icon::after{content:"";position:absolute;left:50%;top:50%;background:#fff;transform:translate(-50%,-50%)}
-.chrome-nav .nav-expand-icon::before{width:11px;height:1.5px}
-.chrome-nav .nav-expand-icon::after{width:1.5px;height:11px;transition:transform .25s}
-.chrome-nav details[open] .nav-expand-icon::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
 .chrome-nav .nav-submenu{list-style:none;margin:8px 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
 .chrome-nav .nav-submenu a{color:#D5CFCA;font-size:14px;text-decoration:none}
 .chrome-nav .nav-submenu a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.chrome-nav .nav-future{color:rgba(242,239,232,.55);font-size:14px}
 .chrome-nav .nav-footnote{display:flex;justify-content:space-between;gap:20px;max-width:1080px}
 .chrome-nav .nav-lang{letter-spacing:.18em}
 .menu-backdrop{z-index:999}
@@ -299,78 +293,30 @@ a.social-circle:hover{background:var(--color-natural-oak);color:#383936}
    gecentreerd, kleinere maat (52px/19px) blijft. */
 .footer-logo span{line-height:1}
 
-/* ---------- PROOF 2026-12-30: 7 topbar-varianten, wisselbaar via menu ----------
-   Alleen proof-mechaniek: body[data-topbar-variant="v1..v7"], knoppen in
-   menu-overlay, keuze in localStorage. Logo gecentreerd + hamburger rechts
-   blijft in alle varianten. V1 = huidig oak-bruin. */
-.topbar-variant-proof{max-width:1080px;margin:26px 0 8px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
-.topbar-variant-proof .tvp-label{display:block;font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-.topbar-variant-proof .tvp-buttons{display:flex;flex-wrap:wrap;gap:8px}
-.topbar-variant-proof button{background:transparent;border:1px solid rgba(251,249,244,.45);color:var(--chrome-ivory);border-radius:999px;padding:8px 14px;font:600 12px var(--sans);letter-spacing:.04em;cursor:pointer}
-.topbar-variant-proof button:hover{border-color:var(--chrome-ivory)}
-.topbar-variant-proof button.is-active{background:var(--color-natural-oak);border-color:var(--color-natural-oak);color:var(--color-stone-charcoal)}
+/* ---------- Topbar V7 glas, vastgezet 2026-12-30 ----------
+   Gekozen uit 7 proof-varianten; variant-knoppen/localStorage/?topbar=
+   verwijderd. Zwevende pill met transparante blur (backdrop-filter),
+   ook over hero; charcoal tekst en charcoal logo (niet goud), taupe
+   hamburgercirkel over hero, charcoal cirkel met ivory lijnen zodra
+   gescrold (.topbar.is-scrolled hierboven wint op specificiteit).
+   Selectoren met body .topbar-prefix behouden de specificiteit van de
+   oude body[data-topbar-variant="v7"]-regels (o.a. mobiele flow-pagina's). */
 .topbar{transition:background .35s,box-shadow .35s,border-color .35s,padding .35s}
 .topbar-inner{transition:background .35s,box-shadow .35s,border-radius .35s}
-
-/* V1 Oak-bruin (huidig) — bestaande regels hierboven, geen override nodig. */
-
-/* V2 Ivory/wit: gescrold ivory balk, charcoal tekst, goud logo, taupe cirkel. */
-body[data-topbar-variant="v2"]>.topbar.is-scrolled{background:var(--chrome-ivory);border-bottom-color:rgba(56,57,54,.10);box-shadow:0 6px 22px rgba(56,57,54,.07);color:var(--color-stone-charcoal)}
-body[data-topbar-variant="v2"] .topbar.is-scrolled .topbar-logo-left{color:var(--gold)}
-body[data-topbar-variant="v2"] .topbar.is-scrolled .topbar-logo-left img{filter:brightness(0) saturate(100%) invert(61%) sepia(13%) saturate(996%) hue-rotate(347deg) brightness(91%) contrast(87%)}
-body[data-topbar-variant="v2"] .topbar.is-scrolled .menu-circle{background:var(--color-section-taupe)}
-body[data-topbar-variant="v2"] .topbar.is-scrolled .menu-circle span{background:var(--color-stone-charcoal)}
-
-/* V3 Altijd transparant: nooit een balk; over hero wit met schaduw,
-   gescrold charcoal tekst/logo zwevend over de pagina. */
-body[data-topbar-variant="v3"]>.topbar,body[data-topbar-variant="v3"]>.topbar.is-scrolled{background:transparent;border-bottom-color:transparent;box-shadow:none}
-body[data-topbar-variant="v3"]>.topbar:not(.is-scrolled){background:linear-gradient(180deg,rgba(56,57,54,.38),transparent)}
-body[data-topbar-variant="v3"] .topbar.is-scrolled .topbar-logo-left{color:var(--color-stone-charcoal);text-shadow:0 1px 12px rgba(251,249,244,.9)}
-body[data-topbar-variant="v3"] .topbar.is-scrolled .topbar-logo-left img{filter:brightness(0) saturate(100%) invert(20%) sepia(5%) saturate(500%) hue-rotate(60deg) brightness(95%) contrast(90%) drop-shadow(0 1px 8px rgba(251,249,244,.9))}
-body[data-topbar-variant="v3"] .topbar.is-scrolled .topbar-lang,body[data-topbar-variant="v3"] .topbar.is-scrolled .menu-trigger-label{color:var(--color-stone-charcoal);text-shadow:0 1px 12px rgba(251,249,244,.9)}
-body[data-topbar-variant="v3"] .topbar.is-scrolled .menu-circle{background:var(--color-section-taupe);box-shadow:0 4px 16px rgba(56,57,54,.18)}
-body[data-topbar-variant="v3"] .topbar.is-scrolled .menu-circle span{background:var(--color-stone-charcoal)}
-
-/* V4 Hout: gescrold barnwood zoals footer, ivory tekst/logo, oak cirkel. */
-body[data-topbar-variant="v4"]>.topbar.is-scrolled{background-color:#36271c;background-image:linear-gradient(rgba(31,22,16,.55),rgba(31,22,16,.62)),var(--footer-wood);background-size:100% 100%,auto 100%;background-position:center,center;background-repeat:no-repeat,repeat-x;border-bottom-color:rgba(255,249,241,.14);box-shadow:0 8px 26px rgba(31,22,16,.35);color:var(--footer-heading)}
-body[data-topbar-variant="v4"] .topbar.is-scrolled .topbar-logo-left{color:var(--footer-heading)}
-body[data-topbar-variant="v4"] .topbar.is-scrolled .topbar-logo-left img{filter:brightness(0) invert(1)}
-body[data-topbar-variant="v4"] .topbar.is-scrolled .topbar-lang,body[data-topbar-variant="v4"] .topbar.is-scrolled .menu-trigger-label{color:var(--footer-heading)}
-body[data-topbar-variant="v4"] .topbar.is-scrolled .menu-circle{background:var(--color-natural-oak)}
-body[data-topbar-variant="v4"] .topbar.is-scrolled .menu-circle span{background:var(--color-stone-charcoal)}
-
-/* V5 Charcoal: gescrold charcoal balk, ivory tekst/logo, oak cirkel. */
-body[data-topbar-variant="v5"]>.topbar.is-scrolled{background:var(--color-stone-charcoal);border-bottom-color:rgba(251,249,244,.10);box-shadow:0 8px 26px rgba(30,30,28,.28);color:var(--chrome-ivory)}
-body[data-topbar-variant="v5"] .topbar.is-scrolled .topbar-logo-left{color:var(--chrome-ivory)}
-body[data-topbar-variant="v5"] .topbar.is-scrolled .topbar-logo-left img{filter:brightness(0) invert(1)}
-body[data-topbar-variant="v5"] .topbar.is-scrolled .topbar-lang,body[data-topbar-variant="v5"] .topbar.is-scrolled .menu-trigger-label{color:var(--chrome-ivory)}
-body[data-topbar-variant="v5"] .topbar.is-scrolled .menu-circle{background:var(--color-natural-oak)}
-body[data-topbar-variant="v5"] .topbar.is-scrolled .menu-circle span{background:var(--color-stone-charcoal)}
-
-/* V6 Taupe zacht: gescrold taupe balk, charcoal tekst, goud logo,
-   limestone cirkel. */
-body[data-topbar-variant="v6"]>.topbar.is-scrolled{background:var(--color-section-taupe);border-bottom-color:var(--color-travertine);box-shadow:0 6px 22px rgba(56,57,54,.08);color:var(--color-stone-charcoal)}
-body[data-topbar-variant="v6"] .topbar.is-scrolled .topbar-logo-left{color:var(--gold)}
-body[data-topbar-variant="v6"] .topbar.is-scrolled .topbar-logo-left img{filter:brightness(0) saturate(100%) invert(61%) sepia(13%) saturate(996%) hue-rotate(347deg) brightness(91%) contrast(87%)}
-body[data-topbar-variant="v6"] .topbar.is-scrolled .menu-circle{background:var(--color-limestone)}
-body[data-topbar-variant="v6"] .topbar.is-scrolled .menu-circle span{background:var(--color-stone-charcoal)}
-
-/* V7 Glas: zwevende pill met transparante blur (backdrop-filter), ook over
-   hero; charcoal tekst én charcoal logo (niet goud), taupe cirkel. */
-body[data-topbar-variant="v7"]>.topbar,body[data-topbar-variant="v7"]>.topbar.is-scrolled{background:transparent;border-bottom-color:transparent;box-shadow:none;padding:14px clamp(14px,3vw,36px) 0}
-body[data-topbar-variant="v7"] .topbar-inner{background:rgba(251,249,244,.48);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.65);border-radius:999px;box-shadow:0 12px 34px rgba(56,57,54,.16);padding:8px 12px 8px clamp(20px,3vw,36px);height:64px}
-body[data-topbar-variant="v7"] .topbar-logo-left{color:var(--color-stone-charcoal);text-shadow:none}
-body[data-topbar-variant="v7"] .topbar-logo-left img{filter:brightness(0) saturate(100%) invert(20%) sepia(5%) saturate(500%) hue-rotate(60deg) brightness(95%) contrast(90%)}
-body[data-topbar-variant="v7"] .topbar-lang,body[data-topbar-variant="v7"] .menu-trigger-label{color:var(--color-stone-charcoal);text-shadow:none}
-body[data-topbar-variant="v7"] .menu-circle{background:var(--color-section-taupe);width:46px;height:46px}
-body[data-topbar-variant="v7"] .menu-circle span{background:var(--color-stone-charcoal)}
-@media(max-width:760px){body[data-topbar-variant="v7"] .topbar-inner{height:56px;padding:6px 8px 6px 18px}body[data-topbar-variant="v7"] .menu-circle{width:42px;height:42px}}
+body>.topbar,body>.topbar.is-scrolled{background:transparent;border-bottom-color:transparent;box-shadow:none;padding:14px clamp(14px,3vw,36px) 0}
+body .topbar .topbar-inner{background:rgba(251,249,244,.48);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.65);border-radius:999px;box-shadow:0 12px 34px rgba(56,57,54,.16);padding:8px 12px 8px clamp(20px,3vw,36px);height:64px}
+body .topbar .topbar-logo-left{color:var(--color-stone-charcoal);text-shadow:none}
+body .topbar .topbar-logo-left img{filter:brightness(0) saturate(100%) invert(20%) sepia(5%) saturate(500%) hue-rotate(60deg) brightness(95%) contrast(90%)}
+body .topbar .topbar-lang,body .topbar .menu-trigger-label{color:var(--color-stone-charcoal);text-shadow:none}
+body .topbar .menu-circle{background:var(--color-section-taupe);width:46px;height:46px}
+body .topbar .menu-circle span{background:var(--color-stone-charcoal)}
+@media(max-width:760px){body .topbar .topbar-inner{height:56px;padding:6px 8px 6px 18px}body .topbar .menu-circle{width:42px;height:42px}}
 
 /* ---------- PROOF 2026-12-30: pill-knoppen + logo dikker/groter ----------
    Alle knoppen volledig rond (999px) i.p.v. faceted hexagon.
    Logo: logo-Topbar.png (originele dunne lijnen; verdikt was te dik,
    teruggezet 2026-12-30),
-   iets groter, woorden vetter. Default topbar-variant V7 glas. */
+   iets groter, woorden vetter. Topbar V7 glas (zie hierboven). */
 .btn,.cal-continue,.rate-book-button,.submit-button,.lodge-outline-cta,
 .lodge-solid-cta,.der-plan-btn,.topbar .topbar-book,.booking-cta-button,
 .hero-book,.price-info-button,.more-info-pill,.review-open-btn,.menu-button,
@@ -408,7 +354,7 @@ a.btn.booking-cta-button{
 /* Submenu-items onder elkaar 2026-12-30 (niet naast elkaar), desktop+mobiel */
 .chrome-nav .nav-submenu{flex-direction:column;flex-wrap:nowrap;gap:2px}
 .chrome-nav .nav-submenu li{display:block}
-.chrome-nav .nav-submenu a,.chrome-nav .nav-submenu .nav-future{display:block;padding:5px 0}
+.chrome-nav .nav-submenu a{display:block;padding:5px 0}
 
 /* ---------- FAQ overal consistent 2026-12-30 ----------
    Eén gedeelde accordeon-stijl voor der (.der-faq) en activiteiten
