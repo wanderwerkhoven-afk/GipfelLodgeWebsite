@@ -41,12 +41,17 @@ gipfel_endpoint(function (array $config): void {
         'rate_id' => (string) $check['rateId'],
         'debtor_id' => (string) $debtor['id'],
         'number_of_guests' => $b['guests'],
-        'expected_arrival_time' => $b['expectedArrivalTime'] ?? null,
+        // Docs format is 15.00, form sends 15:00.
+        'expected_arrival_time' => gipfel_expected_arrival_time_mt($b['expectedArrivalTime'] ?? null),
         'note' => !empty($b['remark'])
             ? substr('Website: ' . $b['remark'], 0, 500)
             : 'Website boeking',
         'channel_reference' => 'WEB-' . (int) round(microtime(true) * 1000),
     ], fn ($v) => $v !== null && $v !== ''));
+
+    // Birthdates to MyTourist guests (best effort, warnings only).
+    $warnings = gipfel_forward_birthdates(
+        $config, $booking['id'], $b['guestsBirthdates'] ?? null);
 
     $invoiceId = $booking['invoice']['id'] ?? null;
     if ($invoiceId === null) {
@@ -90,5 +95,12 @@ gipfel_endpoint(function (array $config): void {
         ], $invoice['product_lines'] ?? []),
         'touristTax' => (float) ($invoice['tourist_tax']['amount'] ?? 0),
         'checkoutUrl' => $payment['_links']['checkout']['href'] ?? null,
+        // GuestID personal booking page (validated MyTourist https URL).
+        // Frontend keeps it in sessionStorage, never in a query string.
+        'guestIdUrl' => gipfel_safe_mybooking_url($booking['mybooking_url'] ?? null),
+        'arrival' => $b['arrival'],
+        'departure' => $b['departure'],
+        'persons' => $b['guests'],
+        'warnings' => $warnings,
     ]);
 });

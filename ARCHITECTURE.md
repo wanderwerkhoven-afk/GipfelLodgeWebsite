@@ -317,8 +317,11 @@ rate and deposit percent are not exposed as settings by the MyTourist API,
 so they are derived automatically from the most recent suitable invoice
 (`tourist_tax.amount` / guests / nights and `financial.deposit_amount` /
 `financial.total_amount_incl_vat`, only when the arithmetic is clean,
-cached 6h next to the config; response carries
-`touristTaxSource`/`depositSource`), with owner-filled config values as
+cached 6h next to the config; channel invoices are pre-filtered on their
+own fields, the search reaches ~13 months back with a bookings→invoice
+fallback route, and the response carries `touristTaxSource`/
+`depositSource` plus a counts-only `derivation` diagnosis), with
+owner-filled config values as
 override/fallback — neither available means `priceComplete:false` +
 `missing[]`, never invented; the charged deposit still comes from the
 invoice),
@@ -336,7 +339,15 @@ key in the config; `api/health.php` and the read-only calendar/availability
 endpoints verified live. The three flow pages are wired to that read-only
 data in a local proof (own calendar on `boeken.html` replacing the widget,
 `assets/js/calendar.js` + `assets/css/calendar.css`; logies-only price
-labelled as such on steps 2–3, no invented total/deposit). Submitting is
-behind `BOOKING_SUBMIT_ENABLED = false` in `assets/js/boeking.js` until a
-dummy-profile test booking passes — the real token must never receive a
-test booking. Flow pages keep `noindex` until go-live.
+labelled as such on steps 2–3, no invented total/deposit). Submitting is ON
+(`BOOKING_SUBMIT_ENABLED = true`, owner approved 2026-12-30) for the test
+subdomain: real MyTourist token + Mollie test key in the backend config,
+Mollie also activated inside MyTourist with a test key so the remainder
+can be paid via GuestID. Guest birthdates are forwarded via
+`POST /bookings/{id}/guests/{guest_id}` (best effort); the booking
+response carries the validated `mybooking_url` as `guestIdUrl`, which
+step 3 stores in sessionStorage (never a query string) for the GuestID
+button + dynamic summary on `bedankt.html`. Expected arrival time is
+converted to the MyTourist docs format (`15.00`). Flow pages keep
+`noindex` until go-live; live Mollie keys (backend + MyTourist) only
+after the go-live checklist.

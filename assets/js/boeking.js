@@ -1,4 +1,4 @@
-/* Step 3 (wired to real read-only data 2026-12-30).
+/* Step 3 (wired to real data 2026-12-30).
    Dates/persons come from the query string (boeken.html -> beschikbaarheid.html
    -> here); the full price breakdown is fetched read-only from
    api/quote.php — same rekensom as the MyTourist widget (Verblijf +
@@ -6,13 +6,14 @@
    aanbetaling, restant). The invoice MyTourist creates at booking
    remains the definitive amount.
 
-   SUBMIT IS DELIBERATELY OFF. BOOKING_SUBMIT_ENABLED must stay false until
-   a test booking has been done against a dummy MyTourist profile; the
-   live backend token belongs to the real profile, so a submit here would
-   create a real booking and block dates on other channels. When the flag
-   is flipped, the form POSTs to api/bookings.php (same-origin relative
-   path) and redirects to the Mollie checkoutUrl it returns. */
-const BOOKING_SUBMIT_ENABLED = false;
+   SUBMIT IS ON for the test subdomain (owner approved 2026-12-30):
+   backend config there holds the real MyTourist token + a Mollie TEST
+   key, so a submit creates a real (optional) booking but pays with
+   test money. Before go-live on the real domain: swap in the Mollie
+   live key (backend config AND inside MyTourist for GuestID remainder
+   payments), remove noindex, and run the go-live checklist. Do not
+   point this flag at a live Mollie key before that. */
+const BOOKING_SUBMIT_ENABLED = true;
 
 const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 const dateShort = new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
@@ -238,8 +239,7 @@ function initForm() {
       return;
     }
     if (!BOOKING_SUBMIT_ENABLED) {
-      /* Proof safeguard: never POST while the backend token is the real
-         MyTourist profile. See the flag comment at the top of this file. */
+      /* Safeguard if the flag is ever flipped back off. */
       summary.textContent = "Online bevestigen is nog niet geopend: er is niets verstuurd " +
         "en er is geen boeking gemaakt. Mail ons gerust op info@gipfellodge.at, " +
         "dan helpen wij u persoonlijk verder.";
@@ -267,8 +267,7 @@ function submitBooking(form, summary) {
     arrival: stay.arrival,
     departure: stay.departure,
     guests: stay.persons,
-    /* Backend does not forward birthdates yet (MyTourist guests endpoint);
-       sent along so the field is ready when it does. */
+    /* Backend forwards these via the MyTourist guests endpoint. */
     guestsBirthdates: birthdates,
     guest: {
       firstName: value("firstName"),
@@ -297,6 +296,18 @@ function submitBooking(form, summary) {
       if (!response.ok || !data.checkoutUrl) {
         throw new Error(data.error || "booking_failed");
       }
+      /* Keep the GuestID link + summary for bedankt.html in
+         sessionStorage (same tab, survives the Mollie redirect);
+         never put the personal GuestID URL in a query string. */
+      try {
+        sessionStorage.setItem("gipfelBookingSummary", JSON.stringify({
+          bookingId: data.bookingId,
+          guestIdUrl: data.guestIdUrl || null,
+          arrival: data.arrival, departure: data.departure,
+          persons: data.persons, total: data.total,
+          deposit: data.deposit, remainder: data.remainder
+        }));
+      } catch (e) { /* bedankt falls back to e-mail confirmation */ }
       window.location.href = data.checkoutUrl;
     })
   ).catch(() => {

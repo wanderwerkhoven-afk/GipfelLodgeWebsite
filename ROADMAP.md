@@ -410,9 +410,17 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [x] Local proof wiring the three pages to real read-only data (own
   calendar replacing the widget, logies price labelled, submit behind
   `BOOKING_SUBMIT_ENABLED = false`); not merged/deployed yet.
-- [ ] Test booking end-to-end in a dummy profile (never against the real
-  token); then flip the submit flag, remove `noindex`, link flow publicly,
-  retire widget, deploy to the real domain.
+- [x] Derivation hardening (channel invoices skipped, ~13 months back,
+  safe `derivation` diagnosis), GuestID button + dynamic summary on
+  `bedankt.html`, birthdates forwarded, arrival-time format fixed, and
+  submit flag flipped ON for the test subdomain (owner approved
+  2026-12-30; Mollie test keys in backend config and inside MyTourist).
+- [ ] Owner test booking on test.gipfellodge.at (May 2027, 2 persons,
+  own e-mail): deposit via Mollie test checkout, remainder via GuestID,
+  verify booking/invoice/payments in MyTourist, then cancel the test
+  booking so dates reopen on all channels.
+- [ ] Go-live: Mollie live keys (backend config + MyTourist), remove
+  `noindex`, link flow publicly, deploy to the real domain.
 - [x] Read-only quote calculation built locally (`api/quote.php` +
   `gipfel_quote()` in `api/_lib.php`): logies + required products +
   tourist tax = total/deposit/remainder, mock-tested against the real

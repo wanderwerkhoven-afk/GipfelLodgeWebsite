@@ -11,13 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/beschikbaarheid.css?v=20261229-booking-step3-proof">
-<link rel="stylesheet" href="assets/css/booking-flow.css?v=20261229-booking-step3-proof">
+<link rel="stylesheet" href="assets/css/booking-flow.css?v=20261230-guestid-submit">
 </head>
 <body class="availability-page booking-flow-page thanks-page">
-<!-- Proof page (2026-12-29): payment-completed page of the mock flow.
-     In production the guest lands here after a successful Mollie
-     payment, once the backend has registered it on the MyTourist
-     invoice; amounts then come from the real booking. -->
+<!-- Payment-completed page: guest lands here after Mollie checkout.
+     Summary + GuestID link come from sessionStorage (set by boeking.js
+     before the Mollie redirect); without it, no amounts are shown and
+     the confirmation e-mail / GuestID mail link is the fallback. -->
 <svg class="button-shape-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <clipPath id="gipfelRoundedHex" clipPathUnits="objectBoundingBox">
@@ -44,19 +44,20 @@
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
       <h1>Betaling voltooid</h1>
-      <p class="lead">Dank u wel — uw aanbetaling is ontvangen en uw verblijf bij Gipfel Lodge is bevestigd. U ontvangt de bevestiging met alle details per e-mail. Voor het restant sturen wij u voor aankomst een betaallink.</p>
+      <p class="lead">Dank u wel — uw aanbetaling is ontvangen en uw verblijf bij Gipfel Lodge is bevestigd. U ontvangt de bevestiging met alle details per e-mail. Het restant betaalt u voor aankomst via de betaallink in GuestID.</p>
 
-      <ul class="summary-lines thanks-summary" aria-label="Samenvatting van uw boeking">
+      <ul class="summary-lines thanks-summary" id="thanksSummary" aria-label="Samenvatting van uw boeking" hidden>
         <li><span>Verblijf</span><span>Gipfel Lodge Eben - Flachau</span></li>
-        <li><span>Aankomst</span><span>za 1 mei 2027, vanaf 15.00</span></li>
-        <li><span>Vertrek</span><span>za 22 mei 2027, tot 10.00</span></li>
-        <li><span>Personen</span><span>2</span></li>
-        <li><span>Totaal</span><span>&euro; 6.594,50</span></li>
-        <li class="is-due"><span>Aanbetaling betaald</span><span>&euro; 1.978,35</span></li>
-        <li><span>Restant &mdash; te betalen voor aankomst</span><span>&euro; 4.616,15</span></li>
+        <li><span>Aankomst</span><span id="thanksArrival"></span></li>
+        <li><span>Vertrek</span><span id="thanksDeparture"></span></li>
+        <li><span>Personen</span><span id="thanksPersons"></span></li>
+        <li><span>Totaal</span><span id="thanksTotal"></span></li>
+        <li class="is-due"><span>Aanbetaling betaald</span><span id="thanksDeposit"></span></li>
+        <li><span>Restant &mdash; te betalen voor aankomst via GuestID</span><span id="thanksRemainder"></span></li>
       </ul>
 
       <div class="thanks-actions">
+        <a class="submit-button is-guestid" id="guestIdButton" href="#" rel="noopener" hidden>Bekijk je boeking in GuestID</a>
         <a class="submit-button" href="index.html">Terug naar home</a>
         <a class="submit-button is-secondary" href="index.html#lodge">Bekijk de lodge</a>
       </div>
@@ -65,4 +66,36 @@
 </main>
 
 <footer class="flow-footer">Gipfel Lodge &middot; Eben im Pongau</footer>
+<script>
+(function () {
+  var data = null;
+  try { data = JSON.parse(sessionStorage.getItem("gipfelBookingSummary") || "null"); } catch (e) {}
+  if (!data) return;
+  var euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
+  var fmt = new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  function date(iso) {
+    var p = String(iso || "").split("-").map(Number);
+    return p.length === 3 ? fmt.format(new Date(p[0], p[1] - 1, p[2])) : "";
+  }
+  if (data.arrival && data.departure && data.total != null) {
+    document.getElementById("thanksArrival").textContent = date(data.arrival) + ", vanaf 15.00";
+    document.getElementById("thanksDeparture").textContent = date(data.departure) + ", tot 10.00";
+    document.getElementById("thanksPersons").textContent = data.persons;
+    document.getElementById("thanksTotal").textContent = euro.format(Number(data.total));
+    document.getElementById("thanksDeposit").textContent = euro.format(Number(data.deposit));
+    document.getElementById("thanksRemainder").textContent = euro.format(Number(data.remainder));
+    document.getElementById("thanksSummary").hidden = false;
+  }
+  /* Only link to a validated MyTourist https URL (no open redirect). */
+  try {
+    var url = new URL(data.guestIdUrl);
+    if (url.protocol === "https:" &&
+        (url.hostname === "mytourist.cloud" || url.hostname.endsWith(".mytourist.cloud"))) {
+      var button = document.getElementById("guestIdButton");
+      button.href = url.href;
+      button.hidden = false;
+    }
+  } catch (e) { /* no button; guest gets the GuestID link by e-mail */ }
+})();
+</script>
 </body></html>

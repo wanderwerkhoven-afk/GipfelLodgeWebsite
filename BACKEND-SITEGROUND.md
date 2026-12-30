@@ -28,12 +28,18 @@ de backend praat met MyTourist en Mollie. De sleutel verlaat de server nooit.
   geschikte factuur (toeristenbelasting / personen / nachten en
   aanbetaling / totaal, alleen als dat schoon uitkomt; 6 uur gecachet in
   `gipfel-quote-cache.json` naast de config, buiten `public_html`).
-  Config-waarden (`TOURIST_TAX_PER_PERSON_PER_NIGHT`, `DEPOSIT_PERCENT`)
-  winnen als override als je ze invult. Lukt afleiden niet en staat er
-  niets in de config, dan verzint de quote niets: `priceComplete:false` en
+  Kanaalfacturen (Booking.com/Airbnb, vaak zonder toeristenbelasting en
+  met 0%/100% aanbetaling) worden eerst op hun eigen velden weggefilterd,
+  de zoektocht gaat tot ~13 maanden terug en valt zo nodig terug op
+  recente boekingen → hun factuur. Config-waarden
+  (`TOURIST_TAX_PER_PERSON_PER_NIGHT`, `DEPOSIT_PERCENT`) winnen als
+  override als je ze invult. Lukt afleiden niet en staat er niets in de
+  config, dan verzint de quote niets: `priceComplete:false` en
   `missing[]` noemt wat er mist (`tourist_tax`, `deposit_percent`).
   `touristTaxSource`/`depositSource` in de response tonen de herkomst
-  (`invoice`, `config` of `null`).
+  (`invoice`, `config` of `null`) en `derivation` geeft een veilige
+  diagnose met alleen tellingen (facturen gezien, boekingen gecontroleerd,
+  afwijsredenen) zodat live te zien is waarom afleiden eventueel faalt.
 - `api/bookings.php` (POST) — maakt debiteur + boeking in MyTourist, haalt de
   echte factuur op en start een Mollie-betaling voor de aanbetaling.
 - `api/mollie-webhook.php` (POST) — Mollie meldt "betaald", de backend
@@ -124,12 +130,24 @@ key met één klik vervangen; de oude werkt dan direct niet meer. Plak de
 nieuwe waarde zelf in `gipfel-config.php` buiten `public_html`. Er hoeft
 niets in de code of in GitHub te veranderen.
 
-## Nog te controleren in het dummyprofiel
+## Testboeking op het test-subdomein (2026-12-30)
 
-- Geboortedatums van alle gasten (stap 3 verzamelt ze) hebben geen
-  gedocumenteerd veld bij het aanmaken van een boeking via de API. Check of
-  MyTourist ze via `guests[]` accepteert; zo niet, beslissen of ze in een
-  notitie mogen of dat het formulier ze niet meer vraagt.
+- Submit staat aan (`BOOKING_SUBMIT_ENABLED = true`) met het echte
+  MyTourist-token en een Mollie **test**-key in de config; Mollie is ook
+  in MyTourist zelf geactiveerd met een test-key (voor restantbetaling
+  via GuestID). Een testboeking landt dus echt in de administratie en
+  blokkeert datums tot hij geannuleerd wordt — annuleer hem na de test.
+- Geboortedatums gaan mee via `POST /bookings/{id}/guests/{guest_id}`
+  (`birthday` als `YYYYMMDD`, best effort met waarschuwing in de response
+  als het mislukt). Aankomsttijd wordt omgezet naar het docs-formaat
+  `15.00`. De GuestID-link (`mybooking_url`, alleen https op
+  mytourist.cloud) gaat via sessionStorage naar de bedankt-pagina,
+  nooit in een querystring.
+- Vóór livegang: live Mollie-keys in config én in MyTourist, `noindex`
+  eraf, flow publiek linken.
+
+## Nog te controleren
+
 - Of een optie-boeking de datums blokkeert voor andere kanalen
   (Booking.com/Airbnb) zolang de betaling openstaat, en na hoeveel tijd we
   een onbetaalde optie automatisch annuleren.
