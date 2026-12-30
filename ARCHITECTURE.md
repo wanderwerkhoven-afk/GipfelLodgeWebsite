@@ -405,3 +405,16 @@ in de divider, mobiel crème fade. Cache-bust
 Footer-inhoud gecentreerd zoals Onkl Xonna: kolommen als blok in het
 midden, tekst/logo/social-iconen per kolom gecentreerd, onderbalk
 gecentreerd (desktop en mobiel).
+
+## Topbar-varianten proof (2026-12-30)
+
+Proof-mechaniek om 7 topbar-stijlen te vergelijken: in het
+menu-overlay staat een sectie "Topbar-variant (proof)" met 7 knoppen
+(V1 Oak-bruin huidig, V2 Ivory/wit, V3 Altijd transparant, V4 Hout,
+V5 Charcoal, V6 Taupe zacht, V7 Glas = zwevende pill met
+backdrop-blur). Klik zet `body[data-topbar-variant]`, keuze blijft in
+localStorage; `?topbar=v3` forceert een variant. Stijlen staan
+onderaan `assets/css/chrome.css`, knoppen worden geïnjecteerd door
+`assets/js/chrome.js` (alle pagina's). Logo gecentreerd en hamburger
+rechts in alle varianten. Na keuze: winnende variant vastzetten en
+proof-mechaniek verwijderen.

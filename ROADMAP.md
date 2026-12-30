@@ -451,3 +451,6 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
   met charcoal logo/hamburger, logo gecentreerd, oude houten footer
   (bergrand-divider + barnwood) terug met nieuwe footer-inhoud;
   zie ARCHITECTURE.md.
+- [ ] Topbar-variant kiezen uit 7 proof-varianten (knoppen in menu,
+  V1 oak t/m V7 glas); daarna winnende stijl vastzetten en
+  proof-mechaniek verwijderen.
