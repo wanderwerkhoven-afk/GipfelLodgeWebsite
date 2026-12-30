@@ -1,9 +1,10 @@
 /* Step 3 (wired to real read-only data 2026-12-30).
    Dates/persons come from the query string (boeken.html -> beschikbaarheid.html
-   -> here); the logies price is fetched read-only from
-   api/availability.php. That price excludes fixed costs and tourist tax,
-   so this page never shows an invented total or deposit: MyTourist
-   calculates those on the invoice when the booking is created.
+   -> here); the full price breakdown is fetched read-only from
+   api/quote.php — same rekensom as the MyTourist widget (Verblijf +
+   Toeristenbelasting + bedlinnen/mobiliteit/eindschoonmaak = totaal,
+   aanbetaling, restant). The invoice MyTourist creates at booking
+   remains the definitive amount.
 
    SUBMIT IS DELIBERATELY OFF. BOOKING_SUBMIT_ENABLED must stay false until
    a test booking has been done against a dummy MyTourist profile; the
@@ -51,36 +52,72 @@ function renderStay() {
   );
 }
 
-function loadLogiesPrice() {
-  const summaryEl = document.getElementById("summaryLogies");
+function summaryLine(label, amount, className, detail) {
+  const li = document.createElement("li");
+  if (className) li.className = className;
+  const labelEl = document.createElement("span");
+  labelEl.textContent = label;
+  if (detail) {
+    const detailEl = document.createElement("small");
+    detailEl.className = "summary-detail";
+    detailEl.textContent = detail;
+    labelEl.append(detailEl);
+  }
+  const amountEl = document.createElement("span");
+  amountEl.textContent = euro.format(Number(amount));
+  li.append(labelEl, amountEl);
+  return li;
+}
+
+function loadQuote() {
+  const linesEl = document.getElementById("summaryLines");
   const mobileEl = document.getElementById("mobileLogies");
+  const mobileLabel = document.getElementById("mobileTotalLabel");
+  const noteEl = document.getElementById("summaryNote");
   if (!stayValid) {
-    summaryEl.textContent = "—";
     mobileEl.textContent = "—";
-    document.getElementById("summaryNote").textContent =
+    noteEl.textContent =
       "Er zijn geen geldige datums gekozen. Ga terug naar de kalender om uw periode te kiezen.";
     return;
   }
-  fetch(`api/availability.php?arrival=${stay.arrival}&departure=${stay.departure}`, {
+  fetch(`api/quote.php?arrival=${stay.arrival}&departure=${stay.departure}` +
+        `&persons=${stay.persons}`, {
     headers: { Accept: "application/json" }
   }).then((response) =>
     response.json().catch(() => ({})).then((data) => {
-      if (!response.ok) throw new Error(data.error || "availability_unavailable");
+      if (!response.ok) throw new Error(data.error || "quote_unavailable");
       return data;
     })
   ).then((data) => {
-    if (data.available && data.logiesTotal != null) {
-      const formatted = euro.format(Number(data.logiesTotal));
-      summaryEl.textContent = formatted;
-      mobileEl.textContent = formatted;
+    if (data.available && data.total != null) {
+      linesEl.innerHTML = "";
+      (data.lines || []).forEach((line) => {
+        linesEl.append(summaryLine(line.label, line.amount, "", line.detail));
+      });
+      linesEl.append(summaryLine("Totaalbedrag incl. btw", data.total, "is-total"));
+      if (data.deposit != null) {
+        linesEl.append(summaryLine(
+          `Aanbetaling${data.depositPercent != null ? ` (${data.depositPercent}%)` : ""} — nu te betalen`,
+          data.deposit, "is-due"));
+        mobileLabel.textContent = "Aanbetaling nu te betalen";
+        mobileEl.textContent = euro.format(Number(data.deposit));
+      } else {
+        mobileLabel.textContent = "Totaalbedrag incl. btw";
+        mobileEl.textContent = euro.format(Number(data.total));
+      }
+      if (data.remainder != null) {
+        linesEl.append(summaryLine("Restant — later via betaallink", data.remainder, ""));
+      }
+      if (!data.priceComplete) {
+        noteEl.textContent = "Let op: deze prijsopbouw is nog niet compleet. " +
+          "Het definitieve totaal en de aanbetaling staan op de factuur bij het bevestigen.";
+      }
     } else {
-      summaryEl.textContent = "Niet beschikbaar";
       mobileEl.textContent = "Niet beschikbaar";
-      document.getElementById("summaryNote").textContent =
+      noteEl.textContent =
         "Deze periode is niet meer beschikbaar. Kies andere datums in de kalender.";
     }
   }).catch(() => {
-    summaryEl.textContent = "—";
     mobileEl.textContent = "—";
   });
 }
@@ -271,7 +308,7 @@ function submitBooking(form, summary) {
 }
 
 renderStay();
-loadLogiesPrice();
+loadQuote();
 buildDobRows();
 buildArrivalTimes();
 initForm();

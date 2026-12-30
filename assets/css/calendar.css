@@ -1,44 +1,54 @@
 /* Own booking calendar (step 1), Gipfel Lodge style. Data: api/calendar.php
-   (read-only). Available vs unavailable must read at a glance: available
-   days sit on a clear olive tint with the nightly price, unavailable days
-   are flat warm grey, muted and struck through. */
+   (read-only). Two months side by side on desktop, stacked on mobile.
+   Day cells must read at a glance: available = clear olive surface with
+   dark text and nightly price, unavailable = flat warm grey, muted and
+   struck through, past = bare and pale with no surface at all. */
+body.booking-page .booking-layout{display:block}
+body.booking-page .booking-heading{max-width:680px;margin-bottom:clamp(28px,4vw,44px)}
+body.booking-page .booking-heading h1{margin-bottom:14px}
+body.booking-page .booking-heading p{max-width:600px}
+body.booking-page .booking-card{padding:clamp(24px,3.5vw,44px)}
 .booking-calendar{color:#383936}
-.cal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}
-.cal-month{font:500 clamp(24px,2.4vw,30px)/1.15 var(--serif);text-transform:capitalize}
-.cal-nav{display:flex;gap:8px}
-.cal-nav button{width:40px;height:40px;border:1px solid #D7CABB;border-radius:8px;background:#FBF9F4;color:#383936;font-size:18px;cursor:pointer;transition:background .2s,border-color .2s}
-.cal-nav button:hover:not(:disabled){background:#F2EFE8;border-color:#B9A888}
-.cal-nav button:disabled{opacity:.35;cursor:default}
-.cal-hint{min-height:22px;margin:0 0 14px;font-size:14px;color:#65615B}
+.cal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.cal-hint{min-height:22px;margin:8px 0 0;font-size:15px;color:#65615B}
 .cal-hint.is-error{color:#8A4B2A}
-.cal-grid{min-height:372px;align-content:start}
+.cal-nav{display:flex;gap:8px;flex:none}
+.cal-nav button{width:44px;height:44px;border:1px solid #C9BBA3;border-radius:8px;background:#FBF9F4;color:#383936;font-size:20px;cursor:pointer;transition:background .2s,border-color .2s}
+.cal-nav button:hover:not(:disabled){background:#F2EFE8;border-color:#68705A}
+.cal-nav button:disabled{opacity:.35;cursor:default}
+.cal-months{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);min-height:430px;align-content:start}
+.cal-month{font:500 clamp(24px,2.4vw,30px)/1.15 var(--serif);text-transform:capitalize;margin:0 0 14px}
 .cal-weekdays,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cal-weekdays{margin-bottom:6px}
 .cal-weekdays span{text-align:center;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A8174;padding:4px 0}
-.cal-day{appearance:none;border:1px solid transparent;border-radius:8px;min-height:58px;padding:7px 4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit;background:transparent;color:#383936}
-.cal-day .cal-num{font-size:15px;font-weight:500;line-height:1}
-.cal-day .cal-price{font-size:11px;line-height:1;color:#525A45}
+.cal-day{appearance:none;border:1px solid transparent;border-radius:8px;min-height:60px;padding:7px 4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit;background:transparent;color:#383936}
+.cal-day .cal-num{font-size:16px;font-weight:600;line-height:1}
+.cal-day .cal-price{font-size:11px;font-weight:600;line-height:1;color:#3F4A33}
 .cal-day.is-empty{visibility:hidden}
-.cal-day.is-available{background:#DFE4D2;border-color:#C3CBAE;cursor:pointer}
-.cal-day.is-available:hover{background:#D2DABE;border-color:#68705A}
-.cal-day.is-unavailable{background:#DDD6C9;color:#8A8174;cursor:not-allowed}
-.cal-day.is-unavailable .cal-num{text-decoration:line-through;text-decoration-thickness:1.5px}
-.cal-day.is-unavailable .cal-price{color:#A79C8C}
-.cal-day.is-past{background:transparent;color:#B9B0A0;cursor:default}
-.cal-day.is-past .cal-num{text-decoration:none}
-.cal-day.is-in-range{background:#B9C49E;border-color:#9AA982}
+.cal-day.is-available{background:#CBD6B4;border-color:#93A473;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.cal-day.is-available:hover{background:#B7C69A;border-color:#525A45;transform:translateY(-1px)}
+.cal-day.is-available:focus-visible{outline:2px solid #525A45;outline-offset:2px}
+.cal-day.is-closed-arrival{background:#DCE2CC;border-color:#B4BFA0;border-style:dashed}
+.cal-day.is-closed-arrival:hover{background:#DCE2CC;border-color:#93A473;transform:none}
+.cal-day.is-departure-only{background:#E8E0D5;border-color:#B9A888;border-style:dashed}
+.cal-day.is-unavailable{background:#E3DCCF;border-color:#CFC6B4;color:#8A8174;cursor:not-allowed}
+.cal-day.is-unavailable .cal-num{font-weight:500;text-decoration:line-through;text-decoration-thickness:1.5px}
+.cal-day.is-unavailable .cal-price{color:#A79C8C;font-weight:500}
+.cal-day.is-past{background:transparent;border-color:transparent;color:#C4BBA9;cursor:default}
+.cal-day.is-past .cal-num{font-weight:400;text-decoration:none}
+.cal-day.is-in-range{background:#A9BA8C;border-color:#7E8F62}
 .cal-day.is-endpoint{background:#383936;border-color:#383936;color:#F2EFE8}
 .cal-day.is-endpoint .cal-price{color:#DCC5A2}
 .cal-day.is-endpoint .cal-num{text-decoration:none}
-.cal-day.is-endpoint:hover{background:#383936;border-color:#383936}
-.cal-loading,.cal-error{padding:42px 12px;text-align:center;color:#65615B;font-size:15px}
+.cal-day.is-endpoint:hover{background:#383936;border-color:#383936;transform:none}
+.cal-loading,.cal-error{grid-column:1/-1;padding:42px 12px;text-align:center;color:#65615B;font-size:15px}
 .cal-error{color:#8A4B2A}
-.cal-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;font-size:13px;color:#65615B}
+.cal-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;font-size:13px;color:#65615B}
 .cal-legend span{display:inline-flex;align-items:center;gap:8px}
-.cal-swatch{width:16px;height:16px;border-radius:4px;border:1px solid #C3CBAE;background:#DFE4D2}
-.cal-swatch.is-unavailable{background:#DDD6C9;border-color:#CFC6B4}
+.cal-swatch{width:18px;height:18px;border-radius:5px;border:1px solid #93A473;background:#CBD6B4}
+.cal-swatch.is-unavailable{background:#E3DCCF;border-color:#CFC6B4}
 .cal-swatch.is-selected{background:#383936;border-color:#383936}
-.cal-footer{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:22px;padding-top:20px;border-top:1px solid #E4DCCF}
+.cal-footer{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:22px;padding-top:20px;border-top:1px solid #E4DCCF}
 .cal-persons{display:flex;align-items:center;gap:14px}
 .cal-persons .cal-persons-label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A8174}
 .cal-stepper{display:inline-flex;align-items:center;gap:4px;border:1px solid #D7CABB;border-radius:8px;padding:4px;background:#FBF9F4}
@@ -46,17 +56,153 @@
 .cal-stepper button:hover:not(:disabled){background:#F2EFE8}
 .cal-stepper button:disabled{opacity:.35;cursor:default}
 .cal-stepper output{min-width:28px;text-align:center;font-weight:600}
-.cal-summary{flex:1;min-width:180px;font-size:14px;color:#65615B}
-.cal-summary strong{display:block;font-size:15px;color:#383936;font-weight:600}
+.cal-summary{flex:1;min-width:220px;font-size:14px;color:#65615B;margin:0}
+.cal-summary strong{display:block;font-size:16px;color:#383936;font-weight:600}
 .cal-continue{display:inline-block;padding:16px 34px;background:#383936;color:#F2EFE8;text-decoration:none;text-transform:uppercase;font-size:11px;font-weight:600;letter-spacing:.13em;clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,28px 100%,0 50%);transition:background .25s,color .25s,opacity .25s}
 .cal-continue:hover{background:#B9A888;color:#383936}
 .cal-continue.is-disabled{opacity:.4;pointer-events:none}
+@media (max-width:900px){
+  .cal-months{grid-template-columns:1fr;min-height:400px}
+}
 @media (max-width:640px){
-  .cal-grid{min-height:320px}
-  .cal-day{min-height:50px;padding:6px 2px 5px}
-  .cal-day .cal-num{font-size:14px}
+  body.booking-page .booking-card{padding:20px 16px}
+  .cal-day{min-height:52px;padding:6px 2px 5px}
+  .cal-day .cal-num{font-size:15px}
   .cal-day .cal-price{font-size:10px}
   .cal-weekdays,.cal-grid{gap:4px}
   .cal-continue{width:100%;text-align:center}
   .cal-summary{flex-basis:100%}
+}
+
+/* Compact: whole calendar incl. legend/stepper/button in one viewport,
+   no scrolling on desktop (1440x900 and 1366x768). */
+body.booking-page .booking-page-section{padding-top:calc(88px + 22px);padding-bottom:28px}
+body.booking-page .booking-back-link{margin-bottom:14px}
+body.booking-page .booking-heading{max-width:none;display:flex;align-items:flex-end;gap:32px;margin-bottom:18px}
+body.booking-page .booking-heading .kicker{margin-bottom:6px}
+body.booking-page .booking-heading h1{font-size:clamp(32px,3vw,42px);margin:0;white-space:nowrap}
+body.booking-page .booking-heading h1 br{display:none}
+body.booking-page .booking-heading p{margin:0 0 4px;max-width:520px;font-size:14.5px}
+body.booking-page .booking-heading .booking-note{display:none}
+body.booking-page .booking-card{padding:20px 28px 16px}
+.cal-head{margin-bottom:10px;align-items:center}
+.cal-hint{margin:0;font-size:14px}
+.cal-nav button{width:38px;height:38px}
+.cal-months{min-height:0}
+.cal-month{font-size:25px;margin-bottom:8px}
+.cal-weekdays{margin-bottom:4px}
+.cal-weekdays span{padding:2px 0}
+.cal-grid{gap:4px}
+.cal-day{min-height:44px;padding:5px 3px 4px;gap:1px}
+.cal-day .cal-num{font-size:15px}
+.cal-day .cal-price{font-size:10px}
+.cal-legend{margin-top:12px}
+.cal-footer{margin-top:14px;padding-top:14px}
+.cal-continue{padding:13px 30px}
+body.booking-page .booking-fallback{margin-top:12px;padding-top:10px}
+@media (max-height:820px) and (min-width:901px){
+  body.booking-page .booking-page-section{padding-top:calc(88px + 12px);padding-bottom:16px}
+  body.booking-page .booking-back-link{margin-bottom:8px}
+  body.booking-page .booking-heading{margin-bottom:12px}
+  body.booking-page .booking-heading h1{font-size:32px}
+  body.booking-page .booking-card{padding:16px 24px 12px}
+  .cal-day{min-height:40px}
+  .cal-month{font-size:23px;margin-bottom:6px}
+  .cal-legend{margin-top:9px}
+  .cal-footer{margin-top:10px;padding-top:10px}
+}
+@media (max-width:900px){
+  body.booking-page .booking-page-section{padding-top:calc(70px + 18px)}
+  body.booking-page .booking-heading{display:block;margin-bottom:16px}
+  body.booking-page .booking-heading h1{white-space:normal;font-size:34px;margin-bottom:8px}
+  body.booking-page .booking-heading p{font-size:14px}
+  body.booking-page .booking-card{padding:18px 16px 14px}
+  .cal-day{min-height:46px}
+}
+@media (max-width:640px){
+  body.booking-page .booking-page-section{padding-top:calc(70px + 10px);padding-bottom:18px}
+  body.booking-page .booking-back-link{margin-bottom:8px}
+  body.booking-page .booking-heading{margin-bottom:10px}
+  body.booking-page .booking-heading .kicker{display:none}
+  body.booking-page .booking-heading h1{font-size:29px;margin-bottom:4px}
+  body.booking-page .booking-heading h1 br{display:none}
+  body.booking-page .booking-heading p{display:none}
+  body.booking-page .booking-card{padding:14px 14px 10px}
+  .cal-head{margin-bottom:6px}
+  .cal-hint{font-size:13px}
+  .cal-nav button{width:34px;height:34px}
+  .cal-month{font-size:23px;margin-bottom:5px}
+  .cal-day{min-height:41px;padding:4px 2px 3px}
+  .cal-day .cal-num{font-size:14px}
+  .cal-day .cal-price{font-size:9.5px}
+  .cal-legend{margin-top:9px;gap:6px 14px;font-size:12px}
+  .cal-footer{gap:10px 14px;margin-top:10px;padding-top:10px}
+  .cal-summary{order:-1;flex-basis:100%}
+  .cal-summary strong{display:inline;font-size:14px}
+  .cal-continue{width:auto;flex:1;padding:12px 18px;text-align:center}
+  body.booking-page .booking-fallback{margin-top:9px;padding-top:8px;font-size:12px}
+}
+
+/* Fixes after visual check: heading grid (kicker above title, text right),
+   footer peaks must not overlap the card, mobile title/summary spacing. */
+body.booking-page .booking-page-section{padding-bottom:96px}
+body.booking-page .booking-heading{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"kicker ." "title text";column-gap:36px;align-items:end}
+body.booking-page .booking-heading .kicker{grid-area:kicker;margin-bottom:4px}
+body.booking-page .booking-heading h1{grid-area:title}
+body.booking-page .booking-heading p{grid-area:text}
+@media (max-width:900px){
+  body.booking-page .booking-page-section{padding-bottom:64px}
+  body.booking-page .booking-heading{display:block}
+  body.booking-page .booking-heading h1{font-size:30px;line-height:1.12}
+  body.booking-page .booking-heading h1 br{display:block}
+  .cal-summary strong{margin-right:6px}
+}
+@media (max-height:820px) and (min-width:901px){
+  body.booking-page .booking-heading .kicker{display:none}
+  body.booking-page .booking-heading{grid-template-areas:"title text";margin-bottom:10px}
+  .cal-day{min-height:38px}
+  .cal-head{margin-bottom:6px}
+  body.booking-page .booking-card{padding-top:14px}
+}
+
+/* Mobile: two months stacked (user request), as compact as possible so
+   scrolling to the legend/stepper/continue button stays minimal.
+   Desktop (>900px) is untouched: two months side by side, no scrolling. */
+@media (max-width:900px){
+  .cal-months{grid-template-columns:1fr;gap:20px;min-height:0}
+  .cal-month{font-size:23px;margin-bottom:5px}
+  .cal-weekdays{margin-bottom:3px}
+  .cal-weekdays span{font-size:10px;padding:1px 0}
+  .cal-grid{gap:3px}
+  .cal-day{min-height:40px;padding:4px 2px 3px;border-radius:7px}
+  .cal-day .cal-num{font-size:14px}
+  .cal-day .cal-price{font-size:9.5px}
+  .cal-legend{margin-top:10px}
+}
+@media (max-width:640px){
+  body.booking-page .booking-page-section{padding-top:calc(70px + 8px);padding-bottom:40px}
+  body.booking-page .booking-back-link{margin-bottom:6px}
+  body.booking-page .booking-heading{margin-bottom:8px}
+  body.booking-page .booking-heading h1{font-size:26px;line-height:1.1;margin-bottom:2px}
+  body.booking-page .booking-card{padding:12px 12px 10px}
+  .cal-head{margin-bottom:4px;gap:10px}
+  .cal-hint{font-size:12.5px;line-height:1.35;min-height:0}
+  .cal-nav button{width:32px;height:32px;font-size:18px}
+  .cal-months{gap:14px}
+  .cal-month{font-size:21px;margin-bottom:3px}
+  .cal-weekdays{margin-bottom:2px}
+  .cal-day{min-height:35px;padding:3px 1px 2px;border-radius:6px}
+  .cal-day .cal-num{font-size:13.5px}
+  .cal-day .cal-price{font-size:9px}
+  .cal-legend{margin-top:8px;gap:5px 12px;font-size:11.5px}
+  .cal-swatch{width:14px;height:14px;border-radius:4px}
+  .cal-footer{gap:7px 10px;margin-top:9px;padding-top:9px}
+  .cal-summary{font-size:13.5px}
+  .cal-persons{gap:8px}
+  .cal-persons .cal-persons-label{font-size:10px;letter-spacing:.1em}
+  .cal-stepper{padding:3px}
+  .cal-stepper button{width:28px;height:28px}
+  .cal-persons{flex:none}
+  .cal-continue{flex:1 1 0;min-width:0;padding:12px 20px;font-size:10px;letter-spacing:.08em;white-space:nowrap;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%)}
+  body.booking-page .booking-fallback{margin-top:8px;padding-top:7px}
 }

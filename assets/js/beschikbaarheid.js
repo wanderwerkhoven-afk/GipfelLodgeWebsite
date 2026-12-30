@@ -1,10 +1,14 @@
-/* Step 2: real availability from our own backend (read-only).
-   GET api/availability.php?arrival=YYYY-MM-DD&departure=YYYY-MM-DD
-   (same-origin relative path; works as-is on SiteGround, no token in
-   front-end code). The API price is LOGIES ONLY (logiesOnly/priceNote):
-   fixed costs and tourist tax are added by MyTourist on the invoice, so
-   this page labels the price as logies and never invents a total or
-   deposit. Dates/persons arrive via the query string from boeken.html. */
+/* Step 2: real availability + full price breakdown from our backend
+   (read-only). GET api/quote.php?arrival=&departure=&persons= returns
+   the same rekensom as the MyTourist widget: Verblijf (logies) +
+   Toeristenbelasting + required products (bedlinnen, mobiliteits-
+   bijdrage, eindschoonmaak) = totaal incl. btw, aanbetaling, restant.
+   Same-origin relative path; no token in front-end code. When the
+   backend reports priceComplete=false (a component could not be
+   derived from the latest invoice nor found in config),
+   the page says so instead of presenting an incomplete total as final.
+   Dates/persons arrive via the query string from boeken.html; the
+   persons stepper refetches the quote so per-person lines recalculate. */
 const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 const dateLong = new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
 
@@ -27,9 +31,9 @@ const departureDate = parseDate(stay.departure);
 const stayValid = arrivalDate && departureDate && departureDate > arrivalDate;
 const nights = stayValid ? Math.round((departureDate - arrivalDate) / 86400000) : 0;
 
-/* Persons state for the single date-card stepper. The logies price from
-   MyTourist does not depend on the guest count in this endpoint, so the
-   stepper only carries the count through to step 3. */
+/* Persons state for the single date-card stepper. Changing it refetches
+   the quote: per-person lines (linnen, mobiliteit, toeristenbelasting)
+   recalculate live, like in the MyTourist widget. */
 const personsState = {
   value: stay.persons,
   max: stay.maxPersons,
@@ -90,6 +94,24 @@ function rateMessage(container, statusText, bodyText, showBackLink) {
   }
 }
 
+function priceRow(label, amount, className, detail) {
+  const row = document.createElement("div");
+  row.className = "rate-row" + (className ? " " + className : "");
+  const labelEl = document.createElement("span");
+  labelEl.textContent = label;
+  if (detail) {
+    const detailEl = document.createElement("small");
+    detailEl.className = "rate-detail";
+    detailEl.textContent = detail;
+    labelEl.append(detailEl);
+  }
+  const amountEl = document.createElement("span");
+  amountEl.className = className && className.includes("is-total") ? "rate-amount" : "";
+  amountEl.textContent = euro.format(Number(amount));
+  row.append(labelEl, amountEl);
+  return row;
+}
+
 function renderAvailable(data, container) {
   container.innerHTML = "";
   const choose = document.createElement("div");
@@ -99,7 +121,8 @@ function renderAvailable(data, container) {
   status.innerHTML = "&#10003; beschikbaar";
   const nightsLabel = document.createElement("span");
   nightsLabel.className = "rate-nights";
-  nightsLabel.textContent = `${nights} ${nights === 1 ? "nacht" : "nachten"}`;
+  nightsLabel.textContent = `${nights} ${nights === 1 ? "nacht" : "nachten"} · ` +
+    `${personsState.value} ${personsState.value === 1 ? "persoon" : "personen"}`;
   choose.append(status, nightsLabel);
   container.append(choose);
 
@@ -107,48 +130,39 @@ function renderAvailable(data, container) {
   divider.className = "rate-divider";
   container.append(divider);
 
-  const priceRow = document.createElement("div");
-  priceRow.className = "rate-row";
-  const priceLabel = document.createElement("span");
-  priceLabel.textContent = "Logiesprijs";
-  const priceAmount = document.createElement("span");
-  priceAmount.className = "rate-amount";
-  priceAmount.textContent = euro.format(Number(data.logiesTotal));
-  priceRow.append(priceLabel, priceAmount);
-  container.append(priceRow);
-
-  if (nights > 0 && data.logiesTotal != null) {
-    const perNightRow = document.createElement("div");
-    perNightRow.className = "rate-row is-sub";
-    const perNightLabel = document.createElement("span");
-    perNightLabel.textContent = "Gemiddeld per nacht";
-    const perNightAmount = document.createElement("span");
-    perNightAmount.textContent = euro.format(Number(data.logiesTotal) / nights);
-    perNightRow.append(perNightLabel, perNightAmount);
-    container.append(perNightRow);
+  (data.lines || []).forEach((line) => {
+    container.append(priceRow(line.label, line.amount, "", line.detail));
+  });
+  if (data.total != null) {
+    container.append(priceRow("Totaalbedrag incl. btw", data.total, "is-total"));
+  }
+  if (data.deposit != null) {
+    container.append(priceRow(
+      `Aanbetaling${data.depositPercent != null ? ` (${data.depositPercent}%)` : ""} — nu te betalen`,
+      data.deposit, "is-due"));
+  }
+  if (data.remainder != null) {
+    container.append(priceRow("Restant — later via betaallink", data.remainder, "is-sub"));
   }
 
   const note = document.createElement("p");
   note.className = "rate-note";
-  /* Own wording: the API priceNote promises the total "in stap 3", but the
-     invoice total only exists once the booking is created at submit. */
-  note.textContent = "Logiesprijs, exclusief vaste kosten (zoals eindschoonmaak " +
-    "en linnengoed) en toeristenbelasting. Het totaal en de aanbetaling " +
-    "berekent ons boekingssysteem bij het bevestigen in de volgende stap.";
+  note.textContent = data.priceComplete
+    ? "Inclusief alle vaste kosten en toeristenbelasting. U betaalt nu alleen " +
+      "de aanbetaling; voor het restant ontvangt u tijdig een betaallink per e-mail."
+    : "Let op: deze prijsopbouw is nog niet compleet. Het definitieve totaal " +
+      "en de aanbetaling ziet u bij het bevestigen in de volgende stap.";
   container.append(note);
 
   const button = document.createElement("a");
   button.className = "rate-book-button";
-  const updateHref = () => {
-    button.href = `boeking.html?arrival=${stay.arrival}&departure=${stay.departure}` +
-      `&persons=${personsState.value}`;
-  };
-  updateHref();
-  personsState.onChange(updateHref);
+  button.href = `boeking.html?arrival=${stay.arrival}&departure=${stay.departure}` +
+    `&persons=${personsState.value}`;
   button.textContent = "Direct boeken";
   container.append(button);
 }
 
+let quoteRequest = 0;
 function loadAvailability() {
   const container = document.getElementById("rates");
   if (!stayValid) {
@@ -156,16 +170,21 @@ function loadAvailability() {
       "Er zijn geen geldige aankomst- en vertrekdatums gekozen.", true);
     return;
   }
-  rateMessage(container, "Beschikbaarheid controleren…", "", false);
-  fetch(`api/availability.php?arrival=${stay.arrival}&departure=${stay.departure}`, {
+  const request = ++quoteRequest;
+  if (!container.querySelector(".rate-book-button")) {
+    rateMessage(container, "Beschikbaarheid controleren…", "", false);
+  }
+  fetch(`api/quote.php?arrival=${stay.arrival}&departure=${stay.departure}` +
+        `&persons=${personsState.value}`, {
     headers: { Accept: "application/json" }
   }).then((response) =>
     response.json().catch(() => ({})).then((data) => {
-      if (!response.ok) throw new Error(data.error || "availability_unavailable");
+      if (!response.ok) throw new Error(data.error || "quote_unavailable");
       return data;
     })
   ).then((data) => {
-    if (data.available && data.logiesTotal != null) {
+    if (request !== quoteRequest) return;
+    if (data.available && data.total != null) {
       renderAvailable(data, container);
     } else {
       const reasons = (data.reasons || [])
@@ -176,11 +195,19 @@ function loadAvailability() {
           : "Gipfel Lodge is in de gekozen periode niet beschikbaar.", true);
     }
   }).catch(() => {
+    if (request !== quoteRequest) return;
     rateMessage(container, "Beschikbaarheid niet geladen",
       "De beschikbaarheid kan nu niet worden gecontroleerd. Probeer het zo opnieuw " +
       "of mail naar info@gipfellodge.at.", true);
   });
 }
+
+let quoteTimer = null;
+personsState.onChange(() => {
+  if (!stayValid) return;
+  clearTimeout(quoteTimer);
+  quoteTimer = setTimeout(loadAvailability, 350);
+});
 
 /* Meer informatie modal with photo carousel */
 const INFO_PHOTOS = [
@@ -234,7 +261,6 @@ function initInfoModal() {
 }
 
 renderStay();
-loadAvailability();
 bindStepper(
   document.getElementById("personsMinus"),
   document.getElementById("personsPlus"),

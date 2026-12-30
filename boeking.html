@@ -10,8 +10,8 @@
 <title>Uw gegevens — Gipfel Lodge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/beschikbaarheid.css?v=20261230-wire-real-data">
-<link rel="stylesheet" href="assets/css/booking-flow.css?v=20261230-sticky-summary">
+<link rel="stylesheet" href="assets/css/beschikbaarheid.css?v=20261230-quote-breakdown">
+<link rel="stylesheet" href="assets/css/booking-flow.css?v=20261230-quote-breakdown">
 </head>
 <body class="availability-page booking-flow-page">
 <!-- Step 3 (wired to real read-only data 2026-12-30): dates/persons come
@@ -53,10 +53,10 @@
       <div class="summary-body">
         <h2>Gipfel Lodge<br>Eben - Flachau</h2>
         <p class="summary-dates" id="summaryDates"></p>
-        <ul class="summary-lines">
-          <li class="is-total"><span>Logiesprijs</span><span id="summaryLogies">Laden&hellip;</span></li>
+        <ul class="summary-lines" id="summaryLines">
+          <li class="is-total"><span>Prijsopbouw</span><span id="summaryLogies">Laden&hellip;</span></li>
         </ul>
-        <p class="summary-note" id="summaryNote">De logiesprijs is exclusief vaste kosten (zoals eindschoonmaak en linnengoed) en toeristenbelasting. Het totaal en de aanbetaling berekent ons boekingssysteem bij het bevestigen; u betaalt nu alleen de aanbetaling en ontvangt voor het restant tijdig een betaallink per e-mail.</p>
+        <p class="summary-note" id="summaryNote">Inclusief alle vaste kosten en toeristenbelasting. U betaalt nu alleen de aanbetaling; voor het restant ontvangt u tijdig een betaallink per e-mail.</p>
       </div>
     </aside>
 
@@ -170,7 +170,7 @@
           <span class="field-error">Ga akkoord met de voorwaarden om verder te gaan.</span>
         </div>
         <p class="form-error-summary" id="errorSummary" role="alert"></p>
-        <div class="mobile-total"><span>Logiesprijs (excl. vaste kosten)</span><strong id="mobileLogies">Laden&hellip;</strong></div>
+        <div class="mobile-total"><span id="mobileTotalLabel">Aanbetaling nu te betalen</span><strong id="mobileLogies">Laden&hellip;</strong></div>
         <button type="submit" class="submit-button">Bevestigen en betalen</button>
       </section>
     </form>
@@ -179,5 +179,5 @@
 
 <footer class="flow-footer">Gipfel Lodge &middot; Eben im Pongau</footer>
 
-<script src="assets/js/boeking.js?v=20261230-wire-real-data" defer></script>
+<script src="assets/js/boeking.js?v=20261230-quote-breakdown" defer></script>
 </body></html>

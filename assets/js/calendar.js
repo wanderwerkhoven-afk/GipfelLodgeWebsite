@@ -53,13 +53,17 @@
   if (state.departure && (!state.arrival || state.departure <= state.arrival)) {
     state.departure = null;
   }
+  /* Keep both visible months inside [current month, current + 18], also
+     when an arrival preselects a month near the end of the horizon. */
+  var latestStartMonth = new Date(lastMonth.getFullYear(), lastMonth.getMonth() - 1, 1);
+  if (state.month < firstMonth) state.month = firstMonth;
+  if (state.month > latestStartMonth) state.month = latestStartMonth;
 
   var els = {
-    month: document.getElementById("calMonth"),
     prev: document.getElementById("calPrev"),
     next: document.getElementById("calNext"),
     hint: document.getElementById("calHint"),
-    grid: document.getElementById("calGrid"),
+    months: document.getElementById("calMonths"),
     personsMinus: document.getElementById("calPersonsMinus"),
     personsPlus: document.getElementById("calPersonsPlus"),
     personsCount: document.getElementById("calPersonsCount"),
@@ -170,13 +174,37 @@
     }
   }
 
-  function renderGrid() {
-    var year = state.month.getFullYear();
-    var month = state.month.getMonth();
-    els.month.textContent = monthLong.format(state.month);
-    els.prev.disabled = state.month <= firstMonth;
-    els.next.disabled = state.month >= lastMonth;
-    els.grid.innerHTML = "";
+  function visibleMonths() {
+    /* Always two months: side by side on desktop, stacked on mobile
+       (CSS switches the grid to one column at <=900px). Navigation
+       therefore shifts both months at once on every viewport. */
+    return 2;
+  }
+  function monthAt(offset) {
+    return new Date(state.month.getFullYear(), state.month.getMonth() + offset, 1);
+  }
+
+  function renderMonthBlock(monthDate) {
+    var year = monthDate.getFullYear();
+    var month = monthDate.getMonth();
+    var block = document.createElement("div");
+    block.className = "cal-month-block";
+    var title = document.createElement("h2");
+    title.className = "cal-month";
+    title.textContent = monthLong.format(monthDate);
+    block.append(title);
+    var weekdays = document.createElement("div");
+    weekdays.className = "cal-weekdays";
+    weekdays.setAttribute("aria-hidden", "true");
+    ["ma", "di", "wo", "do", "vr", "za", "zo"].forEach(function (label) {
+      var span = document.createElement("span");
+      span.textContent = label;
+      weekdays.append(span);
+    });
+    block.append(weekdays);
+    var grid = document.createElement("div");
+    grid.className = "cal-grid";
+    block.append(grid);
 
     var first = new Date(year, month, 1);
     var lead = (first.getDay() + 6) % 7; /* Monday-first */
@@ -186,7 +214,7 @@
       var empty = document.createElement("span");
       empty.className = "cal-day is-empty";
       empty.setAttribute("aria-hidden", "true");
-      els.grid.append(empty);
+      grid.append(empty);
     }
     for (i = 1; i <= daysInMonth; i += 1) {
       (function (dayNumber) {
@@ -209,6 +237,12 @@
           button.disabled = true;
         } else if (day && (day.available || selectableDeparture)) {
           button.classList.add("is-available");
+          if (day.closedOnArrival && !selectableDeparture) {
+            button.classList.add("is-closed-arrival");
+          }
+          if (!day.available && selectableDeparture) {
+            button.classList.add("is-departure-only");
+          }
           if (day.pricePerNight != null) {
             var price = document.createElement("span");
             price.className = "cal-price";
@@ -241,8 +275,19 @@
         button.disabled = isPast || (!selectableArrival && !selectableDeparture &&
           !(state.arrival && !state.departure && date > state.arrival));
         button.addEventListener("click", function () { pick(date); });
-        els.grid.append(button);
+        grid.append(button);
       })(i);
+    }
+    return block;
+  }
+
+  function renderGrid() {
+    var count = visibleMonths();
+    els.prev.disabled = state.month <= firstMonth;
+    els.next.disabled = monthAt(count - 1) >= lastMonth;
+    els.months.innerHTML = "";
+    for (var i = 0; i < count; i += 1) {
+      els.months.append(renderMonthBlock(monthAt(i)));
     }
     renderSummary();
   }
@@ -274,18 +319,20 @@
   }
 
   function loadMonth() {
-    els.month.textContent = monthLong.format(state.month);
-    els.grid.innerHTML = '<p class="cal-loading">Beschikbaarheid laden…</p>';
+    els.months.innerHTML = '<p class="cal-loading">Beschikbaarheid laden\u2026</p>';
     var current = state.month;
-    /* Also load the next month so a departure just past month-end can be
-       validated (closedOnDeparture / nights) without a second wait. */
-    var next = new Date(current.getFullYear(), current.getMonth() + 1, 1);
-    return Promise.all([
-      fetchMonth(current),
-      next <= lastMonth ? fetchMonth(next).catch(function () { return null; }) : null
-    ]).then(function (results) {
-      resolvedDays[monthKey(current)] = results[0];
-      if (results[1]) resolvedDays[monthKey(next)] = results[1];
+    /* Load both visible months plus the month after, so a departure just
+       past the visible range can be validated without a second wait. */
+    var wanted = [monthAt(0), monthAt(1), monthAt(2)].filter(function (date) {
+      return date <= lastMonth;
+    });
+    return Promise.all(wanted.map(function (date, index) {
+      var request = fetchMonth(date);
+      return index === 0 ? request : request.catch(function () { return null; });
+    })).then(function (results) {
+      wanted.forEach(function (date, index) {
+        if (results[index]) resolvedDays[monthKey(date)] = results[index];
+      });
       if (state.month !== current) return;
       /* Drop a preselected range the real data does not allow. */
       if (state.arrival && info(state.arrival) && !canArrive(state.arrival)) {
@@ -301,7 +348,7 @@
       renderGrid();
     }).catch(function () {
       if (state.month !== current) return;
-      els.grid.innerHTML = '<p class="cal-error">De beschikbaarheid kan nu niet ' +
+      els.months.innerHTML = '<p class="cal-error">De beschikbaarheid kan nu niet ' +
         'worden geladen. Probeer het zo opnieuw of mail naar ' +
         '<a href="mailto:info@gipfellodge.at">info@gipfellodge.at</a>.</p>';
       setHint("", false);
@@ -309,11 +356,15 @@
   }
 
   els.prev.addEventListener("click", function () {
-    state.month = new Date(state.month.getFullYear(), state.month.getMonth() - 1, 1);
+    var target = monthAt(-visibleMonths());
+    state.month = target < firstMonth ? firstMonth : target;
     loadMonth();
   });
   els.next.addEventListener("click", function () {
-    state.month = new Date(state.month.getFullYear(), state.month.getMonth() + 1, 1);
+    var target = monthAt(visibleMonths());
+    var latest = new Date(lastMonth.getFullYear(),
+      lastMonth.getMonth() - visibleMonths() + 1, 1);
+    state.month = target > latest ? latest : target;
     loadMonth();
   });
   els.personsMinus.addEventListener("click", function () {

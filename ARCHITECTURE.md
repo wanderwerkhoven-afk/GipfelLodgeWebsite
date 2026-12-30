@@ -310,6 +310,18 @@ confirm before guests can complete a paid booking.
 (`beschikbaarheid.html` → `boeking.html` → `bedankt.html`), replacing the
 MyTourist widget once proven: `calendar.php` (month view),
 `availability.php` (logies-only price check, labelled as such),
+`quote.php` (read-only full price breakdown like the MyTourist widget:
+logies + required products from `/price-rates` + `/products`
+`calculation_methods` + tourist tax = total/deposit/remainder; tourist-tax
+rate and deposit percent are not exposed as settings by the MyTourist API,
+so they are derived automatically from the most recent suitable invoice
+(`tourist_tax.amount` / guests / nights and `financial.deposit_amount` /
+`financial.total_amount_incl_vat`, only when the arithmetic is clean,
+cached 6h next to the config; response carries
+`touristTaxSource`/`depositSource`), with owner-filled config values as
+override/fallback — neither available means `priceComplete:false` +
+`missing[]`, never invented; the charged deposit still comes from the
+invoice),
 `bookings.php` (debtor + optional booking in MyTourist, invoice deposit via
 `financial.deposit_amount`, Mollie checkout), `mollie-webhook.php`
 (idempotent payment registration + confirmation), `health.php`, shared

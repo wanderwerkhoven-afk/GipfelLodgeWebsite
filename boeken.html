@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/home.css?v=20261229-booking-photo-footer-flow">
-<link rel="stylesheet" href="assets/css/calendar.css?v=20261230-wire-real-data">
+<link rel="stylesheet" href="assets/css/calendar.css?v=20261230-calendar-two-months-mobile">
 <link rel="preload" as="image" href="assets/images/pictures/readingcorner.webp">
 <link rel="preload" as="image" href="assets/images/textures/footer-barnwood-vertical.png">
 </head>
@@ -52,22 +52,20 @@
     <div class="booking-layout">
       <div class="booking-heading">
         <div class="kicker">Direct boeken</div>
-        <h1 id="bookingTitle">Controleer<br>beschikbaarheid</h1>
+        <h1 id="bookingTitle">Controleer <br>beschikbaarheid</h1>
         <p>Kies uw aankomst- en vertrekdatum en boek direct bij de eigenaar, zonder tussenpartij. De kalender toont de actuele beschikbaarheid van Gipfel Lodge.</p>
         <p class="booking-note">Liever eerst een vraag stellen? Mail naar <a href="mailto:info@gipfellodge.at">info@gipfellodge.at</a>.</p>
       </div>
       <div class="booking-card">
         <div class="booking-calendar" id="bookingCalendar">
           <div class="cal-head">
-            <span class="cal-month" id="calMonth"></span>
+            <p class="cal-hint" id="calHint" aria-live="polite"></p>
             <span class="cal-nav">
-              <button type="button" id="calPrev" aria-label="Vorige maand">&lsaquo;</button>
-              <button type="button" id="calNext" aria-label="Volgende maand">&rsaquo;</button>
+              <button type="button" id="calPrev" aria-label="Vorige maanden">&lsaquo;</button>
+              <button type="button" id="calNext" aria-label="Volgende maanden">&rsaquo;</button>
             </span>
           </div>
-          <p class="cal-hint" id="calHint" aria-live="polite"></p>
-          <div class="cal-weekdays" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
-          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-months" id="calMonths"></div>
           <p class="cal-legend">
             <span><span class="cal-swatch" aria-hidden="true"></span>Beschikbaar</span>
             <span><span class="cal-swatch is-unavailable" aria-hidden="true"></span>Niet beschikbaar</span>
@@ -141,5 +139,5 @@
 </footer>
 </div>
 <script src="assets/js/home.js?v=20261229-calm-proof" defer></script>
-<script src="assets/js/calendar.js?v=20261230-wire-real-data" defer></script>
+<script src="assets/js/calendar.js?v=20261230-calendar-two-months-mobile" defer></script>
 </body></html>

@@ -228,3 +228,10 @@ body.availability-page :focus-visible{outline:3px solid var(--oak);outline-offse
 .rate-note{margin:12px 0 0;font-size:13.5px;line-height:1.55;color:var(--graphite)}
 .rate-book-button.is-secondary{background:transparent;color:var(--charcoal);border:1px solid var(--travertine);margin-top:18px}
 .rate-book-button.is-secondary:hover{background:var(--ivory);color:var(--charcoal)}
+
+/* Full price breakdown (quote.php, 2026-12-30): lines like MyTourist. */
+.rate-row .rate-detail{display:block;font-size:12px;color:var(--graphite);margin-top:1px}
+.rate-row.is-total{border-top:1px solid var(--travertine);margin-top:6px;padding-top:10px;font-weight:700;color:var(--charcoal)}
+.rate-row.is-due{font-weight:600;color:var(--charcoal)}
+.rate-row.is-due span:last-child{color:var(--olive-dark);font-variant-numeric:tabular-nums}
+.rate-row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
