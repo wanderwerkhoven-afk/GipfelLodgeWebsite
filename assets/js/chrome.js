@@ -1,3 +1,23 @@
+/* Topbar/hamburger kleurgedrag overal consistent (zoals homepage):
+   over hero taupe cirkel + charcoal lijnen; zodra hero onder topbar
+   verdwijnt is-scrolled -> charcoal cirkel + ivory lijnen (chrome.css).
+   Flow-pagina's zonder hero: schakelen na 80px scrollen. */
+(() => {
+  'use strict';
+  const topbar = document.querySelector('.topbar');
+  if (!topbar) return;
+  const hero = document.querySelector('.hero, .der-hero, .act-hero, .lodge-page-hero, .lodge-cover');
+  function updateTopbar() {
+    const pastHero = hero
+      ? hero.getBoundingClientRect().bottom <= topbar.getBoundingClientRect().bottom
+      : window.scrollY > 80;
+    topbar.classList.toggle('is-scrolled', pastHero);
+  }
+  window.addEventListener('scroll', updateTopbar, { passive: true });
+  window.addEventListener('resize', updateTopbar, { passive: true });
+  updateTopbar();
+})();
+
 /* Fase-1 proof: sticky bodembar (Anfragen/Buchen). */
 (() => {
   'use strict';

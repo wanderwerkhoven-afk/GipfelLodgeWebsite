@@ -1,16 +1,7 @@
 (()=>{
 'use strict';
 const hero=document.querySelector('.hero, .lodge-page-hero, .lodge-cover');
-const topbar=document.querySelector('.topbar');
-// Switch header only after its lower edge crosses the bottom of the hero.
-function updateTopbar(){
-  if(!topbar||!hero)return;
-  const pastHero=hero.getBoundingClientRect().bottom<=topbar.getBoundingClientRect().bottom;
-  topbar.classList.toggle('is-scrolled',pastHero);
-}
-window.addEventListener('scroll',updateTopbar,{passive:true});
-window.addEventListener('resize',updateTopbar,{passive:true});
-updateTopbar();
+/* Topbar is-scrolled: centraal in chrome.js (alle pagina's). */
 const slides=[...document.querySelectorAll('.slide')];
 const slideStatus=document.getElementById('slideStatus');
 let index=0;

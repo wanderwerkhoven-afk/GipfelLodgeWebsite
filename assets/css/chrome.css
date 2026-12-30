@@ -409,3 +409,17 @@ a.btn.booking-cta-button{
 .chrome-nav .nav-submenu{flex-direction:column;flex-wrap:nowrap;gap:2px}
 .chrome-nav .nav-submenu li{display:block}
 .chrome-nav .nav-submenu a,.chrome-nav .nav-submenu .nav-future{display:block;padding:5px 0}
+
+/* ---------- FAQ overal consistent 2026-12-30 ----------
+   Eén gedeelde accordeon-stijl voor der (.der-faq) en activiteiten
+   (.act-acc, incl. Praktisch): ivory kaart, travertine rand, 8px radius,
+   Cormorant vraag, oak +/-, graphite antwoord. */
+.der-faq,.act-acc{max-width:820px;margin:0 auto;text-align:left}
+.der-faq details,.act-acc details{background:var(--color-ivory,#FBF9F4);border:1px solid var(--color-travertine,#D7CABB);border-radius:8px;padding:20px 24px;margin-bottom:12px}
+.der-faq details:last-of-type{border-bottom:1px solid var(--color-travertine,#D7CABB)}
+.der-faq summary,.act-acc summary{font:500 23px/1.25 var(--serif);color:var(--color-stone-charcoal,#383936);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.der-faq summary::-webkit-details-marker,.act-acc summary::-webkit-details-marker{display:none}
+.der-faq summary::after,.act-acc summary::after{content:"+";float:none;font-family:var(--sans);font-size:22px;line-height:1;color:var(--color-natural-oak,#A88B6B);flex:0 0 auto}
+.der-faq details[open] summary::after,.act-acc details[open] summary::after{content:"\2013"}
+.der-faq p,.act-acc p{color:var(--color-warm-graphite,#65615B);font-size:15px;line-height:1.6;margin:12px 0 0;max-width:680px}
+@media(max-width:760px){.der-faq summary,.act-acc summary{font-size:20px}.der-faq details,.act-acc details{padding:17px 18px}}
