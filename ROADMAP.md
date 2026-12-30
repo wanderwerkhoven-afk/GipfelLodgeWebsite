@@ -413,3 +413,20 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [ ] Test booking end-to-end in a dummy profile (never against the real
   token); then flip the submit flag, remove `noindex`, link flow publicly,
   retire widget, deploy to the real domain.
+- [x] Read-only quote calculation built locally (`api/quote.php` +
+  `gipfel_quote()` in `api/_lib.php`): logies + required products +
+  tourist tax = total/deposit/remainder, mock-tested against the real
+  MyTourist-widget reference (1–22 May 2027, 21 nights, 10 persons:
+  €5,460 + €525 + €209.50 + €105 + €295 = €6,594.50, deposit €1,978.35).
+  Tourist-tax rate and deposit percent are not exposed as settings by
+  the MyTourist API, so they are derived automatically from the most
+  recent suitable invoice (clean arithmetic only, cached 6h next to the
+  config, `touristTaxSource`/`depositSource` in the response), with
+  owner-filled config values (`TOURIST_TAX_PER_PERSON_PER_NIGHT`,
+  `DEPOSIT_PERCENT`) as override/fallback; neither available yields
+  `priceComplete:false`, never an invented total. Mock-tested locally
+  (ijkpunt invoice derives €2.50 and 30%).
+- [ ] Owner deploys `api/quote.php` to SiteGround (config values may stay
+  `null`) and verifies the live quote + invoice derivation against the
+  widget for the same dates/persons; then wire the front-end price
+  breakdown to it (show only when `priceComplete:true`).

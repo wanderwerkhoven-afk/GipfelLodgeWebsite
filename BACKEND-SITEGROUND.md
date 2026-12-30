@@ -16,6 +16,24 @@ de backend praat met MyTourist en Mollie. De sleutel verlaat de server nooit.
   mobiliteitsbijdrage en toeristenbelasting. De response labelt dat eerlijk
   (`logiesOnly` + `priceNote`); het echte totaal komt in stap 3 uit de
   factuur, vóórdat de gast betaalt.
+- `api/quote.php?arrival=…&departure=…&persons=N` (personen 1–10, default 2)
+  — volledige prijsopbouw zoals de MyTourist-widget, alleen-lezen: logies +
+  verplichte producten (uit `/price-rates` `products.required` × prijs en
+  `calculation_methods` uit `/products`) + toeristenbelasting = totaal,
+  aanbetaling en restant, als `lines[]` met label/bedrag/detail. Drie
+  MyTourist-calls per quote (availability, price-rates, products); caching
+  van de laatste twee kan later. Toeristenbelastingtarief en
+  aanbetalingspercentage geeft de MyTourist API **niet** als instelling
+  terug, dus leidt de backend ze automatisch af uit je meest recente
+  geschikte factuur (toeristenbelasting / personen / nachten en
+  aanbetaling / totaal, alleen als dat schoon uitkomt; 6 uur gecachet in
+  `gipfel-quote-cache.json` naast de config, buiten `public_html`).
+  Config-waarden (`TOURIST_TAX_PER_PERSON_PER_NIGHT`, `DEPOSIT_PERCENT`)
+  winnen als override als je ze invult. Lukt afleiden niet en staat er
+  niets in de config, dan verzint de quote niets: `priceComplete:false` en
+  `missing[]` noemt wat er mist (`tourist_tax`, `deposit_percent`).
+  `touristTaxSource`/`depositSource` in de response tonen de herkomst
+  (`invoice`, `config` of `null`).
 - `api/bookings.php` (POST) — maakt debiteur + boeking in MyTourist, haalt de
   echte factuur op en start een Mollie-betaling voor de aanbetaling.
 - `api/mollie-webhook.php` (POST) — Mollie meldt "betaald", de backend
@@ -38,6 +56,11 @@ de backend praat met MyTourist en Mollie. De sleutel verlaat de server nooit.
 3. **Eerlijke prijs in stap 2.** De beschikbaarheids-API geeft alleen logies.
    Stap 2 moet dat live dus labelen als "logies, plus vaste kosten en
    toeristenbelasting"; het echte totaal staat in stap 3 op de factuur.
+   `api/quote.php` rekent die opbouw inmiddels zelf na (verplichte producten
+   uit de API, toeristenbelasting + aanbetalingspercentage automatisch
+   afgeleid uit de laatste factuur, config als override),
+   maar alleen tonen als `priceComplete:true` — en het afgerekende bedrag
+   blijft altijd de factuur (keuze 1), nooit de quote.
 
 ## Config met sleutels: buiten public_html (jij, ±10 min)
 
@@ -57,6 +80,13 @@ De sleutels staan in één bestand dat **niet** via het web bereikbaar is en
      `https://gipfellodge.nl`
    - `SITE_ORIGIN` — welke domeinen de backend mogen aanroepen (CORS)
    - `ROOMTYPE_ID` — mag leeg; de backend pakt dan het enige roomtype
+   - `TOURIST_TAX_PER_PERSON_PER_NIGHT` — toeristenbelasting in euro p.p.p.n.
+     voor `api/quote.php`, bijv. `2.50`. Normaal leeg (`null`) laten: de
+     backend leidt het tarief automatisch af uit je laatste factuur.
+     Invullen alleen als override als afleiden niet schoon uitkomt.
+   - `DEPOSIT_PERCENT` — aanbetalingspercentage voor de quote-weergave,
+     bijv. `30`. Ook normaal leeg (`null`) laten (automatische afleiding
+     uit de laatste factuur); invullen wint als override.
 4. Zet de bestandsrechten op **600** (rechtermuisknop → Permissions; alleen
    de eigenaar mag lezen en schrijven).
 5. Controleer via `https://<jouwdomein>/api/health.php` of de backend de
