@@ -23,7 +23,9 @@
 // automatically from the most recent suitable invoice (see
 // gipfel_invoice_derived_values); owner-filled config values
 // (TOURIST_TAX_PER_PERSON_PER_NIGHT, DEPOSIT_PERCENT) override the
-// derivation when set. The amount actually charged still comes from the
+// derivation when set. The quote response carries a safe `derivation`
+// diagnosis (counts only, no guest/invoice data) so a failed derivation
+// is visible live. The amount actually charged still comes from the
 // invoice MyTourist creates with the booking (financial.deposit_amount);
 // the quote deposit is display-only.
 
@@ -397,17 +399,20 @@ function gipfel_mt_list(array $data): array
 // deposit amount does not divide cleanly and is skipped, never guessed.
 // Config values, when set, always win over the derivation (see
 // gipfel_quote). Derived values are cached for 6 hours (30 minutes when
-// nothing clean was found) in a JSON file next to the config, outside
-// public_html; it holds only the two derived numbers and an expiry, no
-// secrets and no guest/invoice data.
+// nothing clean was found, 5 minutes after upstream errors) in a JSON
+// file next to the config, outside public_html; it holds only the two
+// derived numbers, diagnosis counts and an expiry, no secrets and no
+// guest/invoice data.
 
 const GIPFEL_DERIVE_CACHE_TTL = 21600;       // 6 hours, clean derivation
 const GIPFEL_DERIVE_CACHE_TTL_EMPTY = 1800;  // 30 minutes, nothing clean
-const GIPFEL_DERIVE_MAX_WINDOWS = 4;         // 4 × 36 days back
-const GIPFEL_DERIVE_MAX_BOOKINGS = 5;        // booking fetches per refresh
+const GIPFEL_DERIVE_CACHE_TTL_ERROR = 300;   // 5 minutes after upstream errors
+const GIPFEL_DERIVE_MAX_WINDOWS = 11;        // 11 x 36 days: ~13 months back
+const GIPFEL_DERIVE_MAX_BOOKINGS = 12;       // booking fetches per refresh
+const GIPFEL_DERIVE_MAX_CALLS = 24;          // total derivation calls/refresh
 
 // Clean tourist-tax rate in euros p.p.p.n., or null. Clean = the invoice
-// amount is an exact whole-cent rate × persons × nights (e.g. €525 /
+// amount is an exact whole-cent rate x persons x nights (e.g. €525 /
 // 10 / 21 = €2.50). Anything else (cap, exemption, manual edit) is null.
 function gipfel_derive_tax_rate($taxAmount, int $persons, int $nights)
 {
@@ -423,7 +428,7 @@ function gipfel_derive_tax_rate($taxAmount, int $persons, int $nights)
         return null;
     }
     $rateCents = intdiv($cents, $units);
-    if ($rateCents < 1 || $rateCents > 5000) { // €0.01–€50 sanity bound
+    if ($rateCents < 1 || $rateCents > 5000) { // €0.01-€50 sanity bound
         return null;
     }
     return $rateCents / 100;
@@ -460,22 +465,129 @@ function gipfel_derive_cache_path(array $config): string
         ?? dirname(__DIR__, 2) . '/gipfel-quote-cache.json';
 }
 
-// Derives ['touristTaxRate' => ?float, 'depositPercent' => int|float|null]
-// from the most recent suitable invoices, newest first. Tax and deposit
-// are taken from the first invoice each that yields a clean value, so one
-// capped invoice does not block the other value. $fetch is injectable for
-// tests: fn(string $path): array, GET-only. Never throws: any upstream
-// failure returns whatever was derived so far (possibly both null), and
-// the caller falls back to config / priceComplete=false.
+// First numeric value among candidate keys (field-name variants), or null.
+function gipfel_first_numeric(array $data, array $keys)
+{
+    foreach ($keys as $key) {
+        if (isset($data[$key]) && is_numeric($data[$key])) {
+            return $data[$key] + 0;
+        }
+    }
+    return null;
+}
+
+// Booking id an invoice belongs to. Docs: `reservation`; tolerate the
+// obvious variants so a renamed field cannot silently kill derivation.
+function gipfel_invoice_reservation_id(array $invoice): ?string
+{
+    foreach (['reservation', 'reservation_id', 'booking_id', 'bookingId'] as $key) {
+        if (!empty($invoice[$key]) && is_scalar($invoice[$key])) {
+            return (string) $invoice[$key];
+        }
+    }
+    if (!empty($invoice['booking']['id']) && is_scalar($invoice['booking']['id'])) {
+        return (string) $invoice['booking']['id'];
+    }
+    return null;
+}
+
+// Normalised tourist-tax block: docs tourist_tax.{amount,based_on_guests,
+// outdated}; tolerate a bare numeric amount and key variants.
+function gipfel_invoice_tax(array $invoice): array
+{
+    $tax = $invoice['tourist_tax'] ?? $invoice['touristTax'] ?? null;
+    if (is_numeric($tax)) {
+        return ['amount' => $tax + 0, 'basedOn' => null, 'outdated' => false];
+    }
+    if (!is_array($tax)) {
+        return ['amount' => null, 'basedOn' => null, 'outdated' => false];
+    }
+    $basedOn = gipfel_first_numeric(
+        $tax,
+        ['based_on_guests', 'basedOnGuests', 'guests', 'persons']
+    );
+    return [
+        'amount' => gipfel_first_numeric($tax, ['amount', 'total', 'value']),
+        'basedOn' => $basedOn === null ? null : (int) $basedOn,
+        'outdated' => !empty($tax['outdated']) || !empty($tax['is_outdated']),
+    ];
+}
+
+// Normalised deposit + total from financial{} (docs: deposit_amount,
+// total_amount_incl_vat), with variants.
+function gipfel_invoice_financial(array $invoice): array
+{
+    $financial = is_array($invoice['financial'] ?? null) ? $invoice['financial'] : [];
+    return [
+        'deposit' => gipfel_first_numeric(
+            $financial,
+            ['deposit_amount', 'depositAmount', 'deposit']
+        ) ?? gipfel_first_numeric($invoice, ['deposit_amount', 'depositAmount']),
+        'total' => gipfel_first_numeric(
+            $financial,
+            ['total_amount_incl_vat', 'totalAmountInclVat', 'total_incl_vat', 'total']
+        ) ?? gipfel_first_numeric($invoice, ['total_amount_incl_vat', 'total_incl_vat']),
+    ];
+}
+
+function gipfel_booking_persons(array $booking): int
+{
+    $persons = gipfel_first_numeric(
+        $booking,
+        ['number_of_guests', 'numberOfGuests', 'guests_count', 'persons', 'guests']
+    );
+    if ($persons !== null && $persons > 0) {
+        return (int) $persons;
+    }
+    return is_array($booking['guests'] ?? null) ? count($booking['guests']) : 0;
+}
+
+// Arrival/departure as YYYY-MM-DD, tolerating datetime strings.
+function gipfel_booking_date(array $booking, string $key): string
+{
+    $value = $booking[$key] ?? '';
+    return is_string($value) ? substr($value, 0, 10) : '';
+}
+
+// Derives ['touristTaxRate' => ?float, 'depositPercent' => int|float|null,
+// 'derivation' => diagnosis] from recent invoices, newest first. The
+// diagnosis holds counts only (invoices seen, bookings checked, rejection
+// reasons) — never guest or invoice data — so the quote response can show
+// live why a derivation did or did not succeed.
+//
+// Robustness notes (live failure 2026-12-30: products fine, both values
+// missing): channel invoices (Booking.com/Airbnb) often carry no tourist
+// tax and a 0%/100% deposit. The old code spent its 5 booking fetches on
+// those and never reached a clean direct invoice. Now invoices are
+// pre-filtered on their own fields first — deposit derives without any
+// booking fetch, tax only fetches a booking for plausible candidates —
+// the search reaches ~13 months back, and if the invoice list yields
+// nothing at all, recent bookings -> their invoice is tried as a second
+// route. Sanity checks stay exact; nothing is guessed. $fetch/$sleep are
+// injectable for tests. Never throws.
 function gipfel_invoice_derived_values(
     array $config,
     ?callable $fetch = null,
     ?string $cachePath = null,
-    ?int $now = null
+    ?int $now = null,
+    ?callable $sleep = null
 ): array {
-    $empty = ['touristTaxRate' => null, 'depositPercent' => null];
     $now = $now ?? time();
     $cachePath = $cachePath ?? gipfel_derive_cache_path($config);
+    $diagnosis = [
+        'cacheHit' => false,
+        'invoiceWindows' => 0,
+        'invoicesSeen' => 0,
+        'bookingsChecked' => 0,
+        'bookingsListed' => 0,
+        'invoiceDetailsFetched' => 0,
+        'upstreamErrors' => 0,
+        'searchedDays' => 0,
+        'rejected' => [],
+    ];
+    $reject = function (string $reason) use (&$diagnosis): void {
+        $diagnosis['rejected'][$reason] = ($diagnosis['rejected'][$reason] ?? 0) + 1;
+    };
 
     $cached = @file_get_contents($cachePath);
     if (is_string($cached)) {
@@ -483,126 +595,321 @@ function gipfel_invoice_derived_values(
         if (is_array($data) && ($data['expiresAt'] ?? 0) > $now
             && array_key_exists('touristTaxRate', $data)
             && array_key_exists('depositPercent', $data)) {
-            return [
-                'touristTaxRate' => $data['touristTaxRate'],
-                'depositPercent' => $data['depositPercent'],
-            ];
+            $hasValues = $data['touristTaxRate'] !== null
+                || $data['depositPercent'] !== null;
+            // A legacy negative cache (no diagnosis) is ignored so the
+            // first quote after deploy re-derives with diagnosis instead
+            // of hiding the failure for another 30 minutes.
+            if ($hasValues || isset($data['derivation'])) {
+                $cachedDiagnosis = is_array($data['derivation'] ?? null)
+                    ? $data['derivation'] : $diagnosis;
+                $cachedDiagnosis['cacheHit'] = true;
+                return [
+                    'touristTaxRate' => $data['touristTaxRate'],
+                    'depositPercent' => $data['depositPercent'],
+                    'derivation' => $cachedDiagnosis,
+                ];
+            }
         }
     }
 
     $fetch = $fetch ?? fn (string $path): array => gipfel_mt($config, 'GET', $path);
-    $derived = $empty;
+    $sleep = $sleep ?? function (float $seconds): void {
+        usleep((int) ($seconds * 1000000));
+    };
+    $derived = ['touristTaxRate' => null, 'depositPercent' => null];
+    $calls = 0;
     $bookingsFetched = 0;
-    $until = (new DateTimeImmutable('@' . $now))->setTimezone(
+    $seenInvoiceIds = [];
+    // Rate-limit aware: quote itself already used ~3 calls, MyTourist
+    // allows 10/10s. Pace derivation calls beyond the first few; this
+    // only happens on a cache miss (6h / 30min / 5min TTLs).
+    $call = function (string $path) use ($fetch, $sleep, &$calls): array {
+        if ($calls >= 4) {
+            $sleep(1.05);
+        }
+        $calls++;
+        return $fetch($path);
+    };
+    $done = function () use (&$derived): bool {
+        return $derived['touristTaxRate'] !== null
+            && $derived['depositPercent'] !== null;
+    };
+
+    // Processes one invoice; $booking is set on the bookings route.
+    $process = function (array $invoice, ?array $booking = null) use (
+        &$derived, &$diagnosis, &$bookingsFetched, $reject, $call, $config
+    ): void {
+        $diagnosis['invoicesSeen']++;
+        $type = strtolower((string) ($invoice['type'] ?? ''));
+        $state = strtolower((string) ($invoice['financial_state']
+            ?? $invoice['financialState'] ?? ''));
+        if (str_contains($type, 'credit')) {
+            $reject('credit_invoice');
+            return;
+        }
+        if ($state === 'credited') {
+            $reject('credited');
+            return;
+        }
+        $reservationId = gipfel_invoice_reservation_id($invoice)
+            ?? (isset($booking['id']) ? (string) $booking['id'] : null);
+        if ($reservationId === null) {
+            $reject('no_reservation');
+            return;
+        }
+
+        // Deposit first: it needs no booking, so channel invoices with a
+        // 0%/100% deposit are rejected here without spending a fetch.
+        if ($derived['depositPercent'] === null) {
+            $financial = gipfel_invoice_financial($invoice);
+            if ($financial['deposit'] === null || $financial['total'] === null
+                || $financial['deposit'] <= 0 || $financial['total'] <= 0) {
+                $reject('deposit_missing_or_zero');
+            } elseif ($financial['deposit'] >= $financial['total']) {
+                $reject('deposit_full');
+            } else {
+                $percent = gipfel_derive_deposit_percent(
+                    $financial['deposit'],
+                    $financial['total']
+                );
+                if ($percent === null) {
+                    $reject('deposit_not_clean');
+                } else {
+                    $derived['depositPercent'] = $percent;
+                }
+            }
+        }
+
+        if ($derived['touristTaxRate'] !== null) {
+            return;
+        }
+        $tax = gipfel_invoice_tax($invoice);
+        if ($tax['amount'] === null || $tax['amount'] <= 0) {
+            $reject('tax_missing_or_zero');
+            return;
+        }
+        if ($tax['outdated']) {
+            $reject('tax_outdated');
+            return;
+        }
+        if ($tax['basedOn'] !== null && $tax['basedOn'] < 1) {
+            $reject('tax_based_on_zero');
+            return;
+        }
+        if ($booking === null) {
+            if ($bookingsFetched >= GIPFEL_DERIVE_MAX_BOOKINGS) {
+                $reject('booking_fetch_cap');
+                return;
+            }
+            $bookingsFetched++;
+            $diagnosis['bookingsChecked']++;
+            try {
+                $booking = $call('/bookings/' . urlencode($reservationId));
+            } catch (Throwable $e) {
+                $diagnosis['upstreamErrors']++;
+                $reject('booking_fetch_failed');
+                return;
+            }
+        }
+        if (!is_array($booking) || $booking === []) {
+            $reject('booking_empty');
+            return;
+        }
+        if (strtolower((string) ($booking['state'] ?? '')) === 'cancelled') {
+            $reject('booking_cancelled');
+            return;
+        }
+        if (strtolower((string) ($booking['type'] ?? 'stay')) !== 'stay') {
+            $reject('booking_not_stay');
+            return;
+        }
+        $arrival = gipfel_booking_date($booking, 'arrival');
+        $departure = gipfel_booking_date($booking, 'departure');
+        if (!gipfel_valid_date($arrival) || !gipfel_valid_date($departure)
+            || $departure <= $arrival) {
+            $reject('booking_dates_invalid');
+            return;
+        }
+        $roomtypeId = $booking['roomtype']['id'] ?? $booking['roomtype_id'] ?? null;
+        if (!empty($config['ROOMTYPE_ID']) && $roomtypeId !== null
+            && (string) $roomtypeId !== (string) $config['ROOMTYPE_ID']) {
+            $reject('roomtype_mismatch');
+            return;
+        }
+        $nights = (int) (new DateTimeImmutable($arrival))
+            ->diff(new DateTimeImmutable($departure))->days;
+        $persons = gipfel_booking_persons($booking);
+        // based_on_guests is the taxable-guest count: with exempt guests
+        // (e.g. children) it is lower than number_of_guests, and the rate
+        // still follows exactly from amount / based_on / nights. Only a
+        // based_on above the guest count is inconsistent.
+        if ($tax['basedOn'] !== null && $persons > 0 && $tax['basedOn'] > $persons) {
+            $reject('tax_based_on_exceeds_guests');
+            return;
+        }
+        $divisor = ($tax['basedOn'] !== null && $tax['basedOn'] > 0)
+            ? $tax['basedOn'] : $persons;
+        $rate = gipfel_derive_tax_rate($tax['amount'], $divisor, $nights);
+        if ($rate === null) {
+            $reject('tax_not_clean');
+            return;
+        }
+        $derived['touristTaxRate'] = $rate;
+    };
+
+    $today = (new DateTimeImmutable('@' . $now))->setTimezone(
         new DateTimeZone('Europe/Amsterdam')
     );
 
+    // Second route: recent bookings (arrival windows around today, past
+    // and near future) -> booking.invoice.id -> invoice detail. Used when
+    // the invoice list yields nothing usable at all.
+    $bookingsRoute = function () use (
+        &$diagnosis, &$seenInvoiceIds, $call, $process, $done, $reject,
+        $today, $config, &$calls
+    ): void {
+        $offsets = [[-35, 0], [1, 36], [-71, -36], [37, 72], [-107, -72], [73, 108]];
+        foreach ($offsets as [$fromOffset, $untilOffset]) {
+            if ($done() || $calls >= GIPFEL_DERIVE_MAX_CALLS) {
+                return;
+            }
+            $from = $today->modify($fromOffset . ' days')->format('Y-m-d');
+            $until = $today->modify($untilOffset . ' days')->format('Y-m-d');
+            $path = '/bookings?from=' . $from . '&until=' . $until;
+            if (!empty($config['ROOMTYPE_ID'])) {
+                $path .= '&roomtype_id=' . urlencode((string) $config['ROOMTYPE_ID']);
+            }
+            try {
+                $bookings = gipfel_mt_list($call($path));
+            } catch (Throwable $e) {
+                $diagnosis['upstreamErrors']++;
+                continue;
+            }
+            // Newest arrival first.
+            usort($bookings, fn ($a, $b) => strcmp(
+                (string) ($b['arrival'] ?? ''),
+                (string) ($a['arrival'] ?? '')
+            ));
+            foreach ($bookings as $booking) {
+                if ($done() || $calls >= GIPFEL_DERIVE_MAX_CALLS) {
+                    return;
+                }
+                if (!is_array($booking)) {
+                    continue;
+                }
+                $diagnosis['bookingsListed']++;
+                $invoiceId = $booking['invoice']['id'] ?? $booking['invoice_id'] ?? null;
+                if ($invoiceId === null || $invoiceId === '') {
+                    $reject('booking_no_invoice');
+                    continue;
+                }
+                if (isset($seenInvoiceIds[(string) $invoiceId])) {
+                    $reject('duplicate_invoice');
+                    continue;
+                }
+                $seenInvoiceIds[(string) $invoiceId] = true;
+                $diagnosis['invoiceDetailsFetched']++;
+                try {
+                    $invoice = $call('/invoices/' . urlencode((string) $invoiceId));
+                } catch (Throwable $e) {
+                    $diagnosis['upstreamErrors']++;
+                    $reject('invoice_fetch_failed');
+                    continue;
+                }
+                if (is_array($invoice) && $invoice !== []) {
+                    $process($invoice, $booking);
+                }
+            }
+        }
+    };
+
+    $until = $today;
+    $triedBookingsRoute = false;
     for ($window = 0; $window < GIPFEL_DERIVE_MAX_WINDOWS; $window++) {
-        if ($derived['touristTaxRate'] !== null
-            && $derived['depositPercent'] !== null) {
+        if ($done() || $calls >= GIPFEL_DERIVE_MAX_CALLS) {
             break;
         }
-        if ($bookingsFetched >= GIPFEL_DERIVE_MAX_BOOKINGS) {
-            break;
+        // Invoice list empty for 3 windows straight: try bookings route
+        // before spending more windows on an empty list.
+        if (!$triedBookingsRoute && $window === 3
+            && $diagnosis['invoicesSeen'] === 0) {
+            $triedBookingsRoute = true;
+            $bookingsRoute();
+            if ($done()) {
+                break;
+            }
         }
         $from = $until->modify('-35 days');
+        $diagnosis['invoiceWindows']++;
+        $diagnosis['searchedDays'] += 36;
         try {
-            $invoices = gipfel_mt_list($fetch(
+            $invoices = gipfel_mt_list($call(
                 '/invoices?from=' . $from->format('Y-m-d')
                 . '&until=' . $until->format('Y-m-d')
             ));
         } catch (Throwable $e) {
-            break; // upstream trouble: fall back, never break the quote
+            $diagnosis['upstreamErrors']++;
+            // One failed window must not end the search; older windows
+            // may still answer. Pacing above limits 429 cascades.
+            $until = $from->modify('-1 day');
+            continue;
         }
         $until = $from->modify('-1 day');
 
         // Newest first: invoiced_at (YYYYMMDD), then id as tiebreak.
         usort($invoices, function ($a, $b) {
-            return [(string) ($b['invoiced_at'] ?? ''), (string) ($b['id'] ?? '')]
-                <=> [(string) ($a['invoiced_at'] ?? ''), (string) ($a['id'] ?? '')];
+            $date = fn ($inv) => preg_replace(
+                '/\D/',
+                '',
+                (string) ($inv['invoiced_at'] ?? $inv['invoice_date']
+                    ?? $inv['created_at'] ?? '')
+            );
+            return [$date($b), (string) ($b['id'] ?? '')]
+                <=> [$date($a), (string) ($a['id'] ?? '')];
         });
 
         foreach ($invoices as $invoice) {
-            if ($derived['touristTaxRate'] !== null
-                && $derived['depositPercent'] !== null) {
+            if ($done() || $calls >= GIPFEL_DERIVE_MAX_CALLS) {
                 break;
             }
-            if ($bookingsFetched >= GIPFEL_DERIVE_MAX_BOOKINGS) {
-                break;
-            }
-            if (!is_array($invoice)
-                || empty($invoice['reservation'])
-                || ($invoice['type'] ?? '') === 'creditinvoice'
-                || ($invoice['financial_state'] ?? '') === 'credited') {
+            if (!is_array($invoice)) {
                 continue;
             }
-            $bookingsFetched++;
-            try {
-                $booking = $fetch(
-                    '/bookings/' . urlencode((string) $invoice['reservation'])
-                );
-            } catch (Throwable $e) {
-                continue;
-            }
-            if (!is_array($booking)
-                || ($booking['state'] ?? '') === 'cancelled'
-                || (($booking['type'] ?? 'stay') !== 'stay')
-                || !gipfel_valid_date((string) ($booking['arrival'] ?? ''))
-                || !gipfel_valid_date((string) ($booking['departure'] ?? ''))
-                || $booking['departure'] <= $booking['arrival']) {
-                continue;
-            }
-            if (!empty($config['ROOMTYPE_ID'])
-                && isset($booking['roomtype']['id'])
-                && (string) $booking['roomtype']['id']
-                    !== (string) $config['ROOMTYPE_ID']) {
-                continue;
-            }
-            $nights = (int) (new DateTimeImmutable($booking['arrival']))
-                ->diff(new DateTimeImmutable($booking['departure']))->days;
-            $persons = (int) ($booking['number_of_guests']
-                ?? (is_array($booking['guests'] ?? null)
-                    ? count($booking['guests']) : 0));
-
-            if ($derived['touristTaxRate'] === null) {
-                $tax = is_array($invoice['tourist_tax'] ?? null)
-                    ? $invoice['tourist_tax'] : [];
-                // outdated = tax not recalculated for this booking;
-                // based_on_guests != guests = exemption/cap in play, so
-                // a flat per-person rate cannot be proven from it.
-                $basedOn = $tax['based_on_guests'] ?? null;
-                if (empty($tax['outdated'])
-                    && ($basedOn === null || (int) $basedOn === $persons)) {
-                    $derived['touristTaxRate'] = gipfel_derive_tax_rate(
-                        $tax['amount'] ?? null,
-                        $persons,
-                        $nights
-                    );
+            if (isset($invoice['id'])) {
+                if (isset($seenInvoiceIds[(string) $invoice['id']])) {
+                    $reject('duplicate_invoice');
+                    continue;
                 }
+                $seenInvoiceIds[(string) $invoice['id']] = true;
             }
-            if ($derived['depositPercent'] === null) {
-                $financial = is_array($invoice['financial'] ?? null)
-                    ? $invoice['financial'] : [];
-                $derived['depositPercent'] = gipfel_derive_deposit_percent(
-                    $financial['deposit_amount'] ?? null,
-                    $financial['total_amount_incl_vat'] ?? null
-                );
-            }
+            $process($invoice);
         }
     }
+    if (!$done() && !$triedBookingsRoute
+        && $diagnosis['invoicesSeen'] === 0
+        && $calls < GIPFEL_DERIVE_MAX_CALLS) {
+        $bookingsRoute();
+    }
 
-    $ttl = ($derived['touristTaxRate'] !== null
-        && $derived['depositPercent'] !== null)
-        ? GIPFEL_DERIVE_CACHE_TTL : GIPFEL_DERIVE_CACHE_TTL_EMPTY;
-    $payload = json_encode($derived + ['expiresAt' => $now + $ttl]);
+    $ttl = $done()
+        ? GIPFEL_DERIVE_CACHE_TTL
+        : ($diagnosis['upstreamErrors'] > 0
+            ? GIPFEL_DERIVE_CACHE_TTL_ERROR
+            : GIPFEL_DERIVE_CACHE_TTL_EMPTY);
+    $payload = json_encode($derived + [
+        'derivation' => $diagnosis,
+        'expiresAt' => $now + $ttl,
+    ]);
     if ($payload !== false) {
-        // Atomic-ish replace; failure to cache is not an error.
+        // Atomic-ish replace; failure to cache is not an error. Holds
+        // only the two numbers + diagnosis counts, no secrets/guest data.
         $tmp = $cachePath . '.tmp';
         if (@file_put_contents($tmp, $payload, LOCK_EX) !== false) {
             @rename($tmp, $cachePath);
         }
     }
-    return $derived;
+    return $derived + ['derivation' => $diagnosis];
 }
 
 // Full read-only price breakdown for a stay, like the MyTourist widget:
@@ -634,6 +941,7 @@ function gipfel_quote(array $config, string $arrival, string $departure, int $pe
         'missing' => [],
         'touristTaxSource' => null,
         'depositSource' => null,
+        'derivation' => null,
     ];
 
     $availability = gipfel_availability($config, $arrival, $departure);
@@ -698,8 +1006,10 @@ function gipfel_quote(array $config, string $arrival, string $departure, int $pe
     $depositSource = (is_numeric($depositPercent)
         && (float) $depositPercent >= 0 && (float) $depositPercent <= 100)
         ? 'config' : null;
+    $derivation = null;
     if ($taxSource === null || $depositSource === null) {
         $derived = gipfel_invoice_derived_values($config);
+        $derivation = $derived['derivation'] ?? null;
         if ($taxSource === null && $derived['touristTaxRate'] !== null) {
             $taxRate = $derived['touristTaxRate'];
             $taxSource = 'invoice';
@@ -722,8 +1032,88 @@ function gipfel_quote(array $config, string $arrival, string $departure, int $pe
     $calc['priceComplete'] = $calc['missing'] === [];
     $calc['touristTaxSource'] = $taxSource;
     $calc['depositSource'] = $depositSource;
+    // Safe diagnosis (counts only) so a missing value is explainable
+    // live; null when both values came from config.
+    $calc['derivation'] = $derivation;
 
     return array_merge($base, ['available' => true], $calc);
+}
+
+
+// MyTourist create-booking expects expected_arrival_time as "15.00"
+// (per quarter hour, 10.00-23.45 or 23.59), while the website form
+// sends "15:00". Convert and validate; null when absent/invalid.
+function gipfel_expected_arrival_time_mt($value): ?string
+{
+    if (!is_string($value) || $value === '') {
+        return null;
+    }
+    if (!preg_match('/^([01]\d|2[0-3])[:.]([0-5]\d)$/', $value, $m)) {
+        return null;
+    }
+    $minutes = (int) $m[1] * 60 + (int) $m[2];
+    if ($value === '23:59' || $value === '23.59') {
+        return '23.59';
+    }
+    if ($minutes < 600 || $minutes > 1425 || $minutes % 15 !== 0) {
+        return null;
+    }
+    return $m[1] . '.' . $m[2];
+}
+
+// Only ever hand the guest a MyTourist URL: https on mytourist.cloud
+// (or a subdomain). Anything else is dropped, never redirected to.
+function gipfel_safe_mybooking_url($value): ?string
+{
+    if (!is_string($value) || $value === '') {
+        return null;
+    }
+    $parts = parse_url($value);
+    if (($parts['scheme'] ?? '') !== 'https') {
+        return null;
+    }
+    $host = strtolower($parts['host'] ?? '');
+    if ($host !== 'mytourist.cloud' && !str_ends_with($host, '.mytourist.cloud')) {
+        return null;
+    }
+    return $value;
+}
+
+// Forward guest birthdates via POST /bookings/{id}/guests/{guest_id}
+// (birthday format YYYYMMDD per MyTourist docs). Best effort: a failure
+// here must not fail the booking/payment, so problems are returned as
+// warning codes only — never guest data.
+function gipfel_forward_birthdates(array $config, $bookingId, $birthdates): array
+{
+    if (!is_array($birthdates) || $birthdates === []) {
+        return [];
+    }
+    try {
+        $guests = gipfel_mt($config, 'GET', '/bookings/' . $bookingId . '/guests');
+    } catch (Throwable $e) {
+        return ['birthdates_not_forwarded'];
+    }
+    $list = gipfel_mt_list($guests);
+    $warnings = [];
+    foreach (array_values($birthdates) as $i => $birthdate) {
+        if (!is_string($birthdate) || !gipfel_valid_date($birthdate)) {
+            $warnings[] = 'birthdate_invalid';
+            continue;
+        }
+        $guestId = $list[$i]['guest_id'] ?? $list[$i]['id'] ?? null;
+        if ($guestId === null) {
+            $warnings[] = 'birthdates_not_forwarded';
+            break;
+        }
+        try {
+            gipfel_mt($config, 'POST',
+                '/bookings/' . $bookingId . '/guests/' . $guestId,
+                ['birthday' => str_replace('-', '', $birthdate)]);
+        } catch (Throwable $e) {
+            $warnings[] = 'birthdates_not_forwarded';
+        }
+    }
+    return array_values(array_unique($warnings));
 }
 
 function gipfel_validate_booking($b): array
@@ -757,8 +1147,16 @@ function gipfel_validate_booking($b): array
         $errors[] = 'termsAccepted';
     }
     if (!empty($b['expectedArrivalTime'])
-        && !preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string) $b['expectedArrivalTime'])) {
+        && gipfel_expected_arrival_time_mt($b['expectedArrivalTime']) === null) {
         $errors[] = 'expectedArrivalTime';
+    }
+    if (isset($b['guestsBirthdates'])) {
+        if (!is_array($b['guestsBirthdates'])
+            || count($b['guestsBirthdates']) > 10
+            || array_filter($b['guestsBirthdates'],
+                fn ($d) => !is_string($d) || !gipfel_valid_date($d)) !== []) {
+            $errors[] = 'guestsBirthdates';
+        }
     }
     return $errors;
 }
