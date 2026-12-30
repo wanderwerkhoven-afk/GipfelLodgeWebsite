@@ -12,3 +12,5 @@ document.querySelectorAll(".der-floor-card").forEach(function(card,i){
 });
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.15});
 document.querySelectorAll(".der-floor-card").forEach(function(c){io.observe(c);});
+var gio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");gio.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll(".der-gallery-photo").forEach(function(c){gio.observe(c);});
