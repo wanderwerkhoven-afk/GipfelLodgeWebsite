@@ -139,7 +139,7 @@ body.availability-page.booking-flow-page .flow-main{width:min(94%,680px)}
   body.availability-page.booking-flow-page .flow-main{width:min(1180px,calc(100% - 56px));padding:40px 0 16px;gap:22px}
   .booking-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:26px;align-items:start}
   .booking-form{display:grid;gap:22px;order:1}
-  .summary-card{position:sticky;top:26px;order:2}
+  .summary-card{position:sticky;top:26px;order:2;align-self:start}
   .summary-photo{height:210px}
   .mobile-total{display:none}
   body.availability-page.thanks-page .flow-main{width:min(880px,calc(100% - 56px))}

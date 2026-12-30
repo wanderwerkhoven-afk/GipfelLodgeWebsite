@@ -219,3 +219,12 @@ body.availability-page :focus-visible{outline:3px solid var(--oak);outline-offse
   .info-body .lodge-features{grid-template-columns:repeat(3,1fr)}
   .amenities{grid-template-columns:repeat(3,1fr)}
 }
+
+/* Real-data step 2 (2026-12-30): logies price, honest note, states. */
+.rate-choose{justify-content:space-between}
+.rate-nights{font-size:13px;color:var(--graphite)}
+.rate-status.is-unavailable{color:#8A4B2A}
+.rate-row.is-sub{font-size:13.5px;color:var(--graphite)}
+.rate-note{margin:12px 0 0;font-size:13.5px;line-height:1.55;color:var(--graphite)}
+.rate-book-button.is-secondary{background:transparent;color:var(--charcoal);border:1px solid var(--travertine);margin-top:18px}
+.rate-book-button.is-secondary:hover{background:var(--ivory);color:var(--charcoal)}

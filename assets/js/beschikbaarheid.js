@@ -1,63 +1,38 @@
-/* Beschikbaarheid proof (2026-12-29).
-   Mock data in the exact shape of the MyTourist REST API:
-   - `availability` mirrors GET /api/v1/availability (array of roomtypes
-     with rates: id, name, rate_available, total_price, reasons).
-   - `price_lines` mirrors the invoice product lines MyTourist calculates
-     for a booking (logies, fixed products, discount).
-   In production this object is replaced by a fetch to our own backend
-   (e.g. a Cloudflare Worker holding the MyTourist API token as a secret);
-   the token must never appear in front-end code. Rendering below reads
-   only from this object, so swapping mock for live data changes nothing
-   in the markup. Layout follows the MyTourist availability page, in
-   Gipfel Lodge style. */
-const MOCK_BOOKING_FLOW = {
-  stay: {
-    arrival: "2027-05-01",
-    departure: "2027-05-22",
-    persons: 2,
-    max_persons: 10
-  },
-  availability: [
-    {
-      id: "73702611231",
-      booking_type: "stay",
-      rooms_available: 1,
-      name: "Gipfel Lodge Eben - Flachau",
-      description: "",
-      rates: [
-        {
-          id: 1,
-          name: "",
-          rate_available: true,
-          total_price: 6594.50,
-          reasons: [],
-          /* Corrected 2026-12-29 from the MyTourist step-3 page:
-             these lines sum exactly to the €6.594,50 total. */
-          price_lines: [
-            { description: "Verblijf", amount: 5460.00 },
-            { description: "Toeristenbelasting", amount: 525.00 },
-            { description: "Bedlinnen / handdoeken", amount: 209.50 },
-            { description: "Mobiliteitsbijdrage", amount: 105.00 },
-            { description: "Eindschoonmaak", amount: 295.00 }
-          ]
-        }
-      ]
-    }
-  ]
-};
-
+/* Step 2: real availability from our own backend (read-only).
+   GET api/availability.php?arrival=YYYY-MM-DD&departure=YYYY-MM-DD
+   (same-origin relative path; works as-is on SiteGround, no token in
+   front-end code). The API price is LOGIES ONLY (logiesOnly/priceNote):
+   fixed costs and tourist tax are added by MyTourist on the invoice, so
+   this page labels the price as logies and never invents a total or
+   deposit. Dates/persons arrive via the query string from boeken.html. */
 const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 const dateLong = new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
 
 function parseDate(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return null;
   const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d);
+  const date = new Date(y, m - 1, d);
+  return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d ? date : null;
 }
 
-/* Persons state for the single date-card stepper. */
+const params = new URLSearchParams(window.location.search);
+const stay = {
+  arrival: params.get("arrival"),
+  departure: params.get("departure"),
+  persons: Math.min(10, Math.max(1, parseInt(params.get("persons"), 10) || 2)),
+  maxPersons: 10
+};
+const arrivalDate = parseDate(stay.arrival);
+const departureDate = parseDate(stay.departure);
+const stayValid = arrivalDate && departureDate && departureDate > arrivalDate;
+const nights = stayValid ? Math.round((departureDate - arrivalDate) / 86400000) : 0;
+
+/* Persons state for the single date-card stepper. The logies price from
+   MyTourist does not depend on the guest count in this endpoint, so the
+   stepper only carries the count through to step 3. */
 const personsState = {
-  value: MOCK_BOOKING_FLOW.stay.persons,
-  max: MOCK_BOOKING_FLOW.stay.max_persons,
+  value: stay.persons,
+  max: stay.maxPersons,
   listeners: [],
   set(next) {
     this.value = Math.min(this.max, Math.max(1, next));
@@ -77,20 +52,55 @@ function bindStepper(minus, plus, output) {
   });
 }
 
-function renderStay(flow) {
-  document.getElementById("stayArrival").textContent = dateLong.format(parseDate(flow.stay.arrival));
-  document.getElementById("stayDeparture").textContent = dateLong.format(parseDate(flow.stay.departure));
+function renderStay() {
+  document.getElementById("stayArrival").textContent =
+    arrivalDate ? dateLong.format(arrivalDate) : "—";
+  document.getElementById("stayDeparture").textContent =
+    departureDate ? dateLong.format(departureDate) : "—";
 }
 
-function renderAvailableRate(rate, container) {
+const REASON_TEXT = {
+  minstay: "Voor deze periode geldt een langer minimumverblijf.",
+  maxstay: "Voor deze periode geldt een maximale verblijfsduur.",
+  closedonarrival: "Op de gekozen aankomstdatum is aankomst niet mogelijk.",
+  closedondeparture: "Op de gekozen vertrekdatum is vertrek niet mogelijk.",
+  no_roomtype: "Gipfel Lodge is in deze periode niet beschikbaar."
+};
+
+function rateMessage(container, statusText, bodyText, showBackLink) {
+  container.innerHTML = "";
+  const status = document.createElement("p");
+  status.className = "rate-status is-unavailable";
+  status.textContent = statusText;
+  container.append(status);
+  if (bodyText) {
+    const body = document.createElement("p");
+    body.className = "rate-note";
+    body.textContent = bodyText;
+    container.append(body);
+  }
+  if (showBackLink) {
+    const back = document.createElement("a");
+    back.className = "rate-book-button is-secondary";
+    back.href = "boeken.html" + (stayValid
+      ? `?arrival=${stay.arrival}&departure=${stay.departure}&persons=${personsState.value}`
+      : "");
+    back.textContent = "Kies andere datums";
+    container.append(back);
+  }
+}
+
+function renderAvailable(data, container) {
+  container.innerHTML = "";
   const choose = document.createElement("div");
   choose.className = "rate-choose";
-
   const status = document.createElement("span");
   status.className = "rate-status";
   status.innerHTML = "&#10003; beschikbaar";
-
-  choose.append(status);
+  const nightsLabel = document.createElement("span");
+  nightsLabel.className = "rate-nights";
+  nightsLabel.textContent = `${nights} ${nights === 1 ? "nacht" : "nachten"}`;
+  choose.append(status, nightsLabel);
   container.append(choose);
 
   const divider = document.createElement("hr");
@@ -100,78 +110,76 @@ function renderAvailableRate(rate, container) {
   const priceRow = document.createElement("div");
   priceRow.className = "rate-row";
   const priceLabel = document.createElement("span");
-  priceLabel.textContent = "Prijs";
+  priceLabel.textContent = "Logiesprijs";
   const priceAmount = document.createElement("span");
   priceAmount.className = "rate-amount";
-  priceAmount.textContent = euro.format(rate.total_price);
+  priceAmount.textContent = euro.format(Number(data.logiesTotal));
   priceRow.append(priceLabel, priceAmount);
   container.append(priceRow);
 
-  const totalRow = document.createElement("div");
-  totalRow.className = "rate-row";
-  const totalLabel = document.createElement("span");
-  totalLabel.textContent = "Totaal";
-  totalRow.append(totalLabel);
-
-  let linesWrap = null;
-  if (Array.isArray(rate.price_lines) && rate.price_lines.length) {
-    const info = document.createElement("button");
-    info.type = "button";
-    info.className = "price-info-button";
-    info.textContent = "i";
-    info.setAttribute("aria-label", "Prijsopbouw bekijken");
-    info.setAttribute("aria-expanded", "false");
-    totalRow.append(info);
-
-    linesWrap = document.createElement("div");
-    linesWrap.className = "price-lines";
-    linesWrap.hidden = true;
-    const list = document.createElement("ul");
-    rate.price_lines.forEach((line) => {
-      const li = document.createElement("li");
-      if (line.amount < 0) li.className = "is-discount";
-      const desc = document.createElement("span");
-      desc.textContent = line.description;
-      const amt = document.createElement("span");
-      amt.textContent = euro.format(line.amount);
-      li.append(desc, amt);
-      list.append(li);
-    });
-    const totalLi = document.createElement("li");
-    totalLi.className = "is-total";
-    const totalDesc = document.createElement("span");
-    totalDesc.textContent = "Totaal";
-    const totalAmt = document.createElement("span");
-    totalAmt.textContent = euro.format(rate.total_price);
-    totalLi.append(totalDesc, totalAmt);
-    list.append(totalLi);
-    linesWrap.append(list);
-
-    info.addEventListener("click", () => {
-      const open = linesWrap.hidden;
-      linesWrap.hidden = !open;
-      info.setAttribute("aria-expanded", String(open));
-      info.setAttribute("aria-label", open ? "Prijsopbouw verbergen" : "Prijsopbouw bekijken");
-    });
+  if (nights > 0 && data.logiesTotal != null) {
+    const perNightRow = document.createElement("div");
+    perNightRow.className = "rate-row is-sub";
+    const perNightLabel = document.createElement("span");
+    perNightLabel.textContent = "Gemiddeld per nacht";
+    const perNightAmount = document.createElement("span");
+    perNightAmount.textContent = euro.format(Number(data.logiesTotal) / nights);
+    perNightRow.append(perNightLabel, perNightAmount);
+    container.append(perNightRow);
   }
-  container.append(totalRow);
-  if (linesWrap) container.append(linesWrap);
 
-  /* Proof flow: step 2 links through to the step-3 proof page so the
-     whole mock flow can be walked. No booking is made. */
+  const note = document.createElement("p");
+  note.className = "rate-note";
+  /* Own wording: the API priceNote promises the total "in stap 3", but the
+     invoice total only exists once the booking is created at submit. */
+  note.textContent = "Logiesprijs, exclusief vaste kosten (zoals eindschoonmaak " +
+    "en linnengoed) en toeristenbelasting. Het totaal en de aanbetaling " +
+    "berekent ons boekingssysteem bij het bevestigen in de volgende stap.";
+  container.append(note);
+
   const button = document.createElement("a");
   button.className = "rate-book-button";
-  button.href = "boeking.html";
+  const updateHref = () => {
+    button.href = `boeking.html?arrival=${stay.arrival}&departure=${stay.departure}` +
+      `&persons=${personsState.value}`;
+  };
+  updateHref();
+  personsState.onChange(updateHref);
   button.textContent = "Direct boeken";
   container.append(button);
 }
 
-function renderRates(flow) {
-  const roomtype = flow.availability[0];
+function loadAvailability() {
   const container = document.getElementById("rates");
-  container.innerHTML = "";
-  const rate = roomtype.rates.find((r) => r.rate_available);
-  if (rate) renderAvailableRate(rate, container);
+  if (!stayValid) {
+    rateMessage(container, "Kies eerst uw datums",
+      "Er zijn geen geldige aankomst- en vertrekdatums gekozen.", true);
+    return;
+  }
+  rateMessage(container, "Beschikbaarheid controleren…", "", false);
+  fetch(`api/availability.php?arrival=${stay.arrival}&departure=${stay.departure}`, {
+    headers: { Accept: "application/json" }
+  }).then((response) =>
+    response.json().catch(() => ({})).then((data) => {
+      if (!response.ok) throw new Error(data.error || "availability_unavailable");
+      return data;
+    })
+  ).then((data) => {
+    if (data.available && data.logiesTotal != null) {
+      renderAvailable(data, container);
+    } else {
+      const reasons = (data.reasons || [])
+        .map((reason) => REASON_TEXT[reason])
+        .filter(Boolean);
+      rateMessage(container, "Niet beschikbaar",
+        reasons.length ? reasons.join(" ")
+          : "Gipfel Lodge is in de gekozen periode niet beschikbaar.", true);
+    }
+  }).catch(() => {
+    rateMessage(container, "Beschikbaarheid niet geladen",
+      "De beschikbaarheid kan nu niet worden gecontroleerd. Probeer het zo opnieuw " +
+      "of mail naar info@gipfellodge.at.", true);
+  });
 }
 
 /* Meer informatie modal with photo carousel */
@@ -225,8 +233,8 @@ function initInfoModal() {
   show(0);
 }
 
-renderStay(MOCK_BOOKING_FLOW);
-renderRates(MOCK_BOOKING_FLOW);
+renderStay();
+loadAvailability();
 bindStepper(
   document.getElementById("personsMinus"),
   document.getElementById("personsPlus"),

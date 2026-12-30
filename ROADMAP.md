@@ -403,7 +403,13 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 ## Booking backend (PHP/SiteGround)
 - [x] Backend code written (`api/*.php`, config outside `public_html`,
   `BACKEND-SITEGROUND.md`); logic mirrors the mock-tested Worker version.
-- [ ] Owner reviews/merges PR, creates `gipfel-config.php` outside
-  `public_html` (rights 600) with dummy-MyTourist token + Mollie test-key.
-- [ ] Test booking end-to-end in dummy profile; then wire the three pages to
-  the backend, remove mock data/`noindex`, link flow, retire widget.
+- [x] Owner merged PR #10 and deployed to test.gipfellodge.at, created
+  `gipfel-config.php` outside `public_html` with the real-profile MyTourist
+  token + Mollie standard test key; health/calendar/availability verified
+  live read-only on 2026-12-30.
+- [x] Local proof wiring the three pages to real read-only data (own
+  calendar replacing the widget, logies price labelled, submit behind
+  `BOOKING_SUBMIT_ENABLED = false`); not merged/deployed yet.
+- [ ] Test booking end-to-end in a dummy profile (never against the real
+  token); then flip the submit flag, remove `noindex`, link flow publicly,
+  retire widget, deploy to the real domain.
