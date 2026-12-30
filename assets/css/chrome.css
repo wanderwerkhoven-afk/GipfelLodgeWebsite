@@ -275,3 +275,16 @@ a.social-circle:hover{background:var(--color-natural-oak);color:#383936}
 .footer-tagline{margin-left:auto;margin-right:auto}
 .social-row{justify-content:center}
 .footer-bottombar{justify-content:center;text-align:center}
+
+/* Logo-lockup iets kleiner 2026-12-30 (~15-18%): woorden + afbeelding,
+   desktop/mobiel, hero + gescrold, ook flow-topbar. */
+.topbar-logo-left{gap:11px}
+.topbar-logo-left .logo-word{font-size:clamp(17px,1.7vw,22px)}
+.topbar-logo-left img{height:38px;max-width:53px}
+@media(max-width:760px){
+  .topbar-logo-left{gap:7px}
+  .topbar-logo-left .logo-word{font-size:14px}
+  .topbar-logo-left img{height:28px}
+  body.chrome-menu-standalone .topbar-logo-left .logo-word{font-size:11px}
+  body.chrome-menu-standalone .topbar-logo-left img{height:22px}
+}
