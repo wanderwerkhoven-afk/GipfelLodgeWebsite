@@ -304,3 +304,19 @@ message). Widget-internal colours are configured in MyTourist,
 not overridden with fragile site CSS. Open: payment provider (Mollie/Stripe)
 appears not yet activated in MyTourist while direct payment is required —
 confirm before guests can complete a paid booking.
+
+## Booking backend (PHP on SiteGround, not yet live)
+`api/` holds a small PHP backend for the own booking flow
+(`beschikbaarheid.html` → `boeking.html` → `bedankt.html`), replacing the
+MyTourist widget once proven: `calendar.php` (month view),
+`availability.php` (logies-only price check, labelled as such),
+`bookings.php` (debtor + optional booking in MyTourist, invoice deposit via
+`financial.deposit_amount`, Mollie checkout), `mollie-webhook.php`
+(idempotent payment registration + confirmation), `health.php`, shared
+`_lib.php`. Bookings use `channel=mytourist` and start as `optional` until
+the deposit is paid. Secrets live outside `public_html` in
+`gipfel-config.php` (one level above the site root, gitignored, owner-filled;
+see `gipfel-config.example.php` and `BACKEND-SITEGROUND.md`). No keys in
+repo, front-end, responses or logs. Status: code in PR, not merged/deployed;
+pages still run on mock data until dummy-profile + Mollie test-key testing
+passes.

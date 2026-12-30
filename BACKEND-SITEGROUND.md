@@ -1,0 +1,105 @@
+# Boekingsbackend op SiteGround (PHP)
+
+De backend praat met MyTourist (boekingen) en Mollie (betaling), zodat de
+API-sleutels nooit in de website-code, in GitHub of in de browser van de gast
+staan. De gast ziet alleen onze pagina's; de browser praat met deze backend,
+de backend praat met MyTourist en Mollie. De sleutel verlaat de server nooit.
+
+## Wat erin zit (`api/`)
+
+- `api/calendar.php?month=YYYY-MM` — maandkalender uit MyTourist
+  (beschikbaar / gesloten aankomst-vertrek / minimumverblijf / prijs per
+  nacht). Eén call per maand, want de MyTourist rate limit is
+  10 requests / 10 seconden.
+- `api/availability.php?arrival=…&departure=…` — prijscheck voor een periode.
+  Let op: dit is alleen de **logiesprijs**, zonder schoonmaak, linnen,
+  mobiliteitsbijdrage en toeristenbelasting. De response labelt dat eerlijk
+  (`logiesOnly` + `priceNote`); het echte totaal komt in stap 3 uit de
+  factuur, vóórdat de gast betaalt.
+- `api/bookings.php` (POST) — maakt debiteur + boeking in MyTourist, haalt de
+  echte factuur op en start een Mollie-betaling voor de aanbetaling.
+- `api/mollie-webhook.php` (POST) — Mollie meldt "betaald", de backend
+  verifieert de betaling bij Mollie, boekt het bedrag op de MyTourist-factuur
+  en zet de boeking op bevestigd. Dubbele webhooks boeken niet dubbel.
+- `api/health.php` — zegt alleen of de config gevonden wordt, nooit waarden.
+- `api/_lib.php` — gedeelde helper, geen endpoint.
+
+## Drie keuzes die er bewust in zitten
+
+1. **Aanbetaling komt uit MyTourist zelf** (`financial.deposit_amount` op de
+   factuur), niet uit een eigen percentage-berekening. Verander je het
+   percentage in MyTourist, dan klopt de site automatisch mee. Ontbreekt het
+   bedrag op de factuur, dan stopt de backend met een nette fout in plaats
+   van zelf te rekenen.
+2. **Boeking start als "optie"** en wordt pas bevestigd als de aanbetaling
+   binnen is. Zo lijkt een afgebroken checkout geen echte boeking.
+   `channel=mytourist` (niet `api`), zodat je de boeking gewoon in de
+   MyTourist-interface kunt aanpassen — API-boekingen zijn daar vergrendeld.
+3. **Eerlijke prijs in stap 2.** De beschikbaarheids-API geeft alleen logies.
+   Stap 2 moet dat live dus labelen als "logies, plus vaste kosten en
+   toeristenbelasting"; het echte totaal staat in stap 3 op de factuur.
+
+## Config met sleutels: buiten public_html (jij, ±10 min)
+
+De sleutels staan in één bestand dat **niet** via het web bereikbaar is en
+**niet** in GitHub staat. Alleen jij maakt het aan en vult het in.
+
+1. SiteGround → Site Tools → File Manager. Ga naar `www/<jouwdomein>/`
+   (de map waar ook `public_html` in staat).
+2. Maak daar een bestand `gipfel-config.php` aan — dus **naast**
+   `public_html`, niet erin.
+3. Kopieer de inhoud van `gipfel-config.example.php` uit de repo erin en vul
+   je eigen waarden in:
+   - `MYTOURIST_TOKEN` — uit MyTourist: Connections → API
+   - `MOLLIE_API_KEY` — key van het Gipfel Lodge-websiteprofiel in Mollie
+     (iDEAL, creditcard en Apple Pay aan in dat profiel)
+   - `SITE_URL` — waar de gast na betalen terugkomt, bijv.
+     `https://gipfellodge.nl`
+   - `SITE_ORIGIN` — welke domeinen de backend mogen aanroepen (CORS)
+   - `ROOMTYPE_ID` — mag leeg; de backend pakt dan het enige roomtype
+4. Zet de bestandsrechten op **600** (rechtermuisknop → Permissions; alleen
+   de eigenaar mag lezen en schrijven).
+5. Controleer via `https://<jouwdomein>/api/health.php` of de backend de
+   config vindt: `{"ok":true,"configLoaded":true}`.
+
+De echte `gipfel-config.php` commit je nooit. Hij staat in `.gitignore`,
+maar controleer het toch altijd voor je pusht. Deel de sleutels ook nooit
+via chat of e-mail.
+
+## Testen: eerst dummy + test-key
+
+- Er is geen MyTourist-sandbox. Test eerst in een **dummy-bedrijfsprofiel**
+  in MyTourist (vraag support om daar de API open te zetten als dat nog niet
+  kan) en met de **Mollie test-key** (`test_...`). Pas na een geslaagde
+  testboeking van begin tot eind wissel je in de config naar het echte
+  token en de live key.
+- De Mollie-webhook hoef je nergens in te stellen: de backend geeft de
+  webhook-URL (`/api/mollie-webhook.php` op hetzelfde domein) automatisch
+  mee bij elke betaling.
+- Daarna koppelen we de drie boekingspagina's aan deze backend (mock-data
+  eruit), halen we `noindex` eraf en linken we de flow vanuit de site.
+
+## Als de config ontbreekt of onvolledig is
+
+De endpoints antwoorden dan met `503 {"error":"backend_not_configured"}`
+(health: `configLoaded:false`). Er lekken geen paden, sleutels of
+config-details in responses of logs. Fouten van MyTourist/Mollie worden
+generiek gerapporteerd (`502 server_error`); in de serverlog staat alleen
+een statuscode, nooit een sleutel of request-body.
+
+## Sleutel gelekt of twijfel?
+
+Reset hem meteen: in MyTourist (Connections → API) en in Mollie kun je de
+key met één klik vervangen; de oude werkt dan direct niet meer. Plak de
+nieuwe waarde zelf in `gipfel-config.php` buiten `public_html`. Er hoeft
+niets in de code of in GitHub te veranderen.
+
+## Nog te controleren in het dummyprofiel
+
+- Geboortedatums van alle gasten (stap 3 verzamelt ze) hebben geen
+  gedocumenteerd veld bij het aanmaken van een boeking via de API. Check of
+  MyTourist ze via `guests[]` accepteert; zo niet, beslissen of ze in een
+  notitie mogen of dat het formulier ze niet meer vraagt.
+- Of een optie-boeking de datums blokkeert voor andere kanalen
+  (Booking.com/Airbnb) zolang de betaling openstaat, en na hoeveel tijd we
+  een onbetaalde optie automatisch annuleren.
