@@ -447,3 +447,7 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
   ARCHITECTURE.md) en homepage-sectieteksten gecentreerd. Open:
   plattegronden per verdieping aanleveren, indeling per verdieping
   bevestigen, FAQ-pagina.
+- [x] Chrome bijgesteld: gescrolde topbar natural oak (Buchen-kleur)
+  met charcoal logo/hamburger, logo gecentreerd, oude houten footer
+  (bergrand-divider + barnwood) terug met nieuwe footer-inhoud;
+  zie ARCHITECTURE.md.
