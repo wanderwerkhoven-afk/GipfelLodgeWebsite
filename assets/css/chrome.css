@@ -294,3 +294,7 @@ a.social-circle:hover{background:var(--color-natural-oak);color:#383936}
 .footer-logo{gap:11px}
 .footer-logo img{width:52px;height:52px}
 .footer-logo span{font-size:19px}
+
+/* Footer-logo horizontaal 2026-12-30: Gipfel - logo - Lodge zoals topbar,
+   gecentreerd, kleinere maat (52px/19px) blijft. */
+.footer-logo span{line-height:1}
