@@ -15,7 +15,7 @@
   var q=new URLSearchParams(location.search).get("seizoen");
   setSeason(q||"zomer");
   document.querySelectorAll(".act-filters").forEach(function(group){
-    var grid=group.nextElementSibling;
+    var grid=document.querySelector(".act-grid."+(group.classList.contains("season-winter")?"season-winter":"season-zomer"));
     group.querySelectorAll(".act-filter").forEach(function(btn){
       btn.addEventListener("click",function(){
         group.querySelectorAll(".act-filter").forEach(function(b){b.classList.remove("is-active");});
