@@ -88,7 +88,7 @@
   const KEY = 'gipfel-topbar-variant-proof';
   const fromUrl = new URLSearchParams(location.search).get('topbar');
   let current = variants.some(([v]) => v === fromUrl) ? fromUrl
-    : (localStorage.getItem(KEY) || 'v1');
+    : (localStorage.getItem(KEY) || 'v7');
   if (!variants.some(([v]) => v === current)) current = 'v1';
 
   const nav = document.querySelector('.chrome-nav');

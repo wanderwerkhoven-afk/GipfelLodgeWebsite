@@ -454,3 +454,4 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [ ] Topbar-variant kiezen uit 7 proof-varianten (knoppen in menu,
   V1 oak t/m V7 glas); daarna winnende stijl vastzetten en
   proof-mechaniek verwijderen.
+- [x] Pill-knoppen site-breed, logo dikker/groter/zwart, V7 glas standaard.
