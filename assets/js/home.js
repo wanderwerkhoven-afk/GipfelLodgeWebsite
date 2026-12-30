@@ -235,7 +235,12 @@ function setMenuOpen(open,{restoreFocus=false}={}){
 }
 toggle?.addEventListener('click',()=>setMenuOpen(!nav.classList.contains('open'),{restoreFocus:nav.classList.contains('open')}));
 backdrop?.addEventListener('click',()=>setMenuOpen(false,{restoreFocus:true}));
-nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenuOpen(false)));
+nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+  /* 1e klik op hoofdpagina met submenu klapt alleen uit (chrome.js): menu open houden. */
+  const group=link.closest('details.nav-group');
+  if(link.classList.contains('nav-primary-link')&&group&&!group.open)return;
+  setMenuOpen(false);
+}));
 nav?.querySelectorAll('.nav-group[open]').forEach(group=>group.open=false);
 document.addEventListener('keydown',event=>{
   if(!nav?.classList.contains('open'))return;

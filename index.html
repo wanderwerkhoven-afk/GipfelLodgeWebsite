@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/home.css?v=20261230-tekst-centreren">
-<link rel="stylesheet" href="assets/css/chrome.css?v=20261230-hamburger-faq-consistent">
+<link rel="stylesheet" href="assets/css/chrome.css?v=20261230-topbar-v7-vast">
 <link rel="preload" as="image" href="assets/images/textures/footer-barnwood-vertical.png">
 <link rel="stylesheet" href="assets/css/splash.css?v=20261229-calm-proof">
 <script>
@@ -122,11 +122,9 @@
 <button class="menu-trigger" id="menuToggle" type="button" aria-label="Open navigatie" aria-controls="navigation" aria-expanded="false"><span class="menu-trigger-label">Menu</span><span class="menu-circle" aria-hidden="true"><span></span><span></span></span></button></div>
 <nav class="nav chrome-nav" id="navigation" aria-label="Hoofdnavigatie" aria-hidden="true" inert><span class="nav-eyebrow">Ontdek Gipfel Lodge</span><div class="nav-menu-items">
 <div class="nav-group nav-group-single"><a class="nav-primary-link" href="#home">Home</a></div>
-<details class="nav-group"><summary><a class="nav-primary-link" href="der-gipfel-lodge.html">Der Gipfel Lodge</a><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><a href="der-gipfel-lodge.html#der-lodge">Der Lodge</a></li><li><a href="der-gipfel-lodge.html#wellness">Wellness</a></li><li><a href="der-gipfel-lodge.html#uitrusting">Uitrusting</a></li><li><a href="der-gipfel-lodge.html#plattegrond">Plattegrond</a></li></ul></details>
-<details class="nav-group"><summary><a class="nav-primary-link" href="activiteiten.html">Activiteiten / Regio</a><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><a href="activiteiten.html?seizoen=winter">Winter</a></li><li><a href="activiteiten.html?seizoen=zomer">Zomer</a></li><li><span class="nav-future" title="Pagina wordt voorbereid">Bezienswaardigheden</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Regio</span></li></ul></details>
-<details class="nav-group"><summary><span class="nav-primary-label">Gastronomie</span><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><span class="nav-future" title="Pagina wordt voorbereid">Restaurants</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Berghutten</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Broodjes service</span></li></ul></details>
-<details class="nav-group"><summary><a class="nav-primary-link" href="boeken.html">Boeken / Aanvraag</a><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><a href="boeken.html">Boeken</a></li><li><a href="mailto:info@gipfellodge.at?subject=Aanvraag%20verblijf%20Gipfel%20Lodge">Aanvragen</a></li></ul></details>
-<details class="nav-group"><summary><span class="nav-primary-label">Info / Service</span><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><a href="mailto:info@gipfellodge.at">Contact</a></li><li><span class="nav-future" title="Pagina wordt voorbereid">Route</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">FAQ</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Boekingsvoorwaarden</span></li></ul></details>
+<details class="nav-group"><summary><a class="nav-primary-link" href="der-gipfel-lodge.html">Der Gipfel Lodge</a></summary><ul class="nav-submenu"><li><a href="der-gipfel-lodge.html#de-lodge">De Lodge</a></li><li><a href="der-gipfel-lodge.html#uitrusting">Uitrusting</a></li><li><a href="der-gipfel-lodge.html#galerie">Galerie</a></li></ul></details>
+<details class="nav-group"><summary><a class="nav-primary-link" href="activiteiten.html">Activiteiten / Regio</a></summary><ul class="nav-submenu"><li><a href="activiteiten.html?seizoen=winter">Winter</a></li><li><a href="activiteiten.html?seizoen=zomer">Zomer</a></li></ul></details>
+<details class="nav-group"><summary><span class="nav-primary-label">Info / Service</span></summary><ul class="nav-submenu"><li><a href="mailto:info@gipfellodge.at">Contact</a></li></ul></details>
 </div><span class="nav-footnote"><span>Eben im Pongau · Oostenrijk</span><span class="nav-lang">NL</span></span></nav>
 </div></header>
 <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
@@ -248,7 +246,7 @@
     <span>Eben im Pongau · Salzburgerland · Oostenrijk</span>
   </div>
 </footer></div>
-<script src="assets/js/home.js?v=20261230-hamburger-faq-consistent" defer></script>
+<script src="assets/js/home.js?v=20261230-menu-zonder-plus" defer></script>
 <script src="assets/js/splash.js?v=20261229-calm-proof" defer></script>
 <div class="booking-bar" id="bookingBar" role="region" aria-label="Snel boeken of aanvragen">
   <label class="bar-action bar-date" for="barArrival"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="barArrivalLabel">Anreise</span><input type="date" id="barArrival" aria-label="Anreise"></label>
@@ -256,5 +254,5 @@
   <a class="bar-action bar-anfragen" id="barAnfragen" href="mailto:info@gipfellodge.at?subject=Aanvraag%20verblijf%20Gipfel%20Lodge">Anfragen</a>
   <a class="bar-action bar-buchen" id="barBuchen" href="boeken.html">Buchen</a>
 </div>
-<script src="assets/js/chrome.js?v=20261230-hamburger-faq-consistent" defer></script>
+<script src="assets/js/chrome.js?v=20261230-topbar-v7-vast" defer></script>
 </body></html>
