@@ -368,7 +368,8 @@ body[data-topbar-variant="v7"] .menu-circle span{background:var(--color-stone-ch
 
 /* ---------- PROOF 2026-12-30: pill-knoppen + logo dikker/groter ----------
    Alle knoppen volledig rond (999px) i.p.v. faceted hexagon.
-   Logo: logo-Topbar-dik.svg (lijnen verdikt via alpha-dilatatie),
+   Logo: logo-Topbar-half.svg (lijnen licht verdikt, halverwege oud en dik;
+   dik was te dik, 2026-12-30),
    iets groter, woorden vetter. Default topbar-variant V7 glas. */
 .btn,.cal-continue,.rate-book-button,.submit-button,.lodge-outline-cta,
 .lodge-solid-cta,.der-plan-btn,.topbar .topbar-book,.booking-cta-button,
@@ -378,10 +379,15 @@ a.btn.booking-cta-button{
   border-radius:999px!important}
 .btn:focus-visible,.cal-continue:focus-visible,.rate-book-button:focus-visible,
 .submit-button:focus-visible{border-radius:999px;outline:3px solid var(--color-natural-oak);outline-offset:3px}
-/* Bodembar als zwevende pill, segmenten erin; Buchen-ronding via bar-clip */
-.booking-bar{bottom:14px;border-radius:999px;box-shadow:0 14px 38px rgba(30,30,28,.28)}
-.booking-bar .bar-buchen{border-radius:0}
-@media(max-width:760px){.booking-bar{width:calc(100vw - 24px);bottom:12px}}
+/* Bodembar terug naar getekende Onkl-vorm 2026-12-30 (niet zwevende pill):
+   flush tegen de onderrand, rechte onderkant, alleen bovenhoeken licht
+   rond (14px). Buchen overlapt Anfragen met grote ronde linkerbovenhoek
+   (28px); de Anfragen-kleur loopt erachter door via ::after hierboven,
+   zodat de curve charcoal toont en geen paginakleur. Knoppen elders
+   blijven pill. */
+.booking-bar{bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -6px 30px rgba(56,57,54,.18)}
+.booking-bar .bar-buchen{border-radius:28px 0 0 0}
+@media(max-width:760px){.booking-bar{left:0;right:0;width:100%;bottom:0}}
 /* Logo iets groter + woorden vetter (afbeelding zelf heeft dikkere lijnen) */
 .topbar-logo-left{gap:12px}
 .topbar-logo-left .logo-word{font-size:clamp(19px,1.9vw,24px);font-weight:600}

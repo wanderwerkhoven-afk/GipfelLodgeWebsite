@@ -420,7 +420,9 @@ rechts in alle varianten. Na keuze: winnende variant vastzetten en
 proof-mechaniek verwijderen.
 
 Pill-knoppen (2026-12-30): alle knoppen pill-vormig (ronde zijkanten,
-geen hexagon-clip), bodembar als zwevende pill. Logo dikker en groter
-(`assets/images/logo-Topbar-dik.svg`, lijnen verdikt), in topbar
-charcoal/zwart in plaats van goud, footer ivory op hout. Topbar
-standaard V7 glas; variant-knoppen blijven voorlopig in het menu.
+geen hexagon-clip). Bodembar terug naar Onkl-vorm: flush onderaan,
+rechte onderkant, alleen bovenhoeken rond, Buchen met grote ronde
+linkerbovenhoek over Anfragen heen. Logo iets dikker en groter
+(`assets/images/logo-Topbar-half.svg`, lijnen halverwege oud en dik),
+in topbar charcoal/zwart in plaats van goud, footer ivory op hout.
+Topbar standaard V7 glas; variant-knoppen blijven voorlopig in het menu.
