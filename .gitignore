@@ -1,0 +1,4 @@
+# Echte config met API-sleutels: hoort buiten public_html, nooit in git.
+gipfel-config.php
+**/gipfel-config.php
+.env

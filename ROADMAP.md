@@ -399,3 +399,11 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [ ] Activate/confirm payment provider (Mollie/Stripe) in MyTourist; direct payment is required but no provider appears active yet.
 - [x] Widget colours restyled in MyTourist to the site palette on 2026-12-29 (charcoal #383936, limestone #F2EFE8, card #FBF9F4, travertine #D7CABB), replacing the bright blue/green/red. Day-status colours revised the same day after owner feedback that unavailable looked available: arrival/departure muted olive #68705A, hover #525A45, unavailable light warm grey #DDD6C9, selected charcoal; verified in local desktop/mobile proof renders that day.
 - [ ] Test a full booking end-to-end (owner-approved test) before announcing direct booking.
+
+## Booking backend (PHP/SiteGround)
+- [x] Backend code written (`api/*.php`, config outside `public_html`,
+  `BACKEND-SITEGROUND.md`); logic mirrors the mock-tested Worker version.
+- [ ] Owner reviews/merges PR, creates `gipfel-config.php` outside
+  `public_html` (rights 600) with dummy-MyTourist token + Mollie test-key.
+- [ ] Test booking end-to-end in dummy profile; then wire the three pages to
+  the backend, remove mock data/`noindex`, link flow, retire widget.
