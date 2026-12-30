@@ -201,3 +201,77 @@ body.chrome-menu-standalone{padding-top:84px}
   body.chrome-menu-standalone .menu-circle{width:40px;height:40px}
   body.chrome-menu-standalone .topbar-inner{padding:0 14px}
 }
+
+/* ---------- Topbar bruin (proof 2026-12-30) ----------
+   Gescrolde topbar in natural oak #A88B6B (kleur Buchen-knop bodembar)
+   i.p.v. wit. Tekst/logo charcoal #383936 (contrast 3.6:1 op oak,
+   beter dan ivory 3.0:1; zelfde combinatie als Buchen-tekst).
+   Hamburger: charcoal cirkel met ivory strepen.
+   Over hero blijft transparant met wit logo. */
+body>.topbar.is-scrolled{background:var(--color-natural-oak);border-bottom-color:rgba(56,57,54,.18);box-shadow:0 6px 22px rgba(56,57,54,.14);color:var(--color-stone-charcoal)}
+.topbar.is-scrolled .topbar-logo-left{color:var(--color-stone-charcoal);text-shadow:none}
+.topbar.is-scrolled .topbar-logo-left img{filter:brightness(0) saturate(100%) invert(20%) sepia(5%) saturate(500%) hue-rotate(60deg) brightness(95%) contrast(90%)}
+.topbar.is-scrolled .topbar-lang,.topbar.is-scrolled .menu-trigger-label{color:var(--color-stone-charcoal);text-shadow:none}
+.topbar.is-scrolled .menu-circle{background:var(--color-stone-charcoal)}
+.topbar.is-scrolled .menu-circle span{background:var(--chrome-ivory)}
+.topbar.is-scrolled .booking-steps .step-dot{border-color:rgba(56,57,54,.45)}
+.topbar.is-scrolled .booking-steps .step-line{background:rgba(56,57,54,.35)}
+
+/* ---------- Oude houten footer terug 2026-12-30 ----------
+   Complete oude styling (barnwood + mountain-divider, zoals vóór PR #14),
+   inhoud blijft nieuw (nieuwsbrief + kolommen + onderbalk).
+   Zelfstandig in chrome.css zodat ook flow-pagina's zonder home.css kloppen;
+   waarden exact uit de oude home.css-regels. */
+:root{--footer-background:#4c3428;--footer-heading:#fff9f1;--footer-body:#f0e8df;--footer-rule:rgba(255,249,241,.35);--footer-wood:url("../images/textures/footer-barnwood-vertical.png");--color-section-ivory:#FBF9F4}
+.footer-wood-region{position:relative;isolation:isolate;background-color:#36271c;background-image:linear-gradient(rgba(31,22,16,.62),rgba(31,22,16,.70)),var(--footer-wood);background-size:100% 100%,auto 100%;background-position:center top,center top;background-repeat:no-repeat,repeat-x}
+.footer-wood-region .footer{background:transparent;color:var(--footer-body);text-shadow:0 1px 3px rgba(17,12,9,.4)}
+.footer-mountain-edge{position:relative;width:100%;line-height:0;overflow:hidden;aspect-ratio:2172/245;height:auto;min-height:0;margin:0 0 -8px;z-index:1;border:0;background:transparent}
+.footer-wood-region .footer-mountain-edge::before{content:"";position:absolute;inset:0;width:100%;height:100%;z-index:1;background:var(--color-section-ivory);-webkit-mask-image:linear-gradient(#000 0 0),url("../images/dividers/footer-mountain-silhouette.png");-webkit-mask-repeat:no-repeat,no-repeat;-webkit-mask-position:center,center bottom;-webkit-mask-size:100% 100%,100% 100%;-webkit-mask-composite:xor;mask-image:linear-gradient(#000 0 0),url("../images/dividers/footer-mountain-silhouette.png");mask-repeat:no-repeat,no-repeat;mask-position:center,center bottom;mask-size:100% 100%,100% 100%;mask-composite:exclude;mask-mode:alpha;pointer-events:none}
+.footer-wood-region .footer-mountain-edge+.footer{position:relative;z-index:2;margin-top:0;border-top:0}
+/* Nieuwe inhoud in donker-hout kleuren */
+.footer-newsletter{border-bottom-color:var(--footer-rule)}
+.footer-newsletter h2{color:var(--footer-heading)}
+.footer-newsletter p{color:rgba(240,232,223,.78)}
+.nl-form input{background:rgba(251,249,244,.94);border-color:transparent;color:#383936}
+.nl-form input::placeholder{color:#65615B}
+.nl-form button{background:var(--color-natural-oak);border-color:var(--color-natural-oak);color:#383936}
+.nl-form button:hover{background:var(--color-travertine)}
+.nl-proof-note{color:rgba(240,232,223,.65)}
+.footer-col h3{color:var(--color-natural-oak)}
+.footer-col a{color:var(--footer-body)}
+.footer-col a:hover{color:#fff}
+.footer-logo{color:var(--footer-heading)}
+.footer-logo img{filter:brightness(0) invert(1)}
+.footer-tagline{color:rgba(240,232,223,.78)}
+.footer-placeholder{color:rgba(240,232,223,.6)}
+.social-circle{border-color:var(--footer-rule);background:rgba(251,249,244,.08);color:var(--footer-heading)}
+a.social-circle:hover{background:var(--color-natural-oak);color:#383936}
+.footer-bottombar{border-top-color:var(--footer-rule);color:rgba(240,232,223,.7)}
+/* Boeken desktop: region is transparant (foto loopt in divider, PR #5),
+   dus schildert de footer zelf het hout, naadloos onder de silhouet. */
+@media(min-width:901px){
+  body.booking-page .footer{background-color:#36271c;background-image:linear-gradient(rgba(31,22,16,.62),rgba(31,22,16,.70)),var(--footer-wood);background-size:100% 100%,auto 100%;background-position:center top,center top;background-repeat:no-repeat,repeat-x}
+}
+
+/* Logo gecentreerd in topbar 2026-12-30; menu/hamburger blijft rechts.
+   Flow-pagina's: stappenindicator naar links zodat hij niet onder logo valt. */
+.topbar-inner{position:relative}
+.topbar-logo-left{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+.topbar-right{margin-left:auto}
+.topbar .booking-steps{margin:0 auto 0 0}
+@media(max-width:760px){
+  .topbar-logo-left{gap:8px}
+  .topbar-logo-left .logo-word{font-size:16px;letter-spacing:.08em}
+  .topbar-logo-left img{height:34px}
+  body.chrome-menu-standalone .topbar-logo-left .logo-word{font-size:12px}
+  body.chrome-menu-standalone .topbar-logo-left img{height:26px}
+}
+
+/* ---------- Footer-inhoud gecentreerd zoals Onkl Xonna 2026-12-30 ---------- */
+.footer{text-align:center}
+.footer-main{justify-items:center;text-align:center;max-width:1280px}
+.footer-col{text-align:center}
+.footer-col a.footer-logo{justify-content:center}
+.footer-tagline{margin-left:auto;margin-right:auto}
+.social-row{justify-content:center}
+.footer-bottombar{justify-content:center;text-align:center}

@@ -385,3 +385,23 @@ FAQ-pagina. Duitse mengeling eruit. Homepage-sectieteksten (Welkom,
 Voorzieningen-intro, Direct boeken) gecentreerd via override onderaan
 `assets/css/home.css`; KPI-blok, voorzieningen-grid, galerij-labels en
 footer-kolommen blijven links.
+
+## Chrome: bruine topbar, houten footer, logo midden (2026-12-30)
+
+Gescrolde topbar in natural oak `#A88B6B` (Buchen-kleur uit de
+bodembar) in plaats van wit; logo-woorden/logo/NL/MENU in charcoal,
+hamburger charcoal cirkel met ivory strepen. Over de hero blijft de
+topbar transparant met wit logo. Logo ("Gipfel – logo – Lodge")
+absoluut gecentreerd in de topbar, menu blijft rechts; mobiel
+verkleind zonder overlap, op flow-pagina's stappenindicator links.
+Footer weer volledig de oude houten footer: `.footer-wood-region`
+met `.footer-mountain-edge` divider (exacte oude assets
+`footer-barnwood-vertical.png` + `footer-mountain-silhouette.png`),
+zelfstandig in `assets/css/chrome.css`; inhoud blijft nieuw
+(nieuwsbrief, Contact, Rechtliches, Folge uns) in ivory/oak op
+donker hout. Op `boeken.html` loopt de leeshoek-foto desktop weer
+in de divider, mobiel crème fade. Cache-bust
+`20261230-footer-midden` op alle zes pagina's.
+Footer-inhoud gecentreerd zoals Onkl Xonna: kolommen als blok in het
+midden, tekst/logo/social-iconen per kolom gecentreerd, onderbalk
+gecentreerd (desktop en mobiel).
