@@ -1,4 +1,4 @@
-/* Fase-1 proof: sticky bodembar (Anfragen/Buchen) + nieuwsbrief-proof. */
+/* Fase-1 proof: sticky bodembar (Anfragen/Buchen). */
 (() => {
   'use strict';
   const bar = document.getElementById('bookingBar');
@@ -18,11 +18,6 @@
   document.getElementById('menuToggle')?.addEventListener('click', () => setTimeout(updateBar, 60));
   updateBar();
 
-  document.getElementById('newsletterForm')?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    document.getElementById('newsletterNote').textContent =
-      'Proof: de nieuwsbrief-aanmelding is nog niet aangesloten. Er is niets verzonden.';
-  });
 })();
 
 /* Bodembar-datums (desktop): labels + links bijwerken. */
