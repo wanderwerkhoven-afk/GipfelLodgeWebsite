@@ -438,3 +438,7 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
   `null`) and verifies the live quote + invoice derivation against the
   widget for the same dates/persons; then wire the front-end price
   breakdown to it (show only when `priceComplete:true`).
+- [x] Fase-1 chrome uitgerold naar alle pagina's (topbar/menu/footer/
+  bodembar, reviews weg; zie ARCHITECTURE.md). Open: adres + telefoon
+  invullen, legal-pagina's/PDF's koppelen, FAQ-pagina, aanvraagpagina
+  (Anfragen is nu mailto), nieuwsbrief-backend, Facebook-URL.

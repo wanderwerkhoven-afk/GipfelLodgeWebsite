@@ -32,6 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/home.css?v=20261229-booking-page">
+<link rel="stylesheet" href="assets/css/chrome.css?v=20261230-chrome-uitrol3">
 <link rel="preload" as="image" href="assets/images/textures/footer-barnwood-vertical.png">
 <link rel="stylesheet" href="assets/css/splash.css?v=20261229-calm-proof">
 <script>
@@ -75,7 +76,7 @@
 }
 </style>
 </head>
-<body>
+<body class="has-booking-bar">
 <div id="splash-screen" role="status" aria-label="Gipfel Lodge wordt geopend">
   <div class="splash-wood-stripes" aria-hidden="true">
     <span class="splash-stripe" style="--i:0;--pos:0.00000%;--from:-112vh;--delay:0ms;--duration:700ms"></span>
@@ -115,16 +116,18 @@
     </clipPath>
   </defs>
 </svg>
-<header class="topbar"><div class="topbar-inner"><div class="topbar-language"><span class="language-current" lang="nl" aria-label="Huidige taal: Nederlands"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10z"/></svg><span class="active-language-code">NL</span></span></div>
-<div class="topbar-center"><a class="topbar-logo" href="#home"><span class="logo-text-part left">GIPFEL</span><img src="assets/images/logo-Topbar.png" alt="Gipfel Lodge"><span class="logo-text-part right">LODGE</span></a></div>
-<div class="topbar-actions"><a class="topbar-book" href="boeken.html">Boeken</a><div class="menu-anchor"><button class="topbar-hamburger" id="menuToggle" type="button" aria-label="Open navigatie" aria-controls="navigation" aria-expanded="false"><span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span></button><nav class="nav nav-structured nav-calm" id="navigation" aria-label="Hoofdnavigatie" aria-hidden="true" inert><span class="nav-eyebrow">Ontdek Gipfel Lodge</span><div class="nav-menu-items">
+<header class="topbar"><div class="topbar-inner">
+<a class="topbar-logo-left" href="#home" aria-label="Gipfel Lodge — naar boven"><span class="logo-word">Gipfel</span><img src="assets/images/logo-Topbar.png" alt=""><span class="logo-word">Lodge</span></a>
+<div class="topbar-right"><span class="topbar-lang" lang="nl" aria-label="Huidige taal: Nederlands">NL</span>
+<button class="menu-trigger" id="menuToggle" type="button" aria-label="Open navigatie" aria-controls="navigation" aria-expanded="false"><span class="menu-trigger-label">Menu</span><span class="menu-circle" aria-hidden="true"><span></span><span></span></span></button></div>
+<nav class="nav chrome-nav" id="navigation" aria-label="Hoofdnavigatie" aria-hidden="true" inert><span class="nav-eyebrow">Ontdek Gipfel Lodge</span><div class="nav-menu-items">
 <div class="nav-group nav-group-single"><a class="nav-primary-link" href="#home">Home</a></div>
-<div class="nav-group nav-group-single"><a class="nav-primary-link" href="der-gipfel-lodge.html">De Lodge</a></div>
-<div class="nav-group nav-group-single"><a class="nav-primary-link" href="#galerij">Galerij</a></div>
-<div class="nav-group nav-group-single"><a class="nav-primary-link" href="#facilities">Voorzieningen</a></div>
-<div class="nav-group nav-group-single"><a class="nav-primary-link" href="#reviews">Reviews</a></div>
-<div class="nav-group nav-group-single"><a class="nav-primary-link" href="boeken.html">Boeken</a></div>
-</div><span class="nav-footnote">Eben im Pongau · Oostenrijk</span></nav></div></div>
+<details class="nav-group"><summary><a class="nav-primary-link" href="der-gipfel-lodge.html">Der Gipfel Lodge</a><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><a href="der-gipfel-lodge.html#der-lodge">Der Lodge</a></li><li><a href="der-gipfel-lodge.html#wellness">Wellness</a></li><li><a href="der-gipfel-lodge.html#uitrusting">Uitrusting</a></li><li><a href="der-gipfel-lodge.html#plattegrond">Plattegrond</a></li></ul></details>
+<details class="nav-group"><summary><span class="nav-primary-label">Activiteiten / Regio</span><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><span class="nav-future" title="Pagina wordt voorbereid">Winter</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Zomer</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Bezienswaardigheden</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Regio</span></li></ul></details>
+<details class="nav-group"><summary><span class="nav-primary-label">Gastronomie</span><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><span class="nav-future" title="Pagina wordt voorbereid">Restaurants</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Berghutten</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Broodjes service</span></li></ul></details>
+<details class="nav-group"><summary><a class="nav-primary-link" href="boeken.html">Boeken / Aanvraag</a><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><a href="boeken.html">Boeken</a></li><li><a href="mailto:info@gipfellodge.at?subject=Aanvraag%20verblijf%20Gipfel%20Lodge">Aanvragen</a></li></ul></details>
+<details class="nav-group"><summary><span class="nav-primary-label">Info / Service</span><span class="nav-expand-icon" aria-hidden="true"></span></summary><ul class="nav-submenu"><li><a href="mailto:info@gipfellodge.at">Contact</a></li><li><span class="nav-future" title="Pagina wordt voorbereid">Route</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">FAQ</span></li><li><span class="nav-future" title="Pagina wordt voorbereid">Boekingsvoorwaarden</span></li></ul></details>
+</div><span class="nav-footnote"><span>Eben im Pongau · Oostenrijk</span><span class="nav-lang">NL</span></span></nav>
 </div></header>
 <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
 <main id="home"><section class="hero" aria-label="Welkom bij Gipfel Lodge" aria-roledescription="afbeeldingscarrousel">
@@ -198,113 +201,6 @@
       </details>
     </div> </div>
 </section>
-<section class="reviews-section" id="reviews" aria-labelledby="reviewsTitle">
-  <div class="wrap">
-    <div class="reviews-header">
-      <div class="reviews-heading">
-        <div class="kicker">Ervaringen van onze gasten</div>
-        <h2 id="reviewsTitle">Wat gasten over<br>ons zeggen.</h2>
-        <p>Lees de ervaringen van gasten die bij Gipfel Lodge verbleven, in hun eigen woorden.</p>
-      </div>
-      <div class="reviews-score" aria-label="Gemiddelde beoordeling: 5 uit 5 op basis van 13 beoordelingen volgens Villa for You">
-        <strong>5,0<span>/5</span></strong>
-        <span class="reviews-score-stars" aria-hidden="true"></span>
-        <span>13 beoordelingen</span>
-        <small>Bron: Villa for You · november 2026</small>
-      </div>
-    </div>
-    <div class="reviews-carousel-wrap">
-      <div class="reviews-cards" id="reviewsCards" tabindex="0" aria-label="13 gastenervaringen. Lange beoordelingen zijn volledig te openen.">
-        <article class="review-card" lang="nl">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original">Prachtige villa, mooi ingericht op een fraaie locatie!</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>Peter</strong><span>Nederland · Oktober 2026</span></div>
-        </article>
-        <article class="review-card" lang="de">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original">Es war ein super schöner Urlaub und eine tolle Unterkunft!!</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>Luisa</strong><span>Oktober 2026</span><small>Via Airbnb</small></div>
-        </article>
-        <article class="review-card" lang="nl">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original review-no-text">Deze gast gaf vijf sterren zonder geschreven toelichting.</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>Timo</strong><span>Nederland · September 2026</span></div>
-        </article>
-        <article class="review-card" lang="nl">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original">Fantastisch huis, mooi, schoon, ontzettend goed voorzien van alles, goede bedden, mooie locatie, kortom twijfel niet te lang en boek! Wij konden nog met 10 boeken, nu met 8, maar dan heb je ook heel zeker voldoende ruimte! Prachtige plek, veel te doen in de omgeving! Echt niks slechts te vinden / zeggen over de accommodatie. TOP!!!</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>John</strong><span>Nederland · Augustus 2026</span><small>Via Trade Tracker Nederland</small></div>
-        </article>
-        <article class="review-card" lang="de">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original">Wunderbarer Urlaub in Österreich 🇦🇹! Sensationelle Unterkunft, wenn auch etwas kostenintensiv! Tolle Gegend, tolle Architektur und schön zentral gelegen um Großglockner Panoramastrasse, Dachstein, Liechtensteinklamm und vieles mehr machen zu können. Gerne wieder</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>Christian</strong><span>Duitsland · Juli 2026</span><small>Via Airbnb</small></div>
-        </article>
-        <article class="review-card" lang="de">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original">Wunderschönes Haus. Uns hat nichts gefehlt. Haben uns sehr sehr wohl gefühlt und sind gerade daran für nächstes Jahr erneut zu buchen.</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>Tim</strong><span>Duitsland · Juni 2026</span></div>
-        </article>
-        <article class="review-card" lang="en">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original">Beautiful place!!! Such great views and lovely accommodations!</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>Chrystal</strong><span>Verenigd Koninkrijk · Juni 2026</span><small>Via Airbnb</small></div>
-        </article>
-        <article class="review-card" lang="de">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original">Mehr als zwei Worte sind nicht nötig.....traumhaft und perfekt, jederzeit gerne wieder 🤗</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>Damian</strong><span>Duitsland · Mei 2026</span><small>Via Airbnb</small></div>
-        </article>
-        <article class="review-card" lang="de">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original">Das Haus war ein Traum. Es war sehr sauber und alles war wie beschrieben. Tiefgarage war leider mit Wasser und es gab nur 2 Parkplätze obwohl wir 3 Familien waren und 3 Autos hatten.Alles andere war sehr schön und wurde gerne wieder gehen.</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>Sara</strong><span>Duitsland · Mei 2026</span><small>Via Airbnb</small></div>
-        </article>
-        <article class="review-card" lang="de">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original">Sehr schöne Unterkunft, sehr gut ausgestattet, alles sauber, genügend Bäder, tolle Sauna. Wir hatten eine sehr schöne Zeit und haben uns ab der ersten Minute wohl gefühlt.</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>Sabrina</strong><span>Duitsland · Mei 2026</span><small>Via Holidu (vermeld kanaal)</small></div>
-        </article>
-        <article class="review-card" lang="nl">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original">We zijn aangenaam verrast door het mooie appartement. De ontvangst met een lekkere fles wijn, en een mooi kaartje, is goed onthaald. Alles wat nodig is voor een het geboekte aantal personen was er. Voldoende potten en pannen, maar ook voldoende bestek, servies, glazen, etc. Ook een heel mooie indeling van het appartement. Wij waren super tevreden.</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>Dirk</strong><span>België · April 2026</span><small>Via Fewobird / Bestfewo (vermeld kanaal)</small></div>
-        </article>
-        <article class="review-card" lang="nl">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original">We hebben enorm genoten van ons verblijf! De Villa was prachtig en van zeer goede kwaliteit. We voelden ons meteen thuis. We konden na een dag skiën heerlijk ontspannen in de sauna en gezellig natafelen op de bank met een nep-open haard en een tv. Een perfecte vakantie dankzij deze accommodatie!</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>Veerle</strong><span>Nederland · Maart 2026</span><small>Via Airbnb</small></div>
-        </article>
-        <article class="review-card" lang="de">
-          <div class="review-card-stars" aria-label="5 van 5 sterren"></div>
-          <div class="review-preview"><blockquote class="review-original">Die Unterkunft war einfach ein Traum! Perfekt für 10 Personen ☺️ Super Küche, Wohnzimmer und Sauna - ein echtes Juwel 😊</blockquote></div><div class="review-card-action"><button type="button" class="review-open-btn" aria-label="Bekijk volledige review">Bekijk review</button></div>
-          <div class="review-card-footer"><strong>Philipp</strong><span>Duitsland · Januari 2026</span><small>Via Airbnb</small></div>
-        </article>
-      </div>
-    </div>
-    <dialog class="review-dialog" id="reviewDialog" aria-labelledby="reviewDialogName">
-      <div class="review-dialog-inner">
-        <button type="button" class="review-dialog-close" id="reviewDialogClose" aria-label="Sluit de volledige review">×</button>
-        <div class="review-dialog-stars" id="reviewDialogStars" aria-label="5 van 5 sterren"></div>
-        <h3 id="reviewDialogName"></h3>
-        <p class="review-dialog-meta" id="reviewDialogMeta"></p>
-        <p class="review-dialog-platform" id="reviewDialogPlatform"></p>
-        <blockquote class="review-dialog-quote" id="reviewDialogQuote"></blockquote>
-        <a href="https://www.villaforyou.com/nl/vakantiehuis-oostenrijk/salzburgerland/chalet-eben-im-pongau-8-personen-a6756" target="_blank" rel="noopener noreferrer" class="review-dialog-source">Bron: Villa for You <svg class="external-link-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M19 13v6H5V5h6"/></svg></a>
-      </div>
-    </dialog>
-    <div class="reviews-bottom">
-      
-      <div class="reviews-bottom-actions">
-        <div class="reviews-arrows" aria-label="Blader door beoordelingen">
-          <button class="reviews-arrow" type="button" id="reviewsPrev" aria-label="Vorige beoordeling">‹</button>
-          <button class="reviews-arrow" type="button" id="reviewsNext" aria-label="Volgende beoordeling">›</button>
-        </div>
-        <a class="reviews-source-link" href="https://www.villaforyou.com/nl/vakantiehuis-oostenrijk/salzburgerland/chalet-eben-im-pongau-8-personen-a6756" target="_blank" rel="noopener noreferrer">Bekijk alle 13 bij Villa for You <svg class="external-link-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M19 13v6H5V5h6"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
 <section class="booking-cta-section" aria-labelledby="bookingCtaTitle">
   <div class="wrap booking-cta-layout">
     <div class="booking-cta-heading">
@@ -318,53 +214,58 @@
     </div>
   </div>
 </section></main>
-<div class="footer-wood-region">
-<div class="footer-mountain-edge" aria-hidden="true"></div>
 <footer class="footer" aria-label="Voettekst">
-  <div class="wrap footer-shell">
-    <div class="footer-top">
-      <a class="footer-brand" href="#home" aria-label="Gipfel Lodge — terug naar boven">
-        <img src="assets/images/logo-Topbar.png" alt="" loading="lazy">
-        <span>GIPFEL <em>LODGE</em></span>
-      </a>
-      <span class="footer-top-location">Eben im Pongau · Oostenrijk</span>
-      <a class="footer-top-email" href="mailto:info@gipfellodge.at">info@gipfellodge.at</a>
+  <div class="footer-newsletter">
+    <div class="nl-accent" aria-hidden="true"></div>
+    <h2>Blijf op de hoogte</h2>
+    <p>Ontvang als eerste nieuws over Gipfel Lodge, seizoensmomenten en beschikbaarheid in Eben im Pongau.</p>
+    <form class="nl-form" id="newsletterForm" novalidate>
+      <input type="text" name="voornaam" placeholder="Voornaam" autocomplete="given-name" aria-label="Voornaam">
+      <input type="text" name="achternaam" placeholder="Achternaam" autocomplete="family-name" aria-label="Achternaam">
+      <input type="email" name="email" placeholder="E-mailadres" autocomplete="email" aria-label="E-mailadres">
+      <button type="submit">Aanmelden</button>
+    </form>
+    <p class="nl-proof-note" id="newsletterNote">Proof: de nieuwsbrief-aanmelding is nog niet aangesloten.</p>
+  </div>
+  <div class="footer-main">
+    <div class="footer-col">
+      <a class="footer-logo" href="#home" aria-label="Gipfel Lodge — terug naar boven"><img src="assets/images/logo-Topbar.png" alt="" loading="lazy"><span>Gipfel<br>Lodge</span></a>
+      <p class="footer-tagline">Rust &amp; luxe in de Alpen, in Eben im Pongau vlak bij Flachau.</p>
     </div>
-    <div class="footer-columns">
-      <div class="footer-column footer-contact">
-        <h3>Hier vindt u ons</h3>
-        <p>Gipfel Lodge<br>Eben im Pongau<br>Salzburgerland · Oostenrijk</p>
-        <a href="mailto:info@gipfellodge.at">info@gipfellodge.at</a>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <p>Gipfel Lodge<br><span class="footer-placeholder">[adres volgt]</span><br>Eben im Pongau · Salzburgerland</p>
+      <p><span class="footer-placeholder">[telefoon volgt]</span></p>
+      <a href="mailto:info@gipfellodge.at">info@gipfellodge.at</a>
+    </div>
+    <nav class="footer-col" aria-label="Rechtliches">
+      <h3>Rechtliches</h3>
+      <a href="#" title="PDF wordt later gekoppeld">Allgemeine Bedingungen</a>
+      <a href="#" title="Pagina wordt later gemaakt">Datenschutz &amp; Cookies</a>
+      <a href="#" title="Pagina wordt later gemaakt">Impressum</a>
+      <a href="#" title="Pagina wordt later gemaakt">Hausordnung</a>
+      <a href="#" title="FAQ-pagina wordt later gemaakt">FAQ</a>
+    </nav>
+    <div class="footer-col">
+      <h3>Folge uns</h3>
+      <div class="social-row">
+        <a class="social-circle" href="https://www.instagram.com/gipfellodge" target="_blank" rel="noopener noreferrer" aria-label="Gipfel Lodge op Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg></a>
+        <span class="social-circle is-inactive" aria-label="Facebook volgt later" title="Facebook volgt later"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H9.5v3H12v7h2.5z"/></svg></span>
       </div>
-      <nav class="footer-column" aria-label="Gipfel Lodge">
-        <h3>Gipfel Lodge</h3>
-        <a href="#lodge">Over Gipfel Lodge</a>
-        <a href="#lodge">Alpien wonen</a>
-        <a href="#galerij">Sfeer &amp; interieur</a>
-        <a href="#lodge">Rust &amp; ontspanning</a>
-      </nav>
-      <nav class="footer-column" aria-label="De lodge">
-        <h3>De lodge</h3>
-        <a href="#lodge">De accommodatie</a>
-        <a href="#galerij">Kamers &amp; interieur</a>
-        <a href="#facilities">Wellness &amp; sauna</a>
-        <a href="#galerij">Fotogalerij</a>
-      </nav>
-      <nav class="footer-column" aria-label="Service">
-        <h3>Service</h3>
-        <a href="boeken.html">Boeken</a>
-        <a href="boeken.html">Beschikbaarheid</a>
-        <a href="mailto:info@gipfellodge.at?subject=Vraag%20over%20aankomst%20Gipfel%20Lodge">Aankomst &amp; verblijf</a>
-        <a href="mailto:info@gipfellodge.at?subject=Vraag%20over%20Gipfel%20Lodge">Veelgestelde vragen</a>
-      </nav>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; <span id="year">2026</span> Gipfel Lodge</span>
-      <span>Met aandacht voor rust, ruimte en de Alpen.</span>
     </div>
   </div>
+  <div class="footer-bottombar">
+    <span>&copy; <span id="year">2026</span> Gipfel Lodge</span>
+    <span>Eben im Pongau · Salzburgerland · Oostenrijk</span>
+  </div>
 </footer>
-</div>
 <script src="assets/js/home.js?v=20261229-calm-proof" defer></script>
 <script src="assets/js/splash.js?v=20261229-calm-proof" defer></script>
+<div class="booking-bar" id="bookingBar" role="region" aria-label="Snel boeken of aanvragen">
+  <label class="bar-action bar-date" for="barArrival"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="barArrivalLabel">Anreise</span><input type="date" id="barArrival" aria-label="Anreise"></label>
+  <label class="bar-action bar-date" for="barDeparture"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="barDepartureLabel">Abreise</span><input type="date" id="barDeparture" aria-label="Abreise"></label>
+  <a class="bar-action bar-anfragen" id="barAnfragen" href="mailto:info@gipfellodge.at?subject=Aanvraag%20verblijf%20Gipfel%20Lodge">Anfragen</a>
+  <a class="bar-action bar-buchen" id="barBuchen" href="boeken.html">Buchen</a>
+</div>
+<script src="assets/js/chrome.js?v=20261230-chrome-uitrol3" defer></script>
 </body></html>
