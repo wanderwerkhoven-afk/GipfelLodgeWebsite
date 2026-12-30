@@ -288,3 +288,9 @@ a.social-circle:hover{background:var(--color-natural-oak);color:#383936}
   body.chrome-menu-standalone .topbar-logo-left .logo-word{font-size:11px}
   body.chrome-menu-standalone .topbar-logo-left img{height:22px}
 }
+
+/* Footer-logo-lockup iets kleiner 2026-12-30 (~18%): afbeelding 64->52px,
+   woorden 23->19px, gap 14->11px; gecentreerd blijft. */
+.footer-logo{gap:11px}
+.footer-logo img{width:52px;height:52px}
+.footer-logo span{font-size:19px}
