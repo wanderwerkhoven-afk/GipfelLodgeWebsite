@@ -1492,3 +1492,7 @@ body.booking-page .footer-wood-region .footer-mountain-edge::before{background-c
 .booking-cta-heading,.booking-cta-action{text-align:center}
 .booking-cta-action p{margin-inline:auto;max-width:560px}
 .booking-cta-action .booking-note{margin-inline:auto}
+
+/* Gallery button under homepage photos (2026-12-31) */
+.gallery-more{text-align:center;margin-top:38px}
+@media(max-width:800px){.gallery-more{margin-top:30px}}
