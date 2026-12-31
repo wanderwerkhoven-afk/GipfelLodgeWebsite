@@ -454,3 +454,6 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [x] Topbar-variant gekozen: V7 glas vastgezet, proof-mechaniek
   (knoppen/localStorage/?topbar=) verwijderd.
 - [x] Pill-knoppen site-breed, logo dikker/groter/zwart, V7 glas standaard.
+- [x] Juridische pagina's uit GL_AGB_v1.2_12-2026.docx: AGB,
+  Datenschutz & Cookies, Impressum, Hausordnung + PDF-download;
+  footer- en stap-3-links gekoppeld. Open: FAQ-pagina.
