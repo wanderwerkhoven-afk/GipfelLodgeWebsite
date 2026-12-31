@@ -12,10 +12,10 @@
     dismissed=true;
     splash.classList.add('is-leaving');
     root.classList.remove('splash-playing');
-    window.setTimeout(function(){splash.remove()},500);
+    window.setTimeout(function(){splash.remove()},600);
   }
-  // ~2s total: fade starts at 1.65s, splash is gone by ~2.1s.
-  window.setTimeout(leave,1650);
+  // ~3.85s total: fade starts at 3.25s, splash is gone by ~3.85s.
+  window.setTimeout(leave,3250);
   splash.addEventListener('click',leave);
   window.addEventListener('keydown',leave,{once:true});
   window.addEventListener('pageshow',function(event){if(event.persisted)leave()});

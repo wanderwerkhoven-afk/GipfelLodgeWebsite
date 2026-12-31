@@ -1,10 +1,10 @@
-/* Gipfel Lodge splash (~2s total): wood strips and logo overlap, then a calm fade.
+/* Gipfel Lodge splash (~3.8s total): wood strips and logo overlap slowly, a calm hold, then a fade.
    Click/tap or any key skips it (splash.js); once per day; reduced motion skips it. */
 #splash-screen{
   position:fixed;inset:0;z-index:99999;overflow:hidden;
   display:grid;place-items:center;background:#251b15;color:#e3c181;
   isolation:isolate;opacity:1;visibility:visible;
-  transition:opacity .45s ease,visibility .45s ease;
+  transition:opacity .55s ease,visibility .55s ease;
 }
 #splash-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
 html.skip-daily-splash #splash-screen{display:none!important}
@@ -37,23 +37,23 @@ html.splash-playing{overflow:hidden}
 #splash-screen .gipfel-logo-svg .line{
   fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;
   stroke-dasharray:1000;stroke-dashoffset:1000;
-  animation:splash-draw-line .65s cubic-bezier(.4,0,.2,1) both;
+  animation:splash-draw-line 1.15s cubic-bezier(.4,0,.2,1) both;
 }
-#splash-screen .gipfel-logo-svg .mountain-1{animation-delay:.15s}
-#splash-screen .gipfel-logo-svg .mountain-2{animation-delay:.3s}
+#splash-screen .gipfel-logo-svg .mountain-1{animation-delay:.35s}
+#splash-screen .gipfel-logo-svg .mountain-2{animation-delay:.65s}
 #splash-screen .gipfel-logo-svg .stars path,
 #splash-screen .gipfel-logo-svg .stars text{
   opacity:0;transform:scale(1.6);transform-origin:center;
-  animation:splash-star-in .3s cubic-bezier(.2,.85,.2,1) both;
+  animation:splash-star-in .5s cubic-bezier(.2,.85,.2,1) both;
 }
-#splash-screen .gipfel-logo-svg .stars path:nth-child(1){animation-delay:.75s}
-#splash-screen .gipfel-logo-svg .stars path:nth-child(2){animation-delay:.85s}
-#splash-screen .gipfel-logo-svg .stars path:nth-child(3){animation-delay:.95s}
-#splash-screen .gipfel-logo-svg .stars path:nth-child(4){animation-delay:1.05s}
-#splash-screen .gipfel-logo-svg .stars text{animation-delay:1.15s}
+#splash-screen .gipfel-logo-svg .stars path:nth-child(1){animation-delay:1.55s}
+#splash-screen .gipfel-logo-svg .stars path:nth-child(2){animation-delay:1.75s}
+#splash-screen .gipfel-logo-svg .stars path:nth-child(3){animation-delay:1.95s}
+#splash-screen .gipfel-logo-svg .stars path:nth-child(4){animation-delay:2.15s}
+#splash-screen .gipfel-logo-svg .stars text{animation-delay:2.35s}
 #splash-screen .gipfel-logo-svg>.text{
   opacity:0;filter:blur(8px);
-  animation:splash-logo-focus .45s ease-out 1.05s both;
+  animation:splash-logo-focus .8s ease-out 2.15s both;
   font-family:'Cormorant Garamond',serif;font-weight:700;
 }
 @keyframes splash-draw-line{to{stroke-dashoffset:0}}
