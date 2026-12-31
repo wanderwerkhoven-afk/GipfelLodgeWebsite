@@ -57,11 +57,11 @@ function goToSlide(next){show(next);startCarousel();}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCarousel();else if(carouselReady)startCarousel();});
 show(0);
 // Do not advance slides behind the splash: the first photo stays put until
-// the splash has faded (~2s), so visitors actually see it.
+// the splash has faded (~3.8s), so visitors actually see it.
 const splashActive=Boolean(document.getElementById('splash-screen'))&&
   !document.documentElement.classList.contains('skip-daily-splash');
 let carouselReady=!splashActive;
-if(splashActive){window.setTimeout(()=>{carouselReady=true;startCarousel();},2100);}
+if(splashActive){window.setTimeout(()=>{carouselReady=true;startCarousel();},3850);}
 else{startCarousel();}
 
 // Native pointer gestures: horizontal swipes change slides; vertical page scrolling stays native.
