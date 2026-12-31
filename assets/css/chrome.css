@@ -369,3 +369,36 @@ a.btn.booking-cta-button{
 .der-faq details[open] summary::after,.act-acc details[open] summary::after{content:"\2013"}
 .der-faq p,.act-acc p{color:var(--color-warm-graphite,#65615B);font-size:15px;line-height:1.6;margin:12px 0 0;max-width:680px}
 @media(max-width:760px){.der-faq summary,.act-acc summary{font-size:20px}.der-faq details,.act-acc details{padding:17px 18px}}
+
+/* ---------- Footer desktop gecentreerd (Prechtlgut) 2026-12-31 ----------
+   Desktop: enkele gecentreerde kolom op de houten footer.
+   Mobiel (<=760px): bestaande footer-layout ongewijzigd. */
+.footer-desktop{display:none}
+@media(min-width:761px){
+  .footer-main,.footer-bottombar{display:none}
+  .footer-desktop{display:flex;flex-direction:column;align-items:center;text-align:center;
+    max-width:900px;margin:0 auto;padding:clamp(56px,6vw,84px) 24px 8px}
+  .footer-desktop-logo{justify-content:center;margin-bottom:44px}
+  .footer-desktop-logo img{width:72px;height:72px}
+  .footer-desktop-logo span{font-size:26px}
+  .footer-desktop-company{margin:0 0 6px;font:600 15px/1.5 var(--sans);letter-spacing:.14em;color:var(--footer-heading)}
+  .footer-desktop-address{margin:0;font-size:15px;line-height:1.6;color:var(--footer-body)}
+  .footer-desktop-contact{margin:30px 0 0;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .footer-desktop-contact a{display:inline-flex;align-items:center;gap:9px;color:var(--footer-body);
+    font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(240,232,223,.55)}
+  .footer-desktop-contact a:hover{color:#fff}
+  .footer-desktop-contact svg{width:16px;height:16px;flex:0 0 auto}
+  .footer-desktop-links{margin-top:52px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 38px}
+  .footer-desktop-links a,.footer-desktop-links span{display:inline-flex;align-items:center;gap:8px;
+    color:var(--footer-body);font-size:14.5px;text-decoration:underline;text-underline-offset:5px;
+    text-decoration-color:rgba(240,232,223,.55)}
+  .footer-desktop-links a:hover{color:#fff}
+  .footer-desktop-links svg{width:17px;height:17px;flex:0 0 auto}
+  .footer-desktop-links .is-inactive{opacity:.45}
+  .footer-desktop-legal{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px}
+  .footer-desktop-legal a{color:var(--footer-body);font-size:14px;text-decoration:underline;
+    text-underline-offset:5px;text-decoration-color:rgba(240,232,223,.55)}
+  .footer-desktop-legal a:hover{color:#fff}
+  .footer-desktop-copy{margin:52px 0 0;padding-top:22px;border-top:1px solid var(--footer-rule);
+    width:100%;font-size:12px;color:rgba(240,232,223,.7)}
+}
