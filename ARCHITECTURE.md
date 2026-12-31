@@ -425,3 +425,16 @@ linkerbovenhoek over Anfragen heen. Logo originele dunne lijnen
 (`assets/images/logo-Topbar.png`), iets groter weergegeven, in topbar
 charcoal/zwart in plaats van goud, footer ivory op hout. De
 verdikte logo-varianten (logo-Topbar-dik/half) zijn verwijderd.
+
+## Juridische pagina's (2026-12-31)
+
+Vier rustige tekstpagina's in huisstijl (`assets/css/legal.css`,
+cache-bust `20261231-legal-paginas`), tekst exact uit
+`GL_AGB_v1.2_12-2026.docx`: `allgemeine-bedingungen.html`,
+`datenschutz-cookies.html`, `impressum.html`, `hausordnung.html`.
+Elke pagina: gecentreerde titel met divider, PDF-downloadknop
+(`assets/docs/GL_AGB_v1.2_12-2026.pdf`, gegenereerd uit dezelfde
+tekst), inhoudsopgave met ankers bij lange pagina's. Footer-links
+Allgemeine Bedingungen / Datenschutz & Cookies / Impressum /
+Hausordnung en de voorwaarden-links in stap 3 (`boeking.html`)
+wijzen naar deze pagina's. FAQ-link blijft placeholder.

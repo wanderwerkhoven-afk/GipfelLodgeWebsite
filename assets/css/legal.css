@@ -1,0 +1,43 @@
+/* Juridische pagina's (AGB, Datenschutz & Cookies, Impressum, Hausordnung)
+   Rustige tekstpagina in huisstijl, naar Prechtlgut Datenschutz. */
+.legal-page{background:#FBF9F4}
+.legal-hero{padding:150px 20px 10px;text-align:center}
+.legal-eyebrow{font:600 11px/1.4 var(--sans);letter-spacing:.27em;text-transform:uppercase;color:var(--gold);margin:0}
+.legal-hero h1{font:500 clamp(29px,6vw,64px)/1.08 var(--serif);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin:16px auto 0;max-width:900px;overflow-wrap:break-word;hyphens:auto}
+.legal-divider{display:flex;justify-content:center;margin:26px 0 4px}
+.legal-divider span{position:relative;width:120px;height:1px;background:var(--gold)}
+.legal-divider span::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--gold);transform:translate(-50%,-50%) rotate(45deg)}
+.legal-download{margin:26px 0 0}
+.legal-section{padding:34px 20px 110px}
+.legal-wrap{max-width:820px;margin:0 auto}
+.legal-toc{background:var(--color-limestone);border:1px solid var(--color-travertine);border-radius:8px;padding:24px 30px;margin:0 0 44px}
+.legal-toc-title{font:600 11px/1.4 var(--sans);letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.legal-toc ol{margin:0;padding-left:20px;columns:2;column-gap:44px}
+.legal-toc li{font:400 14.5px/1.55 var(--sans);color:var(--color-warm-graphite);margin:0 0 6px;break-inside:avoid}
+.legal-toc a{color:var(--ink);text-decoration:none}
+.legal-toc a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.legal-text{font:300 16.5px/1.75 var(--sans);color:#45423D}
+.legal-text h2{font:500 clamp(26px,3.4vw,34px)/1.2 var(--serif);color:var(--ink);margin:52px 0 14px;scroll-margin-top:110px}
+.legal-text h2:first-child{margin-top:0}
+.legal-text p{margin:0 0 16px}
+.legal-text p.legal-line{margin-bottom:8px}
+.legal-text a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.legal-text strong{font-weight:600;color:var(--ink)}
+.legal-table-wrap{overflow-x:auto;margin:22px 0 28px;border:1px solid var(--color-travertine);border-radius:8px}
+.legal-table{width:100%;border-collapse:collapse;font:400 15px/1.6 var(--sans)}
+.legal-table th{background:var(--color-limestone);font-weight:600;color:var(--ink);text-align:left;padding:13px 18px;border-bottom:1px solid var(--color-travertine)}
+.legal-table td{padding:12px 18px;border-bottom:1px solid #EDE6DA;vertical-align:top}
+.legal-table tr:last-child td{border-bottom:0}
+.print-title{font:500 40px/1.15 var(--serif);text-transform:uppercase;letter-spacing:.04em;color:var(--ink);text-align:center;margin:0 0 36px}
+@media(max-width:760px){
+  .legal-hero{padding:118px 18px 6px}
+  .legal-section{padding:26px 18px 84px}
+  .legal-toc{padding:20px 22px}
+  .legal-toc ol{columns:1}
+  .legal-text{font-size:15.5px}
+  .legal-text h2{margin-top:40px;scroll-margin-top:96px}
+}
+@media print{
+  .legal-text{font-size:11.5pt;line-height:1.6}
+  .legal-text h2{font-size:19pt;margin:26px 0 10px}
+}
