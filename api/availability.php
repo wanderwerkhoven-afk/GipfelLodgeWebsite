@@ -8,5 +8,5 @@ gipfel_endpoint(function (array $config): void {
         || $departure <= $arrival) {
         gipfel_json(['error' => 'valid arrival/departure required'], 400);
     }
-    gipfel_json(gipfel_availability($config, $arrival, $departure));
+    gipfel_json(gipfel_availability($config, $arrival, $departure, gipfel_lang()));
 });

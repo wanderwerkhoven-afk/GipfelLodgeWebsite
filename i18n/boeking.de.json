@@ -1,0 +1,334 @@
+[
+ [
+  "Uw gegevens en betaling voor uw verblijf bij Gipfel Lodge in Eben im Pongau.",
+  "Ihre Daten und Zahlung für Ihren Aufenthalt in der Gipfel Lodge in Eben im Pongau."
+ ],
+ [
+  "Uw gegevens — Gipfel Lodge",
+  "Ihre Daten — Gipfel Lodge"
+ ],
+ [
+  "aria-label=\"Taal kiezen: Nederlands\"",
+  "aria-label=\"Sprache wählen: Deutsch\""
+ ],
+ [
+  "Gipfel Lodge — naar de homepage",
+  "Gipfel Lodge — zur Startseite"
+ ],
+ [
+  "Persoonlijke gegevens",
+  "Persönliche Daten"
+ ],
+ [
+  "Stap 1 afgerond: datum gekozen",
+  "Schritt 1 abgeschlossen: Datum gewählt"
+ ],
+ [
+  "Stap 2 afgerond: verblijf gekozen",
+  "Schritt 2 abgeschlossen: Aufenthalt gewählt"
+ ],
+ [
+  "Stap 3: persoonlijke gegevens en betalen",
+  "Schritt 3: persönliche Daten und Zahlung"
+ ],
+ [
+  "lang=\"nl\" aria-label=\"Huidige taal: Nederlands\"",
+  "lang=\"de\" aria-label=\"Aktuelle Sprache: Deutsch\""
+ ],
+ [
+  ">NL<",
+  ">DE<"
+ ],
+ [
+  "Open navigatie",
+  "Navigation öffnen"
+ ],
+ [
+  "Hoofdnavigatie",
+  "Hauptnavigation"
+ ],
+ [
+  "Ontdek Gipfel Lodge",
+  "Entdecken Sie die Gipfel Lodge"
+ ],
+ [
+  ">Home<",
+  ">Startseite<"
+ ],
+ [
+  "Der Gipfel Lodge",
+  "Die Gipfel Lodge"
+ ],
+ [
+  ">De Lodge<",
+  ">Die Lodge<"
+ ],
+ [
+  ">Uitrusting<",
+  ">Ausstattung<"
+ ],
+ [
+  "Activiteiten / Regio",
+  "Aktivitäten / Region"
+ ],
+ [
+  ">Zomer<",
+  ">Sommer<"
+ ],
+ [
+  ">Berghutten<",
+  ">Berghütten<"
+ ],
+ [
+  ">Contact<",
+  ">Kontakt<"
+ ],
+ [
+  "Eben im Pongau · Oostenrijk",
+  "Eben im Pongau · Österreich"
+ ],
+ [
+  ">Uw gegevens<",
+  ">Ihre Daten<"
+ ],
+ [
+  "Nog één stap: uw gegevens, daarna betaalt u de aanbetaling veilig via Mollie.",
+  "Nur noch ein Schritt: Ihre Daten, danach zahlen Sie die Anzahlung sicher über Mollie."
+ ],
+ [
+  "Uw gekozen periode",
+  "Ihr gewählter Zeitraum"
+ ],
+ [
+  ">Uw periode<",
+  ">Ihr Zeitraum<"
+ ],
+ [
+  "Samenvatting van uw boeking",
+  "Zusammenfassung Ihrer Buchung"
+ ],
+ [
+  "Gipfel Lodge in de sneeuw, aan de voet van de bergen bij Eben im Pongau",
+  "Gipfel Lodge im Schnee, am Fuße der Berge bei Eben im Pongau"
+ ],
+ [
+  ">Prijsopbouw<",
+  ">Preisaufstellung<"
+ ],
+ [
+  "Laden&hellip;",
+  "Wird geladen&hellip;"
+ ],
+ [
+  "Inclusief alle vaste kosten en toeristenbelasting. U betaalt nu alleen de aanbetaling; voor het restant ontvangt u tijdig een betaallink per e-mail.",
+  "Inklusive aller Fixkosten und der Kurtaxe. Sie zahlen jetzt nur die Anzahlung; für den Restbetrag erhalten Sie rechtzeitig einen Zahlungslink per E-Mail."
+ ],
+ [
+  ">Geboortedatums<",
+  ">Geburtsdaten<"
+ ],
+ [
+  "Voor de gastenregistratie in Oostenrijk hebben wij de geboortedatum van elke gast nodig.",
+  "Für die Gästeregistrierung in Österreich benötigen wir das Geburtsdatum jedes Gastes."
+ ],
+ [
+  ">Contactgegevens<",
+  ">Kontaktdaten<"
+ ],
+ [
+  "Hierop ontvangt u de bevestiging en de betaallink voor het restant.",
+  "Dorthin senden wir die Bestätigung und den Zahlungslink für den Restbetrag."
+ ],
+ [
+  ">E-mailadres<",
+  ">E-Mail-Adresse<"
+ ],
+ [
+  "Vul een geldig e-mailadres in.",
+  "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+ ],
+ [
+  ">Telefoonnummer<",
+  ">Telefonnummer<"
+ ],
+ [
+  "Vul uw telefoonnummer in.",
+  "Bitte geben Sie Ihre Telefonnummer ein."
+ ],
+ [
+  ">Voornaam<",
+  ">Vorname<"
+ ],
+ [
+  "Vul uw voornaam in.",
+  "Bitte geben Sie Ihren Vornamen ein."
+ ],
+ [
+  ">Achternaam<",
+  ">Nachname<"
+ ],
+ [
+  "Vul uw achternaam in.",
+  "Bitte geben Sie Ihren Nachnamen ein."
+ ],
+ [
+  ">Adres<",
+  ">Adresse<"
+ ],
+ [
+  "Vul uw adres in.",
+  "Bitte geben Sie Ihre Adresse ein."
+ ],
+ [
+  ">Postcode<",
+  ">Postleitzahl<"
+ ],
+ [
+  "Vul uw postcode in.",
+  "Bitte geben Sie Ihre Postleitzahl ein."
+ ],
+ [
+  ">Plaats<",
+  ">Ort<"
+ ],
+ [
+  "Vul uw woonplaats in.",
+  "Bitte geben Sie Ihren Wohnort ein."
+ ],
+ [
+  "Selecteer&hellip;",
+  "Bitte wählen&hellip;"
+ ],
+ [
+  ">Nederland<",
+  ">Niederlande<"
+ ],
+ [
+  ">België<",
+  ">Belgien<"
+ ],
+ [
+  ">Duitsland<",
+  ">Deutschland<"
+ ],
+ [
+  ">Oostenrijk<",
+  ">Österreich<"
+ ],
+ [
+  ">Zwitserland<",
+  ">Schweiz<"
+ ],
+ [
+  ">Frankrijk<",
+  ">Frankreich<"
+ ],
+ [
+  ">Verenigd Koninkrijk<",
+  ">Vereinigtes Königreich<"
+ ],
+ [
+  ">Anders<",
+  ">Andere<"
+ ],
+ [
+  "Kies uw land.",
+  "Bitte wählen Sie Ihr Land."
+ ],
+ [
+  "Opmerking",
+  "Anmerkung"
+ ],
+ [
+  "(optioneel)",
+  "(optional)"
+ ],
+ [
+  "Verwachte aankomsttijd",
+  "Voraussichtliche Ankunftszeit"
+ ],
+ [
+  "Kies uw verwachte aankomsttijd (inchecken 15.00 - 20.00).",
+  "Bitte wählen Sie Ihre voraussichtliche Ankunftszeit (Check-in 15.00–20.00 Uhr)."
+ ],
+ [
+  ">Betalen<",
+  ">Zahlung<"
+ ],
+ [
+  "U betaalt nu alleen de aanbetaling. Kies hoe u wilt betalen.",
+  "Sie zahlen jetzt nur die Anzahlung. Wählen Sie, wie Sie zahlen möchten."
+ ],
+ [
+  "Betaalmethode",
+  "Zahlungsmethode"
+ ],
+ [
+  "Direct betalen via uw eigen bank",
+  "Direkt über Ihre eigene Bank zahlen"
+ ],
+ [
+  ">Creditcard<",
+  ">Kreditkarte<"
+ ],
+ [
+  "Visa, Mastercard en American Express",
+  "Visa, Mastercard und American Express"
+ ],
+ [
+  "Bevestigen met Face ID of Touch ID",
+  "Mit Face ID oder Touch ID bestätigen"
+ ],
+ [
+  "De betaling loopt veilig via Mollie. U wordt na bevestigen doorgestuurd naar uw bank of betaalprovider; wij zien uw betaalgegevens nooit.",
+  "Die Zahlung läuft sicher über Mollie. Nach der Bestätigung werden Sie zu Ihrer Bank oder Ihrem Zahlungsanbieter weitergeleitet; wir sehen Ihre Zahlungsdaten nie."
+ ],
+ [
+  "aria-label=\"Bevestigen\"",
+  "aria-label=\"Bestätigen\""
+ ],
+ [
+  "Ik ga akkoord met de <a href=\"allgemeine-bedingungen.html\" target=\"_blank\" rel=\"noopener noreferrer\">algemene voorwaarden</a>, <a href=\"hausordnung.html\" target=\"_blank\" rel=\"noopener noreferrer\">huisregels</a>, het <a href=\"datenschutz-cookies.html\" target=\"_blank\" rel=\"noopener noreferrer\">privacystatement</a> en de <a href=\"allgemeine-bedingungen.html#stornierung-durch-den-gast\" target=\"_blank\" rel=\"noopener noreferrer\">annuleringsvoorwaarden</a>. De boeking is pas definitief zodra wij dit per e-mail bevestigen.",
+  "Ich stimme den <a href=\"allgemeine-bedingungen.html\" target=\"_blank\" rel=\"noopener noreferrer\">Allgemeinen Geschäftsbedingungen</a>, der <a href=\"hausordnung.html\" target=\"_blank\" rel=\"noopener noreferrer\">Hausordnung</a>, der <a href=\"datenschutz-cookies.html\" target=\"_blank\" rel=\"noopener noreferrer\">Datenschutzerklärung</a> und den <a href=\"allgemeine-bedingungen.html#stornierung-durch-den-gast\" target=\"_blank\" rel=\"noopener noreferrer\">Stornobedingungen</a> zu. Die Buchung ist erst endgültig, sobald wir sie per E-Mail bestätigen."
+ ],
+ [
+  "Ga akkoord met de voorwaarden om verder te gaan.",
+  "Bitte stimmen Sie den Bedingungen zu, um fortzufahren."
+ ],
+ [
+  ">Aanbetaling nu te betalen<",
+  ">Jetzt zu zahlende Anzahlung<"
+ ],
+ [
+  ">Bevestigen en betalen<",
+  ">Bestätigen und zahlen<"
+ ],
+ [
+  "Voettekst",
+  "Fußzeile"
+ ],
+ [
+  "Facebook volgt later",
+  "Facebook folgt in Kürze"
+ ],
+ [
+  "FAQ-pagina wordt later gemaakt",
+  "FAQ-Seite wird später erstellt"
+ ],
+ [
+  "&copy; 2026 Gipfel Lodge &middot; Eben im Pongau &middot; Salzburgerland &middot; Oostenrijk",
+  "&copy; 2026 Gipfel Lodge &middot; Eben im Pongau &middot; Salzburger Land &middot; Österreich"
+ ],
+ [
+  "Rust &amp; luxe in de Alpen, in Eben im Pongau vlak bij Flachau.",
+  "Ruhe &amp; Luxus in den Alpen, in Eben im Pongau nahe Flachau."
+ ],
+ [
+  "Gipfel Lodge op Instagram",
+  "Gipfel Lodge auf Instagram"
+ ],
+ [
+  "Eben im Pongau · Salzburgerland · Oostenrijk",
+  "Eben im Pongau · Salzburger Land · Österreich"
+ ]
+]

@@ -8,12 +8,17 @@
 (function () {
   "use strict";
 
+  var I18N = window.GipfelI18n || { t: function (k, f) { return f || k; },
+    format: function (k, v, f) { return f || k; } };
+  function nightWord(n) { return I18N.t(n === 1 ? "nightOne" : "nightMany"); }
+  function personWord(n) { return I18N.t(n === 1 ? "personOne" : "personMany"); }
+
   var MAX_MONTHS_AHEAD = 18;
-  var euro0 = new Intl.NumberFormat("nl-NL", {
+  var euro0 = new Intl.NumberFormat((window.GipfelI18n?window.GipfelI18n.locale:"nl-NL"), {
     style: "currency", currency: "EUR", maximumFractionDigits: 0
   });
-  var monthLong = new Intl.DateTimeFormat("nl-NL", { month: "long", year: "numeric" });
-  var dateLong = new Intl.DateTimeFormat("nl-NL", {
+  var monthLong = new Intl.DateTimeFormat((window.GipfelI18n?window.GipfelI18n.locale:"nl-NL"), { month: "long", year: "numeric" });
+  var dateLong = new Intl.DateTimeFormat((window.GipfelI18n?window.GipfelI18n.locale:"nl-NL"), {
     weekday: "short", day: "numeric", month: "long", year: "numeric"
   });
 
@@ -76,7 +81,7 @@
   function fetchMonth(date) {
     var key = monthKey(date);
     if (!state.cache[key]) {
-      state.cache[key] = fetch("api/calendar.php?month=" + key, {
+      state.cache[key] = fetch((window.GipfelI18n?window.GipfelI18n.apiBase:"api/") + "calendar.php?month=" + key + "&lang=" + (window.GipfelI18n?window.GipfelI18n.lang:"nl"), {
         headers: { Accept: "application/json" }
       }).then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (data) {
@@ -116,17 +121,16 @@
     var minStay = Math.max(1, (arrivalInfo && arrivalInfo.minStay) || 1);
     var nights = nightsBetween(arrival, departure);
     if (nights < minStay) {
-      return "Voor deze aankomstdatum geldt een minimumverblijf van " +
-        minStay + (minStay === 1 ? " nacht." : " nachten.");
+      return I18N.format("calMinStay", { count: minStay, nightWord: nightWord(minStay) });
     }
     for (var i = 0; i < nights; i += 1) {
       var night = info(addDays(arrival, i));
-      if (!night) return "Deze periode kunnen wij nog niet volledig controleren. Kies een kortere periode of neem contact met ons op.";
-      if (!night.available) return "In deze periode is Gipfel Lodge niet alle nachten beschikbaar. Kies een andere vertrekdatum.";
+      if (!night) return I18N.t("calRangeUnchecked");
+      if (!night.available) return I18N.t("calRangeUnavailable");
     }
     var departureInfo = info(departure);
     if (departureInfo && departureInfo.closedOnDeparture) {
-      return "Op deze datum kunt u niet vertrekken. Kies een andere vertrekdatum.";
+      return I18N.t("calClosedDeparture");
     }
     return null;
   }
@@ -139,7 +143,7 @@
   function renderSummary() {
     els.personsCount.textContent = state.persons;
     els.personsCount.setAttribute("aria-label",
-      state.persons + (state.persons === 1 ? " persoon" : " personen"));
+      I18N.format("personsCount", { count: state.persons, personWord: personWord(state.persons) }));
     els.personsMinus.disabled = state.persons <= 1;
     els.personsPlus.disabled = state.persons >= 10;
 
@@ -152,15 +156,14 @@
       strong.textContent = dateLong.format(state.arrival) + " → " +
         dateLong.format(state.departure);
       els.summary.append(strong, document.createTextNode(
-        nights + (nights === 1 ? " nacht" : " nachten") + " · " +
-        state.persons + (state.persons === 1 ? " persoon" : " personen")));
+        I18N.format("nightsPersons", { nights: nights, nightWord: nightWord(nights), persons: state.persons, personWord: personWord(state.persons) })));
     } else if (state.arrival) {
       els.summary.innerHTML = "";
       var strong2 = document.createElement("strong");
-      strong2.textContent = "Aankomst: " + dateLong.format(state.arrival);
-      els.summary.append(strong2, document.createTextNode("Kies nu uw vertrekdatum."));
+      strong2.textContent = I18N.format("calArrivalLabel", { date: dateLong.format(state.arrival) });
+      els.summary.append(strong2, document.createTextNode(I18N.t("calChooseDeparture")));
     } else {
-      els.summary.textContent = "Kies uw aankomstdatum in de kalender.";
+      els.summary.textContent = I18N.t("calChooseArrival");
     }
     if (complete) {
       els.continueLink.href = "beschikbaarheid.html?arrival=" + iso(state.arrival) +
@@ -196,7 +199,7 @@
     var weekdays = document.createElement("div");
     weekdays.className = "cal-weekdays";
     weekdays.setAttribute("aria-hidden", "true");
-    ["ma", "di", "wo", "do", "vr", "za", "zo"].forEach(function (label) {
+    I18N.t("calWeekdays").split(" ").forEach(function (label) {
       var span = document.createElement("span");
       span.textContent = label;
       weekdays.append(span);
@@ -267,11 +270,11 @@
           button.classList.add("is-endpoint");
           button.classList.remove("is-unavailable");
         }
-        button.setAttribute("aria-label", dateLong.format(date) +
-          (isPast ? ", in het verleden"
-            : selectableArrival ? ", beschikbaar als aankomstdag"
-            : day && day.available ? ", geen aankomst mogelijk"
-            : ", niet beschikbaar"));
+        button.setAttribute("aria-label", I18N.format(
+          isPast ? "calDayPast"
+            : selectableArrival ? "calDayArrivalAvailable"
+            : day && day.available ? "calDayNoArrival"
+            : "calDayUnavailable", { date: dateLong.format(date) }));
         button.disabled = isPast || (!selectableArrival && !selectableDeparture &&
           !(state.arrival && !state.departure && date > state.arrival));
         button.addEventListener("click", function () { pick(date); });
@@ -297,15 +300,16 @@
       if (!canArrive(date)) {
         var day = info(date);
         setHint(day && day.available
-          ? "Op deze datum is aankomst niet mogelijk. Kies een andere aankomstdatum."
-          : "Deze datum is niet beschikbaar. Kies een andere aankomstdatum.", true);
+          ? I18N.t("calArrivalNotPossible")
+          : I18N.t("calDateUnavailable"), true);
         return;
       }
       state.arrival = date;
       state.departure = null;
       var minStay = Math.max(1, (info(date) || {}).minStay || 1);
-      setHint("Aankomst " + dateLong.format(date) + ". Kies uw vertrekdatum" +
-        (minStay > 1 ? " (minimumverblijf " + minStay + " nachten)." : "."));
+      setHint(minStay > 1
+        ? I18N.format("calArrivalChosenMinStay", { date: dateLong.format(date), count: minStay })
+        : I18N.format("calArrivalChosen", { date: dateLong.format(date) }));
     } else {
       var problem = rangeProblem(state.arrival, date);
       if (problem) {
@@ -313,13 +317,13 @@
         return;
       }
       state.departure = date;
-      setHint("Uw periode staat klaar. Ga verder om uw verblijf te bekijken.");
+      setHint(I18N.t("calPeriodReady"));
     }
     renderGrid();
   }
 
   function loadMonth() {
-    els.months.innerHTML = '<p class="cal-loading">Beschikbaarheid laden\u2026</p>';
+    els.months.innerHTML = '<p class="cal-loading">' + I18N.t("calLoading") + '</p>';
     var current = state.month;
     /* Load both visible months plus the month after, so a departure just
        past the visible range can be validated without a second wait. */
@@ -343,14 +347,12 @@
         state.departure = null;
       }
       if (!state.arrival) {
-        setHint("Kies uw aankomstdatum. De prijs per nacht staat onder elke beschikbare dag.");
+        setHint(I18N.t("calHintInitial"));
       }
       renderGrid();
     }).catch(function () {
       if (state.month !== current) return;
-      els.months.innerHTML = '<p class="cal-error">De beschikbaarheid kan nu niet ' +
-        'worden geladen. Probeer het zo opnieuw of mail naar ' +
-        '<a href="mailto:info@gipfellodge.at">info@gipfellodge.at</a>.</p>';
+      els.months.innerHTML = '<p class="cal-error">' + I18N.format("calLoadError", { email: "info@gipfellodge.at" }) + '</p>';
       setHint("", false);
     });
   }

@@ -166,9 +166,18 @@ function gipfel_valid_date(string $value): bool
 // Month view for the calendar page. One MyTourist call per month (their rate
 // limit is 10 requests / 10 seconds), flattened to per-day availability for
 // the single Gipfel Lodge roomtype, cheapest bookable rate per day.
-function gipfel_calendar(array $config, string $month): array
+
+// Site language (nl/de/en) from request; default nl. Passed to MyTourist
+// (calendar/availability language param) and Mollie (locale).
+function gipfel_lang($value = null): string
 {
-    $body = ['date' => $month . '-01', 'language' => 'nl'];
+    $v = strtolower((string) ($value ?? ($_GET['lang'] ?? 'nl')));
+    return in_array($v, ['nl', 'de', 'en'], true) ? $v : 'nl';
+}
+
+function gipfel_calendar(array $config, string $month, string $lang = 'nl'): array
+{
+    $body = ['date' => $month . '-01', 'language' => gipfel_lang($lang)];
     if (!empty($config['ROOMTYPE_ID'])) {
         $body['roomtype_id'] = $config['ROOMTYPE_ID'];
     }
@@ -203,9 +212,9 @@ function gipfel_calendar(array $config, string $month): array
 
 // Price check for a chosen stay. logiesTotal excludes extras + tourist tax;
 // the invoice after booking carries the real total. Labelled as such.
-function gipfel_availability(array $config, string $arrival, string $departure): array
+function gipfel_availability(array $config, string $arrival, string $departure, string $lang = 'nl'): array
 {
-    $query = ['arrival' => $arrival, 'departure' => $departure, 'language' => 'nl'];
+    $query = ['arrival' => $arrival, 'departure' => $departure, 'language' => gipfel_lang($lang)];
     if (!empty($config['ROOMTYPE_ID'])) {
         $query['roomtype_id'] = $config['ROOMTYPE_ID'];
     }
@@ -244,8 +253,11 @@ function gipfel_availability(array $config, string $arrival, string $departure):
         // Logies only: excl. cleaning, linen, mobility fee and tourist tax.
         'logiesTotal' => $rate['total_price'] ?? null,
         'logiesOnly' => true,
-        'priceNote' => 'Logiesprijs, exclusief vaste kosten en toeristenbelasting. '
-            . 'Het echte totaal staat op de factuur in stap 3, vóór het betalen.',
+        'priceNote' => [
+            'nl' => 'Logiesprijs, exclusief vaste kosten en toeristenbelasting. Het echte totaal staat op de factuur in stap 3, vóór het betalen.',
+            'de' => 'Übernachtungspreis, ohne Fixkosten und Kurtaxe. Der tatsächliche Gesamtbetrag steht in Schritt 3 auf der Rechnung, vor der Zahlung.',
+            'en' => 'Accommodation price, excluding fixed costs and tourist tax. The actual total is shown on the invoice in step 3, before payment.',
+        ][gipfel_lang($lang)],
         'reasons' => $reasons,
     ];
 }
@@ -258,9 +270,9 @@ function gipfel_eur(float $amount): string
 
 // Product label: Dutch translation when the API provides one, else name.
 // translations.nl may be a string or an object with a name field.
-function gipfel_product_label(array $product): string
+function gipfel_product_label(array $product, string $lang = 'nl'): string
 {
-    $nl = $product['translations']['nl'] ?? null;
+    $nl = $product['translations'][gipfel_lang($lang)] ?? null;
     if (is_string($nl) && $nl !== '') {
         return $nl;
     }
@@ -289,10 +301,17 @@ function gipfel_quote_calculate(
     int $nights,
     int $persons,
     $touristTaxRate,
-    $depositPercent
+    $depositPercent,
+    string $lang = 'nl'
 ): array {
+    $lang = gipfel_lang($lang);
+    $words = [
+        'nl' => ['Verblijf', 'Toeristenbelasting', 'persoon', 'personen', 'nacht', 'nachten'],
+        'de' => ['Aufenthalt', 'Kurtaxe', 'Person', 'Personen', 'Nacht', 'Nächte'],
+        'en' => ['Stay', 'Tourist tax', 'guest', 'guests', 'night', 'nights'],
+    ][$lang];
     $lines = [[
-        'label' => 'Verblijf',
+        'label' => $words[0],
         'amount' => round($logies, 2),
         'detail' => null,
         'kind' => 'logies',
@@ -303,11 +322,11 @@ function gipfel_quote_calculate(
     if (is_numeric($touristTaxRate) && (float) $touristTaxRate > 0) {
         $rate = (float) $touristTaxRate;
         $lines[] = [
-            'label' => 'Toeristenbelasting',
+            'label' => $words[1],
             'amount' => round($rate * $persons * $nights, 2),
             'detail' => gipfel_eur($rate) . ' × ' . $persons
-                . ($persons === 1 ? ' persoon' : ' personen') . ' × ' . $nights
-                . ($nights === 1 ? ' nacht' : ' nachten'),
+                . ($persons === 1 ? ' ' . $words[2] : ' ' . $words[3]) . ' × ' . $nights
+                . ($nights === 1 ? ' ' . $words[4] : ' ' . $words[5]),
             'kind' => 'tourist_tax',
             'productId' => null,
         ];
@@ -334,17 +353,17 @@ function gipfel_quote_calculate(
         $factors = [];
         if (in_array('person', $methods, true)) {
             $amount *= $persons;
-            $factors[] = $persons . ($persons === 1 ? ' persoon' : ' personen');
+            $factors[] = $persons . ($persons === 1 ? ' ' . $words[2] : ' ' . $words[3]);
         }
         if (in_array('night', $methods, true)) {
             $amount *= $nights;
-            $factors[] = $nights . ($nights === 1 ? ' nacht' : ' nachten');
+            $factors[] = $nights . ($nights === 1 ? ' ' . $words[4] : ' ' . $words[5]);
         }
         if ($factors !== []) {
             $detail = gipfel_eur($price) . ' × ' . implode(' × ', $factors);
         }
         $lines[] = [
-            'label' => gipfel_product_label($product),
+            'label' => gipfel_product_label($product, $lang),
             'amount' => round($amount, 2),
             'detail' => $detail,
             'kind' => 'product',
@@ -921,7 +940,7 @@ function gipfel_invoice_derived_values(
 // deposit percent come from config when set (override), else from the
 // cached invoice derivation; touristTaxSource/depositSource in the
 // response say which ("config" | "invoice" | null).
-function gipfel_quote(array $config, string $arrival, string $departure, int $persons): array
+function gipfel_quote(array $config, string $arrival, string $departure, int $persons, string $lang = 'nl'): array
 {
     $nights = (int) (new DateTimeImmutable($arrival))
         ->diff(new DateTimeImmutable($departure))->days;
@@ -944,7 +963,7 @@ function gipfel_quote(array $config, string $arrival, string $departure, int $pe
         'derivation' => null,
     ];
 
-    $availability = gipfel_availability($config, $arrival, $departure);
+    $availability = gipfel_availability($config, $arrival, $departure, $lang);
     $base['roomtypeId'] = $availability['roomtypeId'] ?? null;
     $base['rateId'] = $availability['rateId'] ?? null;
     if (empty($availability['available'])
@@ -1026,7 +1045,8 @@ function gipfel_quote(array $config, string $arrival, string $departure, int $pe
         $nights,
         $persons,
         $taxRate,
-        $depositPercent
+        $depositPercent,
+        $lang
     );
     $calc['missing'] = array_merge($missing, $calc['missing']);
     $calc['priceComplete'] = $calc['missing'] === [];

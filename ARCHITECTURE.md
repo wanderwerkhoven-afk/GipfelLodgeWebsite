@@ -438,3 +438,41 @@ tekst), inhoudsopgave met ankers bij lange pagina's. Footer-links
 Allgemeine Bedingungen / Datenschutz & Cookies / Impressum /
 Hausordnung en de voorwaarden-links in stap 3 (`boeking.html`)
 wijzen naar deze pagina's. FAQ-link blijft placeholder.
+
+## Taalkeuze NL/DE/EN (proof 2026-12-31, volledige uitrol)
+
+Statische taalversies, geen JS-vertaling in de browser (SEO/hreflang):
+root `index.html` blijft NL en is `x-default`; canonieke NL-URL is
+`/nl/`, daarnaast `/de/` en `/en/`. Eén bron: NL-`index.html` +
+vertaalwoordenboeken `i18n/home.de.json` / `i18n/home.en.json`
+(paren NL -> vertaling), gegenereerd met `tools/build-i18n.py` naar
+`nl/index.html`, `de/index.html`, `en/index.html`. Gegenereerde
+bestanden nooit met de hand bewerken; bron of woordenboek wijzigen en
+opnieuw genereren. Elke versie: eigen `lang`, canonical, og:locale en
+complete hreflang-set (nl/de/en/x-default).
+
+Wereldbol-icoon + actieve taalcode (NL/DE/EN) links in de
+topbar-pill, desktop én mobiel; klik opent een klein keuzepaneel
+(Nederlands/Deutsch/English, actieve taal gemarkeerd, sluit bij klik
+buiten/ESC, pijltjestoetsen werken). Geen switcher meer in het menu:
+de bol is altijd zichtbaar.
+Keuze wordt onthouden in functionele `localStorage` (`gipfel-lang`,
+geen cookie/tracking) via `assets/js/lang.js`; alleen de
+root-homepage stuurt door naar de gekozen taal. Relatieve
+paginalinks blijven relatief en wijzen vanuit `/de/` dus automatisch
+naar `/de/boeken.html` zodra die pagina vertaald is; assets krijgen
+`../`-prefix. Juridische pagina's blijven één Duitse versie in de
+root (originele documenten), links daarnaartoe krijgen `../`.
+
+Volledige uitrol (proof): alle 9 pagina's (home, der, activiteiten,
+gastronomie, aanvraag, boeken, beschikbaarheid, boeking, bedankt)
+met woordenboeken i18n/<pagina>.de/en.json; home.* levert gedeelde
+chrome. JS-teksten via i18n/js-strings.json -> tools/build-js-i18n.py
+-> assets/js/i18n.js (lang uit <html lang>, locale nl-NL/de-AT/en-GB
+voor datum/prijs, apiBase ../api/ vanuit taalmap). Backend: lang-
+parameter naar MyTourist calendar/availability, quote-labels per
+taal, Mollie locale + beschrijving + redirect /<lang>/bedankt.html;
+MyTourist-boeking heeft geen gedocumenteerd taalveld (GuestID/mail
+volgt profieltaal). sitemap.xml met hreflang-alternates (flow
+noindex uitgesloten). Legal blijft Duits in root, wereldbol daar
+actief DE met links naar taal-homepages.

@@ -9,8 +9,11 @@
    the page says so instead of presenting an incomplete total as final.
    Dates/persons arrive via the query string from boeken.html; the
    persons stepper refetches the quote so per-person lines recalculate. */
-const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
-const dateLong = new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+const I18N = window.GipfelI18n || { t: (k, f) => f || k, format: (k, v, f) => f || k };
+const nightWord = (n) => I18N.t(n === 1 ? "nightOne" : "nightMany");
+const personWord = (n) => I18N.t(n === 1 ? "personOne" : "personMany");
+const euro = new Intl.NumberFormat((window.GipfelI18n?window.GipfelI18n.locale:"nl-NL"), { style: "currency", currency: "EUR" });
+const dateLong = new Intl.DateTimeFormat((window.GipfelI18n?window.GipfelI18n.locale:"nl-NL"), { weekday: "short", day: "numeric", month: "long", year: "numeric" });
 
 function parseDate(iso) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return null;
@@ -64,11 +67,11 @@ function renderStay() {
 }
 
 const REASON_TEXT = {
-  minstay: "Voor deze periode geldt een langer minimumverblijf.",
-  maxstay: "Voor deze periode geldt een maximale verblijfsduur.",
-  closedonarrival: "Op de gekozen aankomstdatum is aankomst niet mogelijk.",
-  closedondeparture: "Op de gekozen vertrekdatum is vertrek niet mogelijk.",
-  no_roomtype: "Gipfel Lodge is in deze periode niet beschikbaar."
+  minstay: I18N.t("reasonMinStay"),
+  maxstay: I18N.t("reasonMaxStay"),
+  closedonarrival: I18N.t("reasonClosedOnArrival"),
+  closedondeparture: I18N.t("reasonClosedOnDeparture"),
+  no_roomtype: I18N.t("reasonNoRoom")
 };
 
 function rateMessage(container, statusText, bodyText, showBackLink) {
@@ -89,7 +92,7 @@ function rateMessage(container, statusText, bodyText, showBackLink) {
     back.href = "boeken.html" + (stayValid
       ? `?arrival=${stay.arrival}&departure=${stay.departure}&persons=${personsState.value}`
       : "");
-    back.textContent = "Kies andere datums";
+    back.textContent = I18N.t("chooseOtherDates");
     container.append(back);
   }
 }
@@ -118,11 +121,12 @@ function renderAvailable(data, container) {
   choose.className = "rate-choose";
   const status = document.createElement("span");
   status.className = "rate-status";
-  status.innerHTML = "&#10003; beschikbaar";
+  status.textContent = I18N.t("availableStatus");
   const nightsLabel = document.createElement("span");
   nightsLabel.className = "rate-nights";
-  nightsLabel.textContent = `${nights} ${nights === 1 ? "nacht" : "nachten"} · ` +
-    `${personsState.value} ${personsState.value === 1 ? "persoon" : "personen"}`;
+  nightsLabel.textContent = I18N.format("nightsPersons", { nights: nights,
+    nightWord: nightWord(nights), persons: personsState.value,
+    personWord: personWord(personsState.value) });
   choose.append(status, nightsLabel);
   container.append(choose);
 
@@ -134,31 +138,30 @@ function renderAvailable(data, container) {
     container.append(priceRow(line.label, line.amount, "", line.detail));
   });
   if (data.total != null) {
-    container.append(priceRow("Totaalbedrag incl. btw", data.total, "is-total"));
+    container.append(priceRow(I18N.t("totalInclVat"), data.total, "is-total"));
   }
   if (data.deposit != null) {
     container.append(priceRow(
-      `Aanbetaling${data.depositPercent != null ? ` (${data.depositPercent}%)` : ""} — nu te betalen`,
+      data.depositPercent != null
+        ? I18N.format("depositDuePercent", { percent: data.depositPercent })
+        : I18N.t("depositDue"),
       data.deposit, "is-due"));
   }
   if (data.remainder != null) {
-    container.append(priceRow("Restant — later via betaallink", data.remainder, "is-sub"));
+    container.append(priceRow(I18N.t("remainderLater"), data.remainder, "is-sub"));
   }
 
   const note = document.createElement("p");
   note.className = "rate-note";
   note.textContent = data.priceComplete
-    ? "Inclusief alle vaste kosten en toeristenbelasting. U betaalt nu alleen " +
-      "de aanbetaling; voor het restant ontvangt u tijdig een betaallink per e-mail."
-    : "Let op: deze prijsopbouw is nog niet compleet. Het definitieve totaal " +
-      "en de aanbetaling ziet u bij het bevestigen in de volgende stap.";
+    ? I18N.t("quoteNoteComplete") : I18N.t("quoteNoteIncomplete");
   container.append(note);
 
   const button = document.createElement("a");
   button.className = "rate-book-button";
   button.href = `boeking.html?arrival=${stay.arrival}&departure=${stay.departure}` +
     `&persons=${personsState.value}`;
-  button.textContent = "Direct boeken";
+  button.textContent = I18N.t("bookDirect");
   container.append(button);
 }
 
@@ -166,16 +169,16 @@ let quoteRequest = 0;
 function loadAvailability() {
   const container = document.getElementById("rates");
   if (!stayValid) {
-    rateMessage(container, "Kies eerst uw datums",
-      "Er zijn geen geldige aankomst- en vertrekdatums gekozen.", true);
+    rateMessage(container, I18N.t("chooseDatesFirst"),
+      I18N.t("noValidDates"), true);
     return;
   }
   const request = ++quoteRequest;
   if (!container.querySelector(".rate-book-button")) {
-    rateMessage(container, "Beschikbaarheid controleren…", "", false);
+    rateMessage(container, I18N.t("checkingAvailability"), "", false);
   }
-  fetch(`api/quote.php?arrival=${stay.arrival}&departure=${stay.departure}` +
-        `&persons=${personsState.value}`, {
+  fetch(`${window.GipfelI18n?window.GipfelI18n.apiBase:"api/"}quote.php?arrival=${stay.arrival}&departure=${stay.departure}` +
+        `&persons=${personsState.value}&lang=${window.GipfelI18n?window.GipfelI18n.lang:"nl"}`, {
     headers: { Accept: "application/json" }
   }).then((response) =>
     response.json().catch(() => ({})).then((data) => {
@@ -190,15 +193,13 @@ function loadAvailability() {
       const reasons = (data.reasons || [])
         .map((reason) => REASON_TEXT[reason])
         .filter(Boolean);
-      rateMessage(container, "Niet beschikbaar",
-        reasons.length ? reasons.join(" ")
-          : "Gipfel Lodge is in de gekozen periode niet beschikbaar.", true);
+      rateMessage(container, I18N.t("notAvailable"),
+        reasons.length ? reasons.join(" ") : I18N.t("notAvailablePeriod"), true);
     }
   }).catch(() => {
     if (request !== quoteRequest) return;
-    rateMessage(container, "Beschikbaarheid niet geladen",
-      "De beschikbaarheid kan nu niet worden gecontroleerd. Probeer het zo opnieuw " +
-      "of mail naar info@gipfellodge.at.", true);
+    rateMessage(container, I18N.t("availabilityLoadFailed"),
+      I18N.format("availabilityCheckError", { email: "info@gipfellodge.at" }), true);
   });
 }
 
@@ -211,11 +212,11 @@ personsState.onChange(() => {
 
 /* Meer informatie modal with photo carousel */
 const INFO_PHOTOS = [
-  { src: "assets/images/pictures/winter-outside.webp", alt: "Gipfel Lodge in de sneeuw" },
-  { src: "assets/images/pictures/readingcorner.webp", alt: "Leeshoek met twee fauteuils en bergzicht" },
-  { src: "assets/images/pictures/livingroom.webp", alt: "Woonkamer met open haard" },
-  { src: "assets/images/pictures/bedroom-1.webp", alt: "Slaapkamer" },
-  { src: "assets/images/pictures/bathroom-1.webp", alt: "Badkamer" }
+  { src: (window.GipfelI18n?window.GipfelI18n.assetBase:"") + "assets/images/pictures/winter-outside.webp", alt: I18N.t("photoAltSnow") },
+  { src: (window.GipfelI18n?window.GipfelI18n.assetBase:"") + "assets/images/pictures/readingcorner.webp", alt: I18N.t("photoAltReadingCorner") },
+  { src: (window.GipfelI18n?window.GipfelI18n.assetBase:"") + "assets/images/pictures/livingroom.webp", alt: I18N.t("photoAltLivingRoom") },
+  { src: (window.GipfelI18n?window.GipfelI18n.assetBase:"") + "assets/images/pictures/bedroom-1.webp", alt: I18N.t("photoAltBedroom") },
+  { src: (window.GipfelI18n?window.GipfelI18n.assetBase:"") + "assets/images/pictures/bathroom-1.webp", alt: I18N.t("photoAltBathroom") }
 ];
 
 function initInfoModal() {

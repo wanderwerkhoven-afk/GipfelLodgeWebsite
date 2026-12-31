@@ -18,8 +18,8 @@ document.querySelectorAll(".der-gallery-photo").forEach(function(c){gio.observe(
 (function(){
  var photos=[].slice.call(document.querySelectorAll(".der-gallery-photo img"));
  if(!photos.length)return;
- var lb=document.createElement("div");lb.className="der-lightbox";lb.setAttribute("role","dialog");lb.setAttribute("aria-label","Foto fullscreen");
- lb.innerHTML='<figure><img alt=""></figure><button class="der-lb-close" aria-label="Sluiten">&times;</button><button class="der-lb-prev" aria-label="Vorige foto">&#8249;</button><button class="der-lb-next" aria-label="Volgende foto">&#8250;</button><div class="der-lb-count"></div>';
+ var lb=document.createElement("div");lb.className="der-lightbox";lb.setAttribute("role","dialog");lb.setAttribute("aria-label",(window.GipfelI18n?window.GipfelI18n.t("lightboxLabel"):"Foto fullscreen"));
+ lb.innerHTML='<figure><img alt=""></figure><button class="der-lb-close" aria-label=\""+(window.GipfelI18n?window.GipfelI18n.t("close"):"Sluiten")+"\">&times;</button><button class="der-lb-prev" aria-label=\""+(window.GipfelI18n?window.GipfelI18n.t("prevPhoto"):"Vorige foto")+"\">&#8249;</button><button class="der-lb-next" aria-label=\""+(window.GipfelI18n?window.GipfelI18n.t("nextPhoto"):"Volgende foto")+"\">&#8250;</button><div class="der-lb-count"></div>';
  document.body.appendChild(lb);
  var img=lb.querySelector("img"),count=lb.querySelector(".der-lb-count"),idx=0,open=false;
  function show(i){idx=(i+photos.length)%photos.length;img.classList.remove("zoomed");img.src=photos[idx].currentSrc||photos[idx].src;img.alt=photos[idx].alt;count.textContent=(idx+1)+" / "+photos.length;}

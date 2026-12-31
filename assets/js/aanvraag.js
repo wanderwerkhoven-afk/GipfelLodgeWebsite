@@ -2,6 +2,8 @@
    Nog geen backend-mail; versturen opent het eigen e-mailprogramma. */
 (() => {
   'use strict';
+  const I18N = window.GipfelI18n || { t: (k, f) => f || k, format: (k, v, f) => f || k };
+  const nightWord = (n) => I18N.t(n === 1 ? 'nightOne' : 'nightMany');
   const form = document.getElementById('aanvraagForm');
   if (!form) return;
   const $ = (id) => document.getElementById(id);
@@ -13,7 +15,7 @@
   for (let i = 1; i <= 10; i++) {
     const o = document.createElement('option');
     o.value = String(i);
-    o.textContent = i === 1 ? '1 persoon' : `${i} personen`;
+    o.textContent = i === 1 ? I18N.t('personsOptionOne') : I18N.format('personsOptionMany', { count: i });
     persons.appendChild(o);
   }
 
@@ -40,7 +42,7 @@
     }
     const n = nights();
     nightsInfo.textContent = n > 0
-      ? `${fmt(arrival.value)} → ${fmt(departure.value)} · ${n} ${n === 1 ? 'nacht' : 'nachten'}`
+      ? I18N.format('enquiryNightsInfo', { arrival: fmt(arrival.value), departure: fmt(departure.value), count: n, nightWord: nightWord(n) })
       : '';
   }
   [arrival, departure].forEach((el) => el.addEventListener('change', syncDates));
@@ -56,14 +58,14 @@
   function validate() {
     let ok = true, first = null;
     const check = (el, msg) => { if (!setError(el, msg)) { ok = false; first = first || el; } };
-    check(arrival, !arrival.value ? 'Kies een aankomstdatum.'
-      : new Date(arrival.value) < today ? 'Aankomst kan niet in het verleden liggen.' : '');
-    check(departure, !departure.value ? 'Kies een vertrekdatum.'
-      : arrival.value && departure.value <= arrival.value ? 'Vertrek moet na aankomst liggen.' : '');
-    check(persons, !persons.value ? 'Kies het aantal personen.' : '');
-    check(name, name.value.trim().length < 2 ? 'Vul uw naam in.' : '');
+    check(arrival, !arrival.value ? I18N.t('errArrivalRequired')
+      : new Date(arrival.value) < today ? I18N.t('errArrivalPast') : '');
+    check(departure, !departure.value ? I18N.t('errDepartureRequired')
+      : arrival.value && departure.value <= arrival.value ? I18N.t('errDepartureAfterArrival') : '');
+    check(persons, !persons.value ? I18N.t('errPersonsRequired') : '');
+    check(name, name.value.trim().length < 2 ? I18N.t('errNameRequired') : '');
     check(email, !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())
-      ? 'Vul een geldig e-mailadres in.' : '');
+      ? I18N.t('errEmailInvalid') : '');
     if (first) first.focus();
     return ok;
   }
@@ -74,26 +76,26 @@
     e.preventDefault();
     status.textContent = '';
     if (!validate()) {
-      status.textContent = 'Controleer de gemarkeerde velden en probeer het opnieuw.';
+      status.textContent = I18N.t('errCheckFields');
       return;
     }
     const lines = [
-      'Aanvraag verblijf Gipfel Lodge',
+      I18N.t('mailTitle'),
       '',
-      `Aankomst: ${fmt(arrival.value)}`,
-      `Vertrek: ${fmt(departure.value)} (${nights()} ${nights() === 1 ? 'nacht' : 'nachten'})`,
-      `Flexibel met datums: ${flexible.checked ? 'ja' : 'nee'}`,
-      `Personen: ${persons.value}`,
+      I18N.format('mailArrival', { date: fmt(arrival.value) }),
+      I18N.format('mailDeparture', { date: fmt(departure.value), count: nights(), nightWord: nightWord(nights()) }),
+      I18N.format('mailFlexible', { yesNo: I18N.t(flexible.checked ? 'yes' : 'no') }),
+      I18N.format('mailPersons', { count: persons.value }),
       '',
-      `Naam: ${name.value.trim()}`,
-      `E-mail: ${email.value.trim()}`,
+      I18N.format('mailName', { name: name.value.trim() }),
+      I18N.format('mailEmail', { email: email.value.trim() }),
     ];
-    if (phone.value.trim()) lines.push(`Telefoon: ${phone.value.trim()}`);
-    if (callback.value.trim()) lines.push(`Terugbellen: ${callback.value.trim()}`);
-    if (message.value.trim()) lines.push('', 'Bijzondere wensen:', message.value.trim());
-    const subject = `Aanvraag verblijf Gipfel Lodge ${fmt(arrival.value)} – ${fmt(departure.value)}`;
+    if (phone.value.trim()) lines.push(I18N.format('mailPhone', { phone: phone.value.trim() }));
+    if (callback.value.trim()) lines.push(I18N.format('mailCallback', { callback: callback.value.trim() }));
+    if (message.value.trim()) lines.push('', I18N.t('mailWishes'), message.value.trim());
+    const subject = I18N.format('mailSubject', { arrival: fmt(arrival.value), departure: fmt(departure.value) });
     const href = `mailto:info@gipfellodge.at?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-    status.textContent = 'Uw e-mailprogramma wordt geopend met de aanvraag al ingevuld. Verstuur de e-mail om de aanvraag af te ronden.';
+    status.textContent = I18N.t('mailOpening');
     window.location.href = href;
   });
 })();

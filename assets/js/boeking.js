@@ -15,8 +15,11 @@
    point this flag at a live Mollie key before that. */
 const BOOKING_SUBMIT_ENABLED = true;
 
-const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
-const dateShort = new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+const I18N = window.GipfelI18n || { t: (k, f) => f || k, format: (k, v, f) => f || k };
+const nightWord = (n) => I18N.t(n === 1 ? "nightOne" : "nightMany");
+const personWord = (n) => I18N.t(n === 1 ? "personOne" : "personMany");
+const euro = new Intl.NumberFormat((window.GipfelI18n?window.GipfelI18n.locale:"nl-NL"), { style: "currency", currency: "EUR" });
+const dateShort = new Intl.DateTimeFormat((window.GipfelI18n?window.GipfelI18n.locale:"nl-NL"), { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
 function parseDate(iso) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return null;
@@ -38,11 +41,12 @@ const nights = stayValid ? Math.round((departureDate - arrivalDate) / 86400000) 
 
 function renderStay() {
   const meta = stayValid
-    ? `${nights} ${nights === 1 ? "nacht" : "nachten"} · ${stay.persons} ${stay.persons === 1 ? "persoon" : "personen"}`
+    ? I18N.format("nightsPersons", { nights: nights, nightWord: nightWord(nights),
+        persons: stay.persons, personWord: personWord(stay.persons) })
     : "";
   const dates = stayValid
     ? `${dateShort.format(arrivalDate)} → ${dateShort.format(departureDate)}`
-    : "Kies eerst uw datums";
+    : I18N.t("chooseDatesFirst");
   document.getElementById("dateBarDates").textContent = dates;
   document.getElementById("dateBarMeta").textContent = meta;
   document.getElementById("summaryDates").innerHTML = "";
@@ -77,12 +81,11 @@ function loadQuote() {
   const noteEl = document.getElementById("summaryNote");
   if (!stayValid) {
     mobileEl.textContent = "—";
-    noteEl.textContent =
-      "Er zijn geen geldige datums gekozen. Ga terug naar de kalender om uw periode te kiezen.";
+    noteEl.textContent = I18N.t("noValidDatesBackToCalendar");
     return;
   }
-  fetch(`api/quote.php?arrival=${stay.arrival}&departure=${stay.departure}` +
-        `&persons=${stay.persons}`, {
+  fetch(`${window.GipfelI18n?window.GipfelI18n.apiBase:"api/"}quote.php?arrival=${stay.arrival}&departure=${stay.departure}` +
+        `&persons=${stay.persons}&lang=${window.GipfelI18n?window.GipfelI18n.lang:"nl"}`, {
     headers: { Accept: "application/json" }
   }).then((response) =>
     response.json().catch(() => ({})).then((data) => {
@@ -95,28 +98,28 @@ function loadQuote() {
       (data.lines || []).forEach((line) => {
         linesEl.append(summaryLine(line.label, line.amount, "", line.detail));
       });
-      linesEl.append(summaryLine("Totaalbedrag incl. btw", data.total, "is-total"));
+      linesEl.append(summaryLine(I18N.t("totalInclVat"), data.total, "is-total"));
       if (data.deposit != null) {
         linesEl.append(summaryLine(
-          `Aanbetaling${data.depositPercent != null ? ` (${data.depositPercent}%)` : ""} — nu te betalen`,
+          data.depositPercent != null
+            ? I18N.format("depositDuePercent", { percent: data.depositPercent })
+            : I18N.t("depositDue"),
           data.deposit, "is-due"));
-        mobileLabel.textContent = "Aanbetaling nu te betalen";
+        mobileLabel.textContent = I18N.t("depositDueNow");
         mobileEl.textContent = euro.format(Number(data.deposit));
       } else {
-        mobileLabel.textContent = "Totaalbedrag incl. btw";
+        mobileLabel.textContent = I18N.t("totalInclVat");
         mobileEl.textContent = euro.format(Number(data.total));
       }
       if (data.remainder != null) {
-        linesEl.append(summaryLine("Restant — later via betaallink", data.remainder, ""));
+        linesEl.append(summaryLine(I18N.t("remainderLater"), data.remainder, ""));
       }
       if (!data.priceComplete) {
-        noteEl.textContent = "Let op: deze prijsopbouw is nog niet compleet. " +
-          "Het definitieve totaal en de aanbetaling staan op de factuur bij het bevestigen.";
+        noteEl.textContent = I18N.t("quoteNoteIncompleteInvoice");
       }
     } else {
-      mobileEl.textContent = "Niet beschikbaar";
-      noteEl.textContent =
-        "Deze periode is niet meer beschikbaar. Kies andere datums in de kalender.";
+      mobileEl.textContent = I18N.t("notAvailable");
+      noteEl.textContent = I18N.t("periodNoLongerAvailable");
     }
   }).catch(() => {
     mobileEl.textContent = "—";
@@ -150,7 +153,7 @@ function dobField(guest, part, label, values) {
   fillSelect(select, values, "–");
   const error = document.createElement("span");
   error.className = "field-error";
-  error.textContent = "Vul de geboortedatum in.";
+  error.textContent = I18N.t("dobError");
   wrap.append(labelEl, select, error);
   return wrap;
 }
@@ -167,12 +170,12 @@ function buildDobRows() {
     const who = document.createElement("span");
     who.className = "dob-guest";
     who.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
-    who.append(`Gast ${guest}`);
+    who.append(I18N.format("guestLabel", { number: guest }));
     row.append(
       who,
-      dobField(guest, "Day", "Dag", days),
-      dobField(guest, "Month", "Maand", months),
-      dobField(guest, "Year", "Jaar", years)
+      dobField(guest, "Day", I18N.t("dobDay"), days),
+      dobField(guest, "Month", I18N.t("dobMonth"), months),
+      dobField(guest, "Year", I18N.t("dobYear"), years)
     );
     container.append(row);
   }
@@ -225,8 +228,8 @@ function initForm() {
     const { firstInvalid, invalidCount } = validate(form);
     if (firstInvalid) {
       summary.textContent = invalidCount === 1
-        ? "Er ontbreekt nog één gegeven. Controleer het gemarkeerde veld."
-        : `Er ontbreken nog ${invalidCount} gegevens. Controleer de gemarkeerde velden.`;
+        ? I18N.t("missingOneField")
+        : I18N.format("missingFields", { count: invalidCount });
       summary.classList.add("is-visible");
       firstInvalid.focus({ preventScroll: false });
       firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -234,15 +237,13 @@ function initForm() {
     }
     summary.classList.remove("is-visible");
     if (!stayValid) {
-      summary.textContent = "Er zijn geen geldige datums gekozen. Ga terug naar de kalender.";
+      summary.textContent = I18N.t("noValidDatesBackShort");
       summary.classList.add("is-visible");
       return;
     }
     if (!BOOKING_SUBMIT_ENABLED) {
       /* Safeguard if the flag is ever flipped back off. */
-      summary.textContent = "Online bevestigen is nog niet geopend: er is niets verstuurd " +
-        "en er is geen boeking gemaakt. Mail ons gerust op info@gipfellodge.at, " +
-        "dan helpen wij u persoonlijk verder.";
+      summary.textContent = I18N.t("submitNotOpen");
       summary.classList.add("is-visible");
       summary.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
@@ -283,11 +284,12 @@ function submitBooking(form, summary) {
     /* Select shows 15.00 style; backend validation expects HH:MM. */
     expectedArrivalTime: value("arrivalTime").replace(".", ":"),
     paymentMethod: (form.querySelector('input[name="payment"]:checked') || {}).value || "ideal",
-    termsAccepted: document.getElementById("terms").checked
+    termsAccepted: document.getElementById("terms").checked,
+    language: window.GipfelI18n ? window.GipfelI18n.lang : "nl"
   };
   const button = form.querySelector(".submit-button");
   button.disabled = true;
-  fetch("api/bookings.php", {
+  fetch((window.GipfelI18n?window.GipfelI18n.apiBase:"api/") + "bookings.php", {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify(payload)
@@ -312,8 +314,7 @@ function submitBooking(form, summary) {
     })
   ).catch(() => {
     button.disabled = false;
-    summary.textContent = "Het bevestigen is niet gelukt. Controleer uw gegevens " +
-      "en probeer het opnieuw, of mail naar info@gipfellodge.at.";
+    summary.textContent = I18N.t("submitFailed");
     summary.classList.add("is-visible");
   });
 }

@@ -12,11 +12,12 @@ gipfel_endpoint(function (array $config): void {
     }
 
     // Re-check availability server-side; never trust the browser's price.
-    $check = gipfel_availability($config, $b['arrival'], $b['departure']);
+    $check = gipfel_availability($config, $b['arrival'], $b['departure'], gipfel_lang($b['language'] ?? null));
     if (empty($check['available'])) {
         gipfel_json(['error' => 'not_available', 'reasons' => $check['reasons'] ?? []], 409);
     }
 
+    $lang = gipfel_lang($b['language'] ?? null);
     $g = $b['guest'];
     $debtor = gipfel_mt($config, 'POST', '/debtors', array_filter([
         'first_name' => $g['firstName'],
@@ -72,10 +73,20 @@ gipfel_endpoint(function (array $config): void {
     // this backend on the same domain; nothing to configure in Mollie.
     $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
     $origin = $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '');
+    // Mollie checkout in the guest's language; return to that language's
+    // thank-you page. MyTourist booking itself has no documented language
+    // field, so GuestID/e-mail language follows the MyTourist profile.
+    $mollieLocales = ['nl' => 'nl_NL', 'de' => 'de_DE', 'en' => 'en_US'];
+    $descriptions = [
+        'nl' => 'Aanbetaling Gipfel Lodge ',
+        'de' => 'Anzahlung Gipfel Lodge ',
+        'en' => 'Deposit Gipfel Lodge ',
+    ];
     $payment = gipfel_mollie($config, 'POST', '/payments', [
         'amount' => ['currency' => 'EUR', 'value' => number_format($deposit, 2, '.', '')],
-        'description' => 'Aanbetaling Gipfel Lodge ' . $b['arrival'] . ' t/m ' . $b['departure'],
-        'redirectUrl' => rtrim($config['SITE_URL'], '/') . '/bedankt.html?boeking=' . $booking['id'],
+        'description' => $descriptions[$lang] . $b['arrival'] . ' - ' . $b['departure'],
+        'locale' => $mollieLocales[$lang],
+        'redirectUrl' => rtrim($config['SITE_URL'], '/') . '/' . $lang . '/bedankt.html?boeking=' . $booking['id'],
         'webhookUrl' => $origin . '/api/mollie-webhook.php',
         'metadata' => [
             'bookingId' => (string) $booking['id'],
@@ -102,5 +113,6 @@ gipfel_endpoint(function (array $config): void {
         'departure' => $b['departure'],
         'persons' => $b['guests'],
         'warnings' => $warnings,
+        'language' => $lang,
     ]);
 });
