@@ -612,10 +612,6 @@
     "03. Restaurants"
   ],
   [
-    "Manden vol verse broodjes en semmen in de vitrine van Bäckerei Habersatter in Altenmarkt",
-    "Baskets full of fresh bread rolls in the display counter of Bäckerei Habersatter in Altenmarkt"
-  ],
-  [
     "Speciaal voor onze gasten",
     "Especially for our guests"
   ],
@@ -654,5 +650,9 @@
   [
     "Inloggen bij Semmeln",
     "Log in at Semmeln"
+  ],
+  [
+    "Inloggen bij Semmeln (opent in nieuw tabblad)",
+    "Log in at Semmeln (opens in a new tab)"
   ]
 ]
