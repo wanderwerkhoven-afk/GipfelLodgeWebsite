@@ -464,3 +464,6 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
   pagina's DE+EN, wereldbol overal, JS-/backend-taal, sitemap-
   hreflang; zie ARCHITECTURE.md). Nog te doen: akkoord + merge,
   daarna SiteGround-deploy incl. api/ en testboeking per taal.
+- [x] Datenschutz-tekst gecorrigeerd naar werkelijkheid (geen cookies/
+  trackers/banner, alleen Mollie, aanvraag als mailto, Google Fonts/
+  hotlinks vermeld); PDF opnieuw gegenereerd.
