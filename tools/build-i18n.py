@@ -26,6 +26,8 @@ PAGES = {
     "beschikbaarheid.html": "beschikbaarheid",
     "boeking.html": "boeking",
     "bedankt.html": "bedankt",
+    "faq.html": "faq",
+    "info-service.html": "info",
 }
 NAMES = {"nl": "Taal kiezen: Nederlands", "de": "Sprache wählen: Deutsch",
          "en": "Choose language: English"}

@@ -183,7 +183,7 @@ function buildDobRows() {
 
 function buildArrivalTimes() {
   const select = document.getElementById("arrivalTime");
-  for (let minutes = 15 * 60; minutes <= 20 * 60; minutes += 15) {
+  for (let minutes = 16 * 60; minutes <= 20 * 60; minutes += 15) {
     const option = document.createElement("option");
     const hh = String(Math.floor(minutes / 60)).padStart(2, "0");
     const mm = String(minutes % 60).padStart(2, "0");
