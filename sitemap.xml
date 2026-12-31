@@ -127,6 +127,48 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/boeken.html"/>
   </url>
   <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/faq.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/faq.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/faq.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/info-service.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/info-service.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/info-service.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/info-service.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/info-service.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/info-service.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/info-service.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/info-service.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/info-service.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/info-service.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/info-service.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/info-service.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/info-service.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/info-service.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/info-service.html"/>
+  </url>
+  <url>
     <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/allgemeine-bedingungen.html</loc>
   </url>
   <url>
