@@ -38,3 +38,15 @@
 .gast-bread-steps p{margin:0;color:var(--color-warm-graphite,#65615B);font-size:15px;line-height:1.6}
 .gast-bread-btn{border-radius:999px;background:var(--color-natural-oak,#A88B6B);border-color:var(--color-natural-oak,#A88B6B);color:var(--color-stone-charcoal,#383936)}
 @media(max-width:860px){.gast-bread{grid-template-columns:1fr}.gast-bread-media img{min-height:260px}}
+
+/* Broodjesservice-foto in croissant-vorm */
+.gast-bread-media{border-radius:0;overflow:visible;background:transparent}
+.gast-croissant{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 28px rgba(56,57,54,.18))}
+.gast-croissant-seg{fill:none;stroke:var(--color-limestone,#F2EFE8);stroke-width:12;stroke-linecap:round}
+.gast-croissant-outline{fill:none;stroke:var(--color-limestone,#F2EFE8);stroke-width:12;stroke-linejoin:round}
+
+.gast-bread-link{display:block;cursor:pointer;border-radius:24px}
+.gast-bread-link:focus-visible{outline:3px solid var(--color-oak,#A88B6B);outline-offset:6px}
+.gast-croissant-img{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+.gast-bread-link:hover .gast-croissant-img,.gast-bread-link:focus-visible .gast-croissant-img{transform:scale(1.09)}
+@media (prefers-reduced-motion:reduce){.gast-croissant-img{transition:none}.gast-bread-link:hover .gast-croissant-img,.gast-bread-link:focus-visible .gast-croissant-img{transform:none}}
