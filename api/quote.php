@@ -15,5 +15,5 @@ gipfel_endpoint(function (array $config): void {
             gipfel_json(['error' => 'persons must be 1-10'], 400);
         }
     }
-    gipfel_json(gipfel_quote($config, $arrival, $departure, $persons));
+    gipfel_json(gipfel_quote($config, $arrival, $departure, $persons, gipfel_lang()));
 });

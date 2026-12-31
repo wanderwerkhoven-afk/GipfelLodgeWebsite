@@ -55,8 +55,8 @@
       departure.min = min.toISOString().slice(0,10);
       if (departure.value && departure.value <= arrival.value) departure.value = '';
     }
-    document.getElementById('barArrivalLabel').textContent = arrival.value ? fmt(arrival.value) : 'Anreise';
-    document.getElementById('barDepartureLabel').textContent = departure.value ? fmt(departure.value) : 'Abreise';
+    document.getElementById('barArrivalLabel').textContent = arrival.value ? fmt(arrival.value) : (window.GipfelI18n?window.GipfelI18n.t('barArrival'):'Anreise');
+    document.getElementById('barDepartureLabel').textContent = departure.value ? fmt(departure.value) : (window.GipfelI18n?window.GipfelI18n.t('barDeparture'):'Abreise');
     buchen.href = (arrival.value && departure.value)
       ? `boeken.html?arrival=${arrival.value}&departure=${departure.value}` : 'boeken.html';
     const q = new URLSearchParams();
@@ -83,7 +83,7 @@
     nav.classList.toggle('open', open);
     backdrop?.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Sluit navigatie' : 'Open navigatie');
+    toggle.setAttribute('aria-label', open ? (window.GipfelI18n?window.GipfelI18n.t('navClose'):'Sluit navigatie') : (window.GipfelI18n?window.GipfelI18n.t('navOpen'):'Open navigatie'));
     nav.setAttribute('aria-hidden', String(!open));
     if (open) nav.removeAttribute('inert'); else nav.setAttribute('inert', '');
     document.body.style.overflow = open ? 'hidden' : '';

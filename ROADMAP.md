@@ -457,3 +457,7 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [x] Juridische pagina's uit GL_AGB_v1.2_12-2026.docx: AGB,
   Datenschutz & Cookies, Impressum, Hausordnung + PDF-download;
   footer- en stap-3-links gekoppeld. Open: FAQ-pagina.
+- [ ] Taalkeuze NL/DE/EN: volledige uitrol als proof klaar (alle 9
+  pagina's DE+EN, wereldbol overal, JS-/backend-taal, sitemap-
+  hreflang; zie ARCHITECTURE.md). Nog te doen: akkoord + merge,
+  daarna SiteGround-deploy incl. api/ en testboeking per taal.

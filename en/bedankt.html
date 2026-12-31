@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Your payment is complete and your booking at Gipfel Lodge is confirmed.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F2EFE8">
+<link rel="icon" href="../site_manifest/favicon_website/favicon.ico" sizes="any">
+<link rel="icon" href="../site_manifest/favicon_website/favicon.svg" type="image/svg+xml">
+<title>Payment complete — Gipfel Lodge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/beschikbaarheid.css?v=20261229-booking-step3-proof">
+<link rel="stylesheet" href="../assets/css/chrome.css?v=20261231-footer-lijn-320">
+<link rel="stylesheet" href="../assets/css/booking-flow.css?v=20261230-guestid-submit">
+<link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/bedankt.html">
+<link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/bedankt.html">
+<link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/bedankt.html">
+<link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/bedankt.html">
+</head>
+<body class="availability-page booking-flow-page thanks-page chrome-menu-standalone">
+<!-- Payment-completed page: guest lands here after Mollie checkout.
+     Summary + GuestID link come from sessionStorage (set by boeking.js
+     before the Mollie redirect); without it, no amounts are shown and
+     the confirmation e-mail / GuestID mail link is the fallback. -->
+<svg class="button-shape-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="gipfelRoundedHex" clipPathUnits="objectBoundingBox">
+      <path d="M .116 0 L .884 0 Q .9 0 .908 .035 L .99 .465 Q 1 .5 .99 .535 L .908 .965 Q .9 1 .884 1 L .116 1 Q .1 1 .092 .965 L .01 .535 Q 0 .5 .01 .465 L .092 .035 Q .1 0 .116 0 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+<header class="topbar is-scrolled"><div class="topbar-inner"><div class="lang-globe"><button class="lang-globe-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langGlobePanel" aria-label="Choose language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg><span class="lang-globe-code">EN</span></button><nav class="lang-globe-panel" id="langGlobePanel" aria-label="Taal / Sprache / Language" hidden><a href="../nl/bedankt.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands<span aria-hidden="true">✓</span></a><a href="../de/bedankt.html" hreflang="de" lang="de" data-lang="de">Deutsch<span aria-hidden="true">✓</span></a><a href="../en/bedankt.html" hreflang="en" lang="en" data-lang="en" class="is-active" aria-current="true">English<span aria-hidden="true">✓</span></a></nav></div>
+<a class="topbar-logo-left" href="index.html" aria-label="Gipfel Lodge — to the homepage"><span class="logo-word">Gipfel</span><img src="../assets/images/logo-Topbar.png" alt=""><span class="logo-word">Lodge</span></a>
+<ol class="booking-steps" aria-label="Booking completed">
+    <li class="is-done"><span class="step-dot" aria-hidden="true">&#10003;</span><span class="sr-only">Step 1 completed: date chosen</span></li>
+    <li class="step-line" aria-hidden="true"></li>
+    <li class="is-done"><span class="step-dot" aria-hidden="true">&#10003;</span><span class="sr-only">Step 2 completed: stay chosen</span></li>
+    <li class="step-line" aria-hidden="true"></li>
+    <li class="is-done"><span class="step-dot" aria-hidden="true">&#10003;</span><span class="sr-only">Step 3 completed: details and payment</span></li>
+  </ol><div class="topbar-right">
+<button class="menu-trigger" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span class="menu-trigger-label">Menu</span><span class="menu-circle" aria-hidden="true"><span></span><span></span></span></button></div>
+<nav class="nav chrome-nav" id="navigation" aria-label="Main navigation" aria-hidden="true" inert><span class="nav-eyebrow">Discover Gipfel Lodge</span><div class="nav-menu-items">
+<div class="nav-group nav-group-single"><a class="nav-primary-link" href="index.html">Home</a></div>
+<details class="nav-group"><summary><a class="nav-primary-link" href="der-gipfel-lodge.html">The Lodge</a></summary><ul class="nav-submenu"><li><a href="der-gipfel-lodge.html#de-lodge">Overview</a></li><li><a href="der-gipfel-lodge.html#uitrusting">Amenities</a></li><li><a href="der-gipfel-lodge.html#galerie">Gallery</a></li></ul></details>
+<details class="nav-group"><summary><a class="nav-primary-link" href="activiteiten.html">Activities / Region</a></summary><ul class="nav-submenu"><li><a href="activiteiten.html?seizoen=winter">Winter</a></li><li><a href="activiteiten.html?seizoen=zomer">Summer</a></li></ul></details>
+<details class="nav-group"><summary><a class="nav-primary-link" href="gastronomie.html">Dining</a></summary><ul class="nav-submenu"><li><a href="gastronomie.html#berghutten">Mountain huts</a></li><li><a href="gastronomie.html#restaurants">Restaurants</a></li></ul></details><details class="nav-group"><summary><span class="nav-primary-label">Info / Service</span></summary><ul class="nav-submenu"><li><a href="mailto:info@gipfellodge.at">Contact</a></li></ul></details>
+</div><span class="nav-footnote"><span>Eben im Pongau · Austria</span></span></nav>
+</div></header>
+<div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+<main class="flow-main">
+  <article class="flow-card thanks-card">
+    <img class="thanks-photo" src="../assets/images/pictures/readingcorner.webp" alt="Reading corner with two armchairs and mountain views at Gipfel Lodge">
+    <div class="thanks-body">
+      <div class="thanks-check" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h1>Payment complete</h1>
+      <p class="lead">Thank you — your deposit has been received and your stay at Gipfel Lodge is confirmed. You will receive the confirmation with all the details by email. The remaining balance is payable before arrival via the payment link in GuestID.</p>
+
+      <ul class="summary-lines thanks-summary" id="thanksSummary" aria-label="Summary of your booking" hidden>
+        <li><span>Stay</span><span>Gipfel Lodge Eben - Flachau</span></li>
+        <li><span>Arrival</span><span id="thanksArrival"></span></li>
+        <li><span>Departure</span><span id="thanksDeparture"></span></li>
+        <li><span>Guests</span><span id="thanksPersons"></span></li>
+        <li><span>Total</span><span id="thanksTotal"></span></li>
+        <li class="is-due"><span>Deposit paid</span><span id="thanksDeposit"></span></li>
+        <li><span>Remaining balance &mdash; payable before arrival via GuestID</span><span id="thanksRemainder"></span></li>
+      </ul>
+
+      <div class="thanks-actions">
+        <a class="submit-button is-guestid" id="guestIdButton" href="#" rel="noopener" hidden>View your booking in GuestID</a>
+        <a class="submit-button" href="index.html">Back to home</a>
+        <a class="submit-button is-secondary" href="index.html#lodge">Explore the lodge</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<div class="footer-wood-region"><div class="footer-mountain-edge" aria-hidden="true"></div>
+<footer class="footer" aria-label="Footer">
+  <div class="footer-desktop">
+    <a class="footer-logo footer-desktop-logo" href="index.html" aria-label="Gipfel Lodge — to the homepage"><span>Gipfel</span><img src="../assets/images/logo-Topbar.png" alt="" loading="lazy"><span>Lodge</span></a>
+    <p class="footer-desktop-company">Gipfel Invest GmbH</p>
+    <p class="footer-desktop-address">Ober-Reinbach 23/13 &middot; 5600 St. Johann im Pongau &middot; &Ouml;sterreich</p>
+    <p class="footer-desktop-contact">
+      <a href="tel:+31624642393"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+31 6 2464 2393</a>
+      <a href="mailto:info@gipfellodge.at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@gipfellodge.at</a>
+    </p>
+    <nav class="footer-desktop-links" aria-label="Footer">
+      <a href="der-gipfel-lodge.html#galerie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Gallery</a>
+      <a href="https://www.instagram.com/gipfellodge" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <span class="is-inactive" aria-label="Facebook coming soon" title="Facebook coming soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H9.5v3H12v7h2.5z"/></svg>Facebook</span>
+    </nav>
+    <nav class="footer-desktop-legal" aria-label="Legal">
+      <a href="../allgemeine-bedingungen.html">Terms &amp; Conditions</a>
+      <a href="../datenschutz-cookies.html">Privacy &amp; Cookies</a>
+      <a href="../impressum.html">Imprint</a>
+      <a href="../hausordnung.html">House Rules</a>
+      <a href="#" title="FAQ page coming soon">FAQ</a>
+    </nav>
+    <p class="footer-desktop-copy">&copy; 2026 Gipfel Lodge &middot; Eben im Pongau &middot; Salzburger Land &middot; Austria</p>
+  </div>
+  <div class="footer-main">
+    <div class="footer-col">
+      <a class="footer-logo" href="index.html" aria-label="Gipfel Lodge — to the homepage"><span>Gipfel</span><img src="../assets/images/logo-Topbar.png" alt="" loading="lazy"><span>Lodge</span></a>
+      <p class="footer-tagline">Peace &amp; luxury in the Alps, in Eben im Pongau near Flachau.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <p>Gipfel Invest GmbH<br>Ober-Reinbach 23/13<br>5600 St. Johann im Pongau · Österreich</p>
+      <p><a href="tel:+31624642393">+31 6 2464 2393</a></p>
+      <a href="mailto:info@gipfellodge.at">info@gipfellodge.at</a>
+    </div>
+    <nav class="footer-col" aria-label="Legal">
+      <h3>Legal</h3>
+      <a href="../allgemeine-bedingungen.html">Terms &amp; Conditions</a>
+      <a href="../datenschutz-cookies.html">Privacy &amp; Cookies</a>
+      <a href="../impressum.html">Imprint</a>
+      <a href="../hausordnung.html">House Rules</a>
+      <a href="#" title="FAQ page coming soon">FAQ</a>
+    </nav>
+    <div class="footer-col">
+      <h3>Follow us</h3>
+      <div class="social-row">
+        <a class="social-circle" href="https://www.instagram.com/gipfellodge" target="_blank" rel="noopener noreferrer" aria-label="Gipfel Lodge on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg></a>
+        <span class="social-circle is-inactive" aria-label="Facebook coming soon" title="Facebook coming soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H9.5v3H12v7h2.5z"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottombar">
+    <span>&copy; <span id="year">2026</span> Gipfel Lodge</span>
+    <span>Eben im Pongau · Salzburger Land · Austria</span>
+  </div>
+</footer></div>
+<script>
+(function () {
+  var data = null;
+  try { data = JSON.parse(sessionStorage.getItem("gipfelBookingSummary") || "null"); } catch (e) {}
+  if (!data) return;
+  var lang = (document.documentElement.lang || "nl").slice(0, 2);
+  var locale = { nl: "nl-NL", de: "de-AT", en: "en-GB" }[lang] || "nl-NL";
+  var fromUntil = { nl: [", from 15:00", ", until 10:00"],
+    de: [", ab 15.00 Uhr", ", bis 10.00 Uhr"],
+    en: [", from 3.00 pm", ", until 10.00 am"] }[lang] || [", from 15:00", ", until 10:00"];
+  var euro = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" });
+  var fmt = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  function date(iso) {
+    var p = String(iso || "").split("-").map(Number);
+    return p.length === 3 ? fmt.format(new Date(p[0], p[1] - 1, p[2])) : "";
+  }
+  if (data.arrival && data.departure && data.total != null) {
+    document.getElementById("thanksArrival").textContent = date(data.arrival) + fromUntil[0];
+    document.getElementById("thanksDeparture").textContent = date(data.departure) + fromUntil[1];
+    document.getElementById("thanksPersons").textContent = data.persons;
+    document.getElementById("thanksTotal").textContent = euro.format(Number(data.total));
+    document.getElementById("thanksDeposit").textContent = euro.format(Number(data.deposit));
+    document.getElementById("thanksRemainder").textContent = euro.format(Number(data.remainder));
+    document.getElementById("thanksSummary").hidden = false;
+  }
+  /* Only link to a validated MyTourist https URL (no open redirect). */
+  try {
+    var url = new URL(data.guestIdUrl);
+    if (url.protocol === "https:" &&
+        (url.hostname === "mytourist.cloud" || url.hostname.endsWith(".mytourist.cloud"))) {
+      var button = document.getElementById("guestIdButton");
+      button.href = url.href;
+      button.hidden = false;
+    }
+  } catch (e) { /* no button; guest gets the GuestID link by e-mail */ }
+})();
+</script>
+<script src="../assets/js/i18n.js?v=20261231-taaluitrol" defer></script>
+<script src="../assets/js/chrome.js?v=20261231-aanvraag" defer></script>
+<script src="../assets/js/lang.js?v=20261231-taalbol" defer></script>
+</body></html>
