@@ -1,0 +1,25 @@
+/* Aanvraagpagina — Onkl-structuur in Gipfel-huisstijl */
+.aanvraag-hero{min-height:min(72svh,640px)}
+.aanvraag-wrap{max-width:860px}
+.aanvraag-card{background:var(--color-ivory,#FBF9F4);border:1px solid var(--color-travertine,#D7CABB);border-bottom:3px solid var(--color-natural-oak,#A88B6B);border-radius:8px;padding:34px 36px 30px;margin:0 0 26px}
+.aanvraag-card legend{font:500 clamp(28px,3.4vw,38px)/1.1 var(--serif);color:var(--color-stone-charcoal,#383936);padding:0 14px 0 0}
+.aanvraag-step{font:600 12px var(--sans);letter-spacing:.22em;color:var(--color-natural-oak,#A88B6B);vertical-align:super;margin-right:10px}
+.aanvraag-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-top:8px}
+.aanvraag-field label{display:block;font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--color-warm-graphite,#65615B);margin-bottom:9px}
+.aanvraag-field input[type="date"],.aanvraag-field input[type="text"],.aanvraag-field input[type="email"],.aanvraag-field input[type="tel"],.aanvraag-field select,.aanvraag-field textarea{width:100%;font:400 15px var(--sans);color:var(--color-stone-charcoal,#383936);background:#fff;border:1px solid var(--color-travertine,#D7CABB);border-radius:8px;padding:14px 16px;box-sizing:border-box}
+.aanvraag-field textarea{resize:vertical;line-height:1.6}
+.aanvraag-field input:focus,.aanvraag-field select:focus,.aanvraag-field textarea:focus{outline:3px solid var(--color-natural-oak,#A88B6B);outline-offset:1px;border-color:var(--color-natural-oak,#A88B6B)}
+.aanvraag-field.is-invalid input,.aanvraag-field.is-invalid select{border-color:#B4553F;background:#FDF3F0}
+.aanvraag-error{display:none;color:#B4553F;font-size:13px;margin:7px 0 0}
+.aanvraag-field.is-invalid .aanvraag-error{display:block}
+.aanvraag-check{display:flex;align-items:end;padding-bottom:14px}
+.aanvraag-check label{display:flex;gap:10px;align-items:center;font:400 15px var(--sans);letter-spacing:0;text-transform:none;color:var(--color-stone-charcoal,#383936);margin:0;cursor:pointer}
+.aanvraag-check input{width:20px;height:20px;accent-color:var(--color-natural-oak,#A88B6B);margin:0}
+.aanvraag-nights{color:var(--color-natural-oak,#A88B6B);font-weight:600;font-size:14px;margin:16px 0 0;min-height:1em}
+.aanvraag-privacy{color:var(--color-warm-graphite,#65615B);font-size:14px;margin:6px 0 10px}
+.aanvraag-proof{color:var(--color-warm-graphite,#65615B);font-size:13px;font-style:italic;margin:0 0 28px}
+.aanvraag-actions{display:flex;gap:14px;flex-wrap:wrap}
+.aanvraag-actions .btn{border-radius:999px;border-color:var(--color-stone-charcoal,#383936);color:var(--color-stone-charcoal,#383936);cursor:pointer}
+.aanvraag-actions .btn.primary{background:var(--color-natural-oak,#A88B6B);border-color:var(--color-natural-oak,#A88B6B)}
+.aanvraag-status{color:var(--color-stone-charcoal,#383936);font-size:14px;margin:18px 0 0}
+@media(max-width:640px){.aanvraag-grid{grid-template-columns:1fr}.aanvraag-card{padding:26px 22px 22px}.aanvraag-hero{min-height:78svh}}
