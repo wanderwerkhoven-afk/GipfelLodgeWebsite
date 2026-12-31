@@ -59,9 +59,10 @@
     document.getElementById('barDepartureLabel').textContent = departure.value ? fmt(departure.value) : 'Abreise';
     buchen.href = (arrival.value && departure.value)
       ? `boeken.html?arrival=${arrival.value}&departure=${departure.value}` : 'boeken.html';
-    const body = (arrival.value || departure.value)
-      ? `&body=${encodeURIComponent(`Anreise: ${arrival.value ? fmt(arrival.value) : '-'}\nAbreise: ${departure.value ? fmt(departure.value) : '-'}\n`)}` : '';
-    anfragen.href = `mailto:info@gipfellodge.at?subject=Aanvraag%20verblijf%20Gipfel%20Lodge${body}`;
+    const q = new URLSearchParams();
+    if (arrival.value) q.set('arrival', arrival.value);
+    if (departure.value) q.set('departure', departure.value);
+    anfragen.href = 'aanvraag.html' + (q.toString() ? `?${q}` : '');
   }
   [arrival, departure].forEach((el) => {
     el.addEventListener('change', update);
