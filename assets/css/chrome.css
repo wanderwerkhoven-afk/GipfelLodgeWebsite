@@ -402,3 +402,18 @@ a.btn.booking-cta-button{
   .footer-desktop-copy{margin:52px 0 0;padding-top:22px;border-top:1px solid var(--footer-rule);
     width:100%;font-size:12px;color:rgba(240,232,223,.7)}
 }
+
+/* ---------- Footer scheidingslijn subtieler 2026-12-31 ----------
+   Geen volle breedte meer: gecentreerde lijn (320px),
+   lagere dekking, mobiel (.footer-bottombar) en desktop
+   (.footer-desktop-copy). */
+.footer-bottombar{position:relative;border-top:none}
+.footer-bottombar::before{content:"";position:absolute;top:0;left:50%;
+  transform:translateX(-50%);width:320px;height:1px;
+  background:rgba(255,249,241,.22)}
+@media(min-width:761px){
+  .footer-desktop-copy{position:relative;border-top:none}
+  .footer-desktop-copy::before{content:"";position:absolute;top:0;left:50%;
+    transform:translateX(-50%);width:320px;height:1px;
+    background:rgba(255,249,241,.22)}
+}
