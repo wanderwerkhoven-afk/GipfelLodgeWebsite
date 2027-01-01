@@ -1,5 +1,5 @@
 # Gipfel Lodge
-> Luxury 135 m2 chalet at Niedernfritzerstraße 24d, 5531 Eben im Pongau, Salzburgerland, Austria (47.4191399, 13.3702353), near Flachau and Ski amade (760 km of pistes), for 2-10 guests. 4 bedrooms, 3 bathrooms, private sauna, terrace, garden, 2 covered parking spaces, bread roll service at the door (order before 19:00 via semmeln.at). Check-in 16:00-20:00. Pets are not allowed. Book direct with the owner. Contact: info@gipfellodge.at, +31 6 2464 2393.
+> Luxury 135 m2 chalet at Niedernfritzerstraße 24d, 5531 Eben im Pongau, Salzburgerland, Austria (47.4191399, 13.3702353), near Flachau and Ski amade (760 km of pistes), for 2-10 guests. 3 bedrooms, 3 bathrooms, private sauna, terrace, garden, 2 covered parking spaces, bread roll service at the door (order before 19:00 via semmeln.at). Check-in 16:00-20:00. Pets are not allowed. Book direct with the owner. Contact: info@gipfellodge.at, +31 6 2464 2393.
 ## Pages
 - [Home NL](https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/) - [Home DE](https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/) - [Home EN](https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/)
 - [The lodge](https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/der-gipfel-lodge.html)
