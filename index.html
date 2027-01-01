@@ -35,7 +35,7 @@
 <title>Luxe chalet in Eben bij Flachau voor 10 personen | Gipfel Lodge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/home.css?v=20261231-galerij-knop">
+<link rel="stylesheet" href="assets/css/home.css?v=20270101-home-lightbox">
 <link rel="stylesheet" href="assets/css/chrome.css?v=20270101-menu-smal">
 <link rel="preload" as="image" href="assets/images/textures/footer-barnwood-vertical.png">
 <link rel="stylesheet" href="assets/css/splash.css?v=20261231-splash-slomer">
@@ -169,12 +169,21 @@
     <div class="gallery-more"><a class="btn primary" href="der-gipfel-lodge.html#galerie">Zie gehele galerij</a></div>
   </div>
 </section>
-<dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Vergrote lodgefoto" aria-describedby="galleryLightboxTitle">
-  <button class="lightbox-close" type="button" aria-label="Sluit foto" id="galleryLightboxClose">×</button>
-  <figure class="lightbox-figure">
-    <img id="galleryLightboxImage" alt="">
-    <figcaption id="galleryLightboxTitle"></figcaption>
-  </figure>
+<dialog class="lodge-photo-dialog" id="lodgePhotoDialog" aria-label="Fotogalerij van Gipfel Lodge">
+<div class="lodge-photo-dialog-shell">
+  <header class="lodge-photo-dialog-top"><span>Gipfel Lodge · Fotogalerij</span><span class="lodge-photo-dialog-counter" aria-live="polite">1 / 6</span><button class="lodge-photo-dialog-close" type="button" aria-label="Sluit fotogalerij"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button></header>
+  <div class="lodge-photo-dialog-stage">
+    <button class="lodge-photo-dialog-nav lodge-photo-dialog-prev" type="button" aria-label="Vorige foto"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
+    <figure><img class="lodge-photo-dialog-image" alt=""><figcaption class="lodge-photo-dialog-caption"></figcaption></figure>
+    <button class="lodge-photo-dialog-nav lodge-photo-dialog-next" type="button" aria-label="Volgende foto"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <div class="lodge-photo-dialog-mobile-controls" aria-label="Fotobediening">
+    <button class="lodge-photo-dialog-mobile-prev" type="button" aria-label="Vorige foto"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
+    <button class="lodge-photo-dialog-save" type="button" aria-label="Afbeelding opslaan"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg><span>Afbeelding opslaan</span></button>
+    <button class="lodge-photo-dialog-mobile-next" type="button" aria-label="Volgende foto"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <p class="lodge-photo-dialog-hint">Veeg of gebruik de pijlen om meer foto's te bekijken</p>
+</div>
 </dialog>
 <section class="facilities-section" id="facilities" aria-labelledby="facilitiesTitle">
   <div class="wrap facilities-layout">
@@ -296,7 +305,8 @@
   </div>
 </footer></div>
 <script src="assets/js/i18n.js?v=20261231-taaluitrol" defer></script>
-<script src="assets/js/home.js?v=20261231-splash-slomer" defer></script>
+<script src="assets/js/home.js?v=20270101-home-lightbox" defer></script>
+<script src="assets/js/lodge-gallery.js?v=20270101-home-lightbox" defer></script>
 <script src="assets/js/splash.js?v=20261231-splash-slomer" defer></script>
 <div class="booking-bar" id="bookingBar" role="region" aria-label="Snel boeken of aanvragen">
   <label class="bar-action bar-date" for="barArrival"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="barArrivalLabel">Anreise</span><input type="date" id="barArrival" aria-label="Anreise"></label>

@@ -2,17 +2,17 @@
 (()=>{
 'use strict';
 const dialog=document.getElementById('lodgePhotoDialog');
-const gallery=document.querySelector('.lodge-gallery-mosaic');
+const gallery=document.querySelector('.lodge-gallery-mosaic, .gallery--mosaic');
 const overview=document.querySelector('.lodge-photo-overview');
-if(!dialog||!gallery||!overview||typeof dialog.showModal!=='function')return;
+if(!dialog||!gallery||typeof dialog.showModal!=='function')return;
 const image=dialog.querySelector('.lodge-photo-dialog-image');
 const caption=dialog.querySelector('.lodge-photo-dialog-caption');
 const counter=dialog.querySelector('.lodge-photo-dialog-counter');
 const prev=dialog.querySelector('.lodge-photo-dialog-prev');
 const next=dialog.querySelector('.lodge-photo-dialog-next');
 const closeButton=dialog.querySelector('.lodge-photo-dialog-close');
-const sources=[...gallery.querySelectorAll('.lodge-photo-button'),...overview.querySelectorAll('.lodge-photo-button')];
-const photos=sources.map(button=>({button,src:button.dataset.photo,caption:button.dataset.caption||'Gipfel Lodge',alt:button.querySelector('img')?.alt||'Gipfel Lodge'})).filter(item=>item.src);
+const sources=[...gallery.querySelectorAll('.lodge-photo-button, .gallery-trigger'),...(overview?overview.querySelectorAll('.lodge-photo-button'):[])];
+const photos=sources.map(button=>({button,src:button.dataset.photo||button.querySelector('img')?.currentSrc||button.querySelector('img')?.src,caption:button.dataset.caption||button.querySelector('span')?.textContent?.trim()||'Gipfel Lodge',alt:button.querySelector('img')?.alt||'Gipfel Lodge'})).filter(item=>item.src);
 if(!photos.length)return;
 let current=0,opener=null,opening=false,closing=false,motion=null,touchStart=null,backgroundTap=null,suppressOverlayClick=false;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,6 +51,7 @@ async function animate(frames,duration){
   if(motion===active){active.cancel();motion=null}
 }
 function display(index){
+  image.classList.remove('is-zoomed');
   current=(index+photos.length)%photos.length;
   const item=photos[current];
   image.src=item.src;image.alt=item.alt;caption.textContent=item.caption;
@@ -58,7 +59,7 @@ function display(index){
 }
 async function open(button){
   if(opening||closing||dialog.open)return;
-  const index=photos.findIndex(item=>item.src===button.dataset.photo);
+  const index=photos.findIndex(item=>item.button===button);
   if(index<0)return;
   opening=true;opener=button;display(index);
   dialog.classList.remove('is-closing','is-visible');
@@ -92,7 +93,7 @@ function move(step){
   display(current+step);
   if(!reduced.matches)image.animate([{opacity:.65},{opacity:1}],{duration:180,easing:'ease-out'});
 }
-document.querySelectorAll('.lodge-photo-button').forEach(button=>button.addEventListener('click',()=>{void open(button)}));
+sources.forEach(button=>button.addEventListener('click',()=>{void open(button)}));
 prev.addEventListener('click',()=>move(-1));
 next.addEventListener('click',()=>move(1));
 dialog.querySelector('.lodge-photo-dialog-mobile-prev')?.addEventListener('click',()=>move(-1));
@@ -109,6 +110,7 @@ dialog.querySelector('.lodge-photo-dialog-save')?.addEventListener('click',()=>{
   a.remove();
 });
 closeButton.addEventListener('click',()=>{void close()});
+image.addEventListener('click',()=>{image.classList.toggle('is-zoomed')});
 // A tap on any empty part of the overlay closes it, without intercepting
 // the photo, caption, counter or navigation controls.
 function isEmptyOverlayTarget(target){
