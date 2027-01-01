@@ -12,7 +12,22 @@ const prev=dialog.querySelector('.lodge-photo-dialog-prev');
 const next=dialog.querySelector('.lodge-photo-dialog-next');
 const closeButton=dialog.querySelector('.lodge-photo-dialog-close');
 const sources=[...gallery.querySelectorAll('.lodge-photo-button, .gallery-trigger'),...(overview?overview.querySelectorAll('.lodge-photo-button'):[])];
-const photos=sources.map(button=>({button,src:button.dataset.photo||button.querySelector('img')?.currentSrc||button.querySelector('img')?.src,caption:button.dataset.caption||button.querySelector('span')?.textContent?.trim()||'Gipfel Lodge',alt:button.querySelector('img')?.alt||'Gipfel Lodge'})).filter(item=>item.src);
+/* Homepage: browse the full Der gallery set (45 photos, same order) from the
+   embedded data block, starting at the clicked homepage photo. */
+const galleryData=document.getElementById('lodgeGalleryData');
+let photos=null;
+if(galleryData){
+  try{
+    const items=JSON.parse(galleryData.textContent);
+    if(Array.isArray(items)&&items.length){
+      photos=items.filter(item=>item&&item.src).map(item=>({button:null,src:item.src,caption:item.caption||'Gipfel Lodge',alt:item.caption||'Gipfel Lodge'}));
+    }
+  }catch(e){photos=null}
+}
+if(!photos){
+  photos=sources.map(button=>({button,src:button.dataset.photo||button.querySelector('img')?.currentSrc||button.querySelector('img')?.src,caption:button.dataset.caption||button.querySelector('span')?.textContent?.trim()||'Gipfel Lodge',alt:button.querySelector('img')?.alt||'Gipfel Lodge'})).filter(item=>item.src);
+}
+const normalizeSrc=src=>{try{return decodeURIComponent(String(src||'')).replace(/^(\.\.\/)+/,'').split('?')[0]}catch(e){return String(src||'')}};
 if(!photos.length)return;
 let current=0,opener=null,opening=false,closing=false,motion=null,touchStart=null,backgroundTap=null,suppressOverlayClick=false;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -59,8 +74,12 @@ function display(index){
 }
 async function open(button){
   if(opening||closing||dialog.open)return;
-  const index=photos.findIndex(item=>item.button===button);
-  if(index<0)return;
+  let index=photos.findIndex(item=>item.button===button);
+  if(index<0){
+    const clicked=normalizeSrc(button.dataset.photo||button.querySelector('img')?.getAttribute('src'));
+    index=photos.findIndex(item=>normalizeSrc(item.src)===clicked);
+  }
+  if(index<0)index=0;
   opening=true;opener=button;display(index);
   dialog.classList.remove('is-closing','is-visible');
   dialog.classList.add('is-entering');
