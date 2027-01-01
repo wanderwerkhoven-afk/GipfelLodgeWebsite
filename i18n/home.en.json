@@ -478,5 +478,29 @@
  [
   "Familievakantie zomer",
   "Family summer holiday"
+ ],
+ [
+  "Wintersport Flachau",
+  "Ski holiday Flachau"
+ ],
+ [
+  "Groepsvakantie Alpen",
+  "Group holiday Alps"
+ ],
+ [
+  "Zomervakantie Salzburgerland",
+  "Summer holiday Salzburgerland"
+ ],
+ [
+  "<span class=\"footer-ontdek-title\">Ontdek</span>",
+  "<span class=\"footer-ontdek-title\">Discover</span>"
+ ],
+ [
+  "<h3>Ontdek</h3>",
+  "<h3>Discover</h3>"
+ ],
+ [
+  "aria-label=\"Ontdek\"",
+  "aria-label=\"Discover\""
  ]
 ]

@@ -467,3 +467,14 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [x] Datenschutz-tekst gecorrigeerd naar werkelijkheid (geen cookies/
   trackers/banner, alleen Mollie, aanvraag als mailto, Google Fonts/
   hotlinks vermeld); PDF opnieuw gegenereerd.
+- [x] Huisdieren-correctie: niet toegestaan (FAQ, schema petsAllowed
+  false, llms.txt, familie-landingspagina; AGB/Hausordnung klopten al).
+- [x] SEO-landingspagina's uitgebreid naar 6 (wintersport Flachau,
+  sauna, 10 personen, groepsvakantie, familievakantie zomer,
+  zomervakantie Salzburgerland) NL/DE/EN met eigen slugs; footer
+  heeft eigen Ontdek-blok (desktop + mobiel), legal-rij weer puur
+  juridisch + FAQ.
+- [x] Landing-titles/H1/meta aangepast op Google Trends (NL
+  wintersport Flachau, DE Chalet mit Sauna voorop, Snow Space
+  Salzburg in wintersporttekst, Ferienhaus als DE-synoniem,
+  Flachau zwaarder dan Ski amadé/Alpen bij 10 personen/groep).

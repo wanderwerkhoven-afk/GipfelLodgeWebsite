@@ -232,6 +232,69 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/familievakantie-eben-zomer.html"/>
   </url>
   <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/wintersport-chalet-flachau.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/wintersport-chalet-flachau.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/skiurlaub-chalet-flachau.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/ski-chalet-flachau.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/wintersport-chalet-flachau.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/skiurlaub-chalet-flachau.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/wintersport-chalet-flachau.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/skiurlaub-chalet-flachau.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/ski-chalet-flachau.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/wintersport-chalet-flachau.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/ski-chalet-flachau.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/wintersport-chalet-flachau.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/skiurlaub-chalet-flachau.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/ski-chalet-flachau.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/wintersport-chalet-flachau.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/groepsvakantie-alpen.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/groepsvakantie-alpen.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/gruppenurlaub-alpen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/group-holiday-alps.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/groepsvakantie-alpen.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/gruppenurlaub-alpen.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/groepsvakantie-alpen.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/gruppenurlaub-alpen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/group-holiday-alps.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/groepsvakantie-alpen.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/group-holiday-alps.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/groepsvakantie-alpen.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/gruppenurlaub-alpen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/group-holiday-alps.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/groepsvakantie-alpen.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/zomervakantie-salzburgerland.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/zomervakantie-salzburgerland.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/sommerurlaub-salzburgerland.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/summer-holiday-salzburgerland.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/zomervakantie-salzburgerland.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/sommerurlaub-salzburgerland.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/zomervakantie-salzburgerland.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/sommerurlaub-salzburgerland.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/summer-holiday-salzburgerland.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/zomervakantie-salzburgerland.html"/>
+  </url>
+  <url>
+    <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/summer-holiday-salzburgerland.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/zomervakantie-salzburgerland.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/de/sommerurlaub-salzburgerland.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/summer-holiday-salzburgerland.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/zomervakantie-salzburgerland.html"/>
+  </url>
+  <url>
     <loc>https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/allgemeine-bedingungen.html</loc>
   </url>
   <url>
