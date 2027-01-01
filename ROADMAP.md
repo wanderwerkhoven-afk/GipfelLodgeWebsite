@@ -494,3 +494,4 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
   taalnamen/cognaten.
 - [x] Correctie: 4 slaapkamers & 3 badkamers site-breed (KPI, schema, meta, FAQ, llms.txt); DE-verdiepingnamen Erdgeschoss/Obergeschoss/Dachgeschoss.
 - [x] Verdiepinglabel begane grond: Ontspanning/Entspannung/Relaxation -> Entree/Entrée/Entrance (Der-pagina NL/DE/EN + i18n).
+- [x] Verder-ontdekken-blok gestyled via chrome.css (act-section/act-head basisstijl; Der laadt geen activiteiten.css).
