@@ -523,5 +523,20 @@
   "nl": "Volgende foto",
   "de": "Nächstes Foto",
   "en": "Next photo"
+ },
+ "showPhoto": {
+  "nl": "Toon foto {n} van {total}",
+  "de": "Foto {n} von {total} anzeigen",
+  "en": "Show photo {n} of {total}"
+ },
+ "imageOf": {
+  "nl": "Afbeelding {n} van {total}",
+  "de": "Bild {n} von {total}",
+  "en": "Image {n} of {total}"
+ },
+ "guestFallback": {
+  "nl": "Gast",
+  "de": "Gast",
+  "en": "Guest"
  }
 }

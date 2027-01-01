@@ -53,7 +53,7 @@ function bindStepper(minus, plus, output) {
   plus.addEventListener("click", () => personsState.set(personsState.value + 1));
   personsState.onChange((persons) => {
     output.textContent = persons;
-    output.setAttribute("aria-label", `${persons} ${persons === 1 ? "persoon" : "personen"}`);
+    output.setAttribute("aria-label", `${persons} ${personWord(persons)}`);
     minus.disabled = persons <= 1;
     plus.disabled = persons >= personsState.max;
   });
