@@ -493,3 +493,4 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
   Hercheck: 0 Nederlandse resten behalve eigennamen/adres/
   taalnamen/cognaten.
 - [x] Correctie: 4 slaapkamers & 3 badkamers site-breed (KPI, schema, meta, FAQ, llms.txt); DE-verdiepingnamen Erdgeschoss/Obergeschoss/Dachgeschoss.
+- [x] Verdiepinglabel begane grond: Ontspanning/Entspannung/Relaxation -> Entree/Entrée/Entrance (Der-pagina NL/DE/EN + i18n).
