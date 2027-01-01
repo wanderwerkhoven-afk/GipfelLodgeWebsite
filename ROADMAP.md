@@ -483,3 +483,12 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
   vanuit Eben, NL/DE/EN met eigen slugs, tabellen, FAQ,
   Article+FAQPage+Breadcrumb-schema, footer Ontdek + sitemap (52). CTA-vertaling DE/EN
   daarna gefixt (woordenboeken gids-restaurants/gids-skien).
+- [x] Volledige vertaal-audit DE+EN (proof, nog niet gepusht):
+  Nederlandse zin op Info & Services vertaald, breadcrumb-
+  schema-namen op 7 pagina's vertaald, homepage-schema
+  inLanguage + DE-amenities gecorrigeerd, alt/kaarttitel
+  Rodelen -> Rodeln (DE), footer-aria Fußzeile consistent,
+  hardcoded NL in home.js/beschikbaarheid.js via i18n,
+  legal-pagina's chrome (menu/footer/aria) Duits gemaakt.
+  Hercheck: 0 Nederlandse resten behalve eigennamen/adres/
+  taalnamen/cognaten.

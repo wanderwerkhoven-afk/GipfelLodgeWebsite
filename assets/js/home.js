@@ -10,7 +10,7 @@ const heroDots=slides.map((slide,i)=>{
   const dot=document.createElement('button');
   dot.type='button';
   dot.className='hero-dot';
-  dot.setAttribute('aria-label',`Toon foto ${i+1} van ${slides.length}`);
+  dot.setAttribute('aria-label',window.GipfelI18n?window.GipfelI18n.format('showPhoto',{n:i+1,total:slides.length}):`Toon foto ${i+1} van ${slides.length}`);
   dot.addEventListener('click',()=>goToSlide(i));
   dotsContainer?.appendChild(dot);
   return dot;
@@ -42,7 +42,7 @@ function show(n){
     slide.setAttribute('aria-hidden',String(i!==index));
   });
   heroDots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===index);dot.setAttribute('aria-current',i===index?'true':'false');});
-  if(slideStatus)slideStatus.textContent=`Afbeelding ${index+1} van ${slides.length}`;
+  if(slideStatus)slideStatus.textContent=window.GipfelI18n?window.GipfelI18n.format('imageOf',{n:index+1,total:slides.length}):`Afbeelding ${index+1} van ${slides.length}`;
 }
 const carouselInterval=5000;
 let carouselTimer=null;
@@ -202,7 +202,7 @@ document.querySelectorAll('.review-open-btn').forEach(button=>{
     if(!card)return;
     reviewOpener=button;
     const footer=card.querySelector('.review-card-footer');
-    reviewDialogName.textContent=footer?.querySelector('strong')?.textContent||'Gast';
+    reviewDialogName.textContent=footer?.querySelector('strong')?.textContent||(window.GipfelI18n?window.GipfelI18n.t('guestFallback'):'Gast');
     reviewDialogMeta.textContent=footer?.querySelector('span')?.textContent||'';
     reviewDialogPlatform.textContent=footer?.querySelector('small')?.textContent||'';
     reviewDialogQuote.textContent=card.querySelector('.review-original')?.textContent||'';
@@ -227,7 +227,7 @@ function setMenuOpen(open,{restoreFocus=false}={}){
   nav.classList.toggle('open',open);
   backdrop.classList.toggle('open',open);
   toggle.setAttribute('aria-expanded',String(open));
-  toggle.setAttribute('aria-label',open?'Sluit navigatie':'Open navigatie');
+  toggle.setAttribute('aria-label',window.GipfelI18n?window.GipfelI18n.t(open?'navClose':'navOpen'):(open?'Sluit navigatie':'Open navigatie'));
   nav.setAttribute('aria-hidden',String(!open));
   nav.inert=!open;
   if(open){nav.querySelector('a,summary')?.focus({preventScroll:true});}
