@@ -500,3 +500,4 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [x] `boeken.html` (root + nl/de/en) toont de MyTourist-widget (07370-78937-24081, language per taal) in de huisstijl-kaart, zelfde als het widget go-live pakket. Buchen/Boeken overal naar boeken.html, geen redirect naar beschikbaarheid.
 - Eigen flow (beschikbaarheid/boeking/bedankt, api/, calendar.js) blijft in de repo staan, geparkeerd tot Mollie de eigen website verifieert; alleen niet meer gelinkt vanuit boeken/bodembar.
 - Let op bij i18n-regeneratie: widget `language`-attribuut per taalmap handmatig controleren (nl/de/en).
+- [x] Boekpagina-layout hersteld (2027-01-01): leeshoek-fotoachtergrond, links terug-link/eyebrow/grote Cormorant-titel/tekst+mail, rechts ivory kaart met widget. calendar.css (eigen-flow overrides) van boeken.html (root + nl/de/en) gehaald; topbar/glazen pil/bodembar ongewijzigd.
