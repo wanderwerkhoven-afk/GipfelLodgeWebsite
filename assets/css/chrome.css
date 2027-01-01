@@ -464,3 +464,22 @@ a.btn.booking-cta-button{
   .topbar .nav.chrome-nav{right:12px;top:84px;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 100px);padding:26px 28px 22px;border-radius:20px}
   .chrome-nav .nav-primary-link,.chrome-nav .nav-primary-label{font-size:24px}
 }
+
+/* ---------- Verder ontdekken / act-blokken 2027-01-01 ----------
+   act-section/act-head stonden alleen in activiteiten.css; de Der-pagina
+   laadt die niet, waardoor het blok ongestyled was. Basisstijl nu in
+   chrome.css zodat elk act-blok overal huisstijl heeft. */
+.act-section{padding:96px 0}
+.act-section.taupe{background:var(--color-section-taupe,#E8E0D5)}
+.act-narrow{max-width:820px}
+.act-head{text-align:center;max-width:720px;margin:0 auto 52px}
+.act-eyebrow-dark{text-transform:uppercase;letter-spacing:.27em;font-size:11px;font-weight:600;color:var(--color-natural-oak,#A88B6B)}
+.act-head h2,.act-cta h2{font:400 clamp(40px,5vw,64px)/1.08 var(--serif);margin:16px 0 0;color:var(--color-stone-charcoal,#383936)}
+.act-head h2 em,.act-cta h2 em{font-style:italic}
+.act-head p{margin:22px auto 0;max-width:640px;color:var(--color-warm-graphite,#65615B);font-size:16px;line-height:1.65}
+.act-head p a{color:var(--color-stone-charcoal,#383936);text-decoration:underline;text-decoration-color:var(--color-natural-oak,#A88B6B);text-underline-offset:4px}
+.act-head p a:hover{color:var(--color-natural-oak,#A88B6B)}
+.act-cta{padding:110px 0;text-align:center;background:var(--color-limestone,#F2EFE8)}
+.act-cta p{color:var(--color-warm-graphite,#65615B);margin:20px auto 34px;max-width:520px}
+.act-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){.act-section{padding:72px 0}.act-cta{padding:80px 0}}
