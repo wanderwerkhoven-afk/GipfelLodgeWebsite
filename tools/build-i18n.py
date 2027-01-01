@@ -29,7 +29,18 @@ PAGES = {
     "bedankt.html": "bedankt",
     "faq.html": "faq",
     "info-service.html": "info",
+    "chalet-met-sauna-flachau.html": "landing-sauna",
+    "chalet-10-personen-ski-amade.html": "landing-10personen",
+    "familievakantie-eben-zomer.html": "landing-familie",
 }
+# landingspagina's: slug per taal (bron = NL-bestandsnaam)
+SLUGS = {
+    "chalet-met-sauna-flachau.html": {"nl": "chalet-met-sauna-flachau.html", "de": "chalet-mit-sauna-flachau.html", "en": "chalet-with-sauna-flachau.html"},
+    "chalet-10-personen-ski-amade.html": {"nl": "chalet-10-personen-ski-amade.html", "de": "chalet-10-personen-ski-amade.html", "en": "chalet-for-10-guests-ski-amade.html"},
+    "familievakantie-eben-zomer.html": {"nl": "familievakantie-eben-zomer.html", "de": "familienurlaub-eben-sommer.html", "en": "family-holiday-eben-summer.html"},
+}
+def slug(page, lang):
+    return SLUGS.get(page, {}).get(lang, page)
 NAMES = {"nl": "Taal kiezen: Nederlands", "de": "Sprache wählen: Deutsch",
          "en": "Choose language: English"}
 
@@ -61,7 +72,7 @@ def build(page, dictname, lang):
                 print(f"WAARSCHUWING {lang}/{page}: niet in bron: {real}", file=sys.stderr)
     s = s.replace('<html lang="nl">', f'<html lang="{html_lang}">')
     s = s.replace('content="nl_NL"', f'content="{og_locale}"')
-    suffix = "" if page == "index.html" else page
+    suffix = "" if page == "index.html" else slug(page, lang)
     s = re.sub(r'<link rel="canonical" href="[^"]*">',
                f'<link rel="canonical" href="{BASE}/{lang}/{suffix}">', s)
     s = s.replace(f'content="{BASE}/"', f'content="{BASE}/{lang}/"')
@@ -81,7 +92,11 @@ def build(page, dictname, lang):
                   f'<span class="lang-globe-code">{lang.upper()}</span>')
     s = s.replace('aria-label="Taal kiezen: Nederlands"',
                   f'aria-label="{NAMES[lang]}"')
-    out = ROOT / lang / page
+    # interne links naar landingspagina's: slug van deze taal
+    for src_page in SLUGS:
+        s = s.replace(f'href="{src_page}"', f'href="{slug(src_page, lang)}"')
+        s = s.replace(f'{BASE}/nl/{src_page}', f'{BASE}/{lang}/{slug(src_page, lang)}')
+    out = ROOT / lang / slug(page, lang)
     out.parent.mkdir(exist_ok=True)
     out.write_text(s)
     return len(s)
@@ -93,11 +108,12 @@ def sitemap():
             continue  # noindex boekingsflow
         suffix = "" if page == "index.html" else page
         alts = "".join(
-            f'    <xhtml:link rel="alternate" hreflang="{l}" href="{BASE}/{l}/{suffix}"/>\n'
+            f'    <xhtml:link rel="alternate" hreflang="{l}" href="{BASE}/{l}/{slug(page, l) if page != "index.html" else ""}"/>\n'
             for l in LANGS)
         alts += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{suffix}"/>\n'
         for lang in LANGS:
-            urls.append(f"  <url>\n    <loc>{BASE}/{lang}/{suffix}</loc>\n{alts}  </url>")
+            loc = "" if page == "index.html" else slug(page, lang)
+            urls.append(f"  <url>\n    <loc>{BASE}/{lang}/{loc}</loc>\n{alts}  </url>")
     for legal in LEGAL:
         urls.append(f"  <url>\n    <loc>{BASE}/{legal}</loc>\n  </url>")
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
