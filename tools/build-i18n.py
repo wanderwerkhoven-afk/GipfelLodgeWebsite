@@ -32,12 +32,18 @@ PAGES = {
     "chalet-met-sauna-flachau.html": "landing-sauna",
     "chalet-10-personen-ski-amade.html": "landing-10personen",
     "familievakantie-eben-zomer.html": "landing-familie",
+    "wintersport-chalet-flachau.html": "landing-wintersport",
+    "groepsvakantie-alpen.html": "landing-groep",
+    "zomervakantie-salzburgerland.html": "landing-zomer",
 }
 # landingspagina's: slug per taal (bron = NL-bestandsnaam)
 SLUGS = {
     "chalet-met-sauna-flachau.html": {"nl": "chalet-met-sauna-flachau.html", "de": "chalet-mit-sauna-flachau.html", "en": "chalet-with-sauna-flachau.html"},
     "chalet-10-personen-ski-amade.html": {"nl": "chalet-10-personen-ski-amade.html", "de": "chalet-10-personen-ski-amade.html", "en": "chalet-for-10-guests-ski-amade.html"},
     "familievakantie-eben-zomer.html": {"nl": "familievakantie-eben-zomer.html", "de": "familienurlaub-eben-sommer.html", "en": "family-holiday-eben-summer.html"},
+    "wintersport-chalet-flachau.html": {"nl": "wintersport-chalet-flachau.html", "de": "skiurlaub-chalet-flachau.html", "en": "ski-chalet-flachau.html"},
+    "groepsvakantie-alpen.html": {"nl": "groepsvakantie-alpen.html", "de": "gruppenurlaub-alpen.html", "en": "group-holiday-alps.html"},
+    "zomervakantie-salzburgerland.html": {"nl": "zomervakantie-salzburgerland.html", "de": "sommerurlaub-salzburgerland.html", "en": "summer-holiday-salzburgerland.html"},
 }
 def slug(page, lang):
     return SLUGS.get(page, {}).get(lang, page)

@@ -438,3 +438,15 @@ a.btn.booking-cta-button{
   .lang-globe-button{gap:5px;font-size:11px}
   .lang-globe-button svg{width:18px;height:18px}
 }
+
+/* ---------- Footer Ontdek-blok 2027-01-01 ----------
+   Eigen blok met de 6 zoekintentie-pagina's, weg uit de legal-rij.
+   Desktop: gecentreerd blok boven de legal-rij. Mobiel: eigen
+   footer-kolom Ontdek naast Rechtliches. */
+@media(min-width:761px){
+  .footer-desktop-ontdek{margin-top:44px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:10px 34px;max-width:820px}
+  .footer-ontdek-title{flex:0 0 100%;font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--color-natural-oak)}
+  .footer-desktop-ontdek a{color:var(--footer-body);font-size:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(240,232,223,.55)}
+  .footer-desktop-ontdek a:hover{color:#fff}
+  .footer-main{grid-template-columns:1.2fr 1fr 1fr 1fr .8fr}
+}
