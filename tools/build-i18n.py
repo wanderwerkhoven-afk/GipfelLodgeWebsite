@@ -35,6 +35,8 @@ PAGES = {
     "wintersport-chalet-flachau.html": "landing-wintersport",
     "groepsvakantie-alpen.html": "landing-groep",
     "zomervakantie-salzburgerland.html": "landing-zomer",
+    "beste-restaurants-berghutten-eben-flachau.html": "gids-restaurants",
+    "skien-flachau-snow-space-salzburg.html": "gids-skien",
 }
 # landingspagina's: slug per taal (bron = NL-bestandsnaam)
 SLUGS = {
@@ -44,6 +46,8 @@ SLUGS = {
     "wintersport-chalet-flachau.html": {"nl": "wintersport-chalet-flachau.html", "de": "skiurlaub-chalet-flachau.html", "en": "ski-chalet-flachau.html"},
     "groepsvakantie-alpen.html": {"nl": "groepsvakantie-alpen.html", "de": "gruppenurlaub-alpen.html", "en": "group-holiday-alps.html"},
     "zomervakantie-salzburgerland.html": {"nl": "zomervakantie-salzburgerland.html", "de": "sommerurlaub-salzburgerland.html", "en": "summer-holiday-salzburgerland.html"},
+    "beste-restaurants-berghutten-eben-flachau.html": {"nl": "beste-restaurants-berghutten-eben-flachau.html", "de": "beste-restaurants-berghuetten-eben-flachau.html", "en": "best-restaurants-mountain-huts-eben-flachau.html"},
+    "skien-flachau-snow-space-salzburg.html": {"nl": "skien-flachau-snow-space-salzburg.html", "de": "skifahren-flachau-snow-space-salzburg.html", "en": "skiing-flachau-snow-space-salzburg.html"},
 }
 def slug(page, lang):
     return SLUGS.get(page, {}).get(lang, page)

@@ -14,3 +14,6 @@
 - [Group holiday in the Alps](https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/group-holiday-alps.html)
 - [Family summer holiday in Eben](https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/family-holiday-eben-summer.html)
 - [Summer holiday in Salzburgerland](https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/en/summer-holiday-salzburgerland.html)
+
+- Guide restaurants & mountain huts Eben/Flachau: https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/beste-restaurants-berghutten-eben-flachau.html
+- Guide skiing Flachau / Snow Space Salzburg from Eben: https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/nl/skien-flachau-snow-space-salzburg.html
