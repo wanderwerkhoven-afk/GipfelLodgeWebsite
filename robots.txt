@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /beschikbaarheid.html
+Disallow: /boeking.html
+Disallow: /bedankt.html
+Disallow: /*/beschikbaarheid.html
+Disallow: /*/boeking.html
+Disallow: /*/bedankt.html
+
+Sitemap: https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite/sitemap.xml
