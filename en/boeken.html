@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../assets/css/home.css?v=20261229-booking-photo-footer-flow">
 <link rel="stylesheet" href="../assets/css/chrome.css?v=20270101-menu-smal">
 <link rel="stylesheet" href="../assets/css/calendar.css?v=20261230-calendar-two-months-mobile">
+<link rel="stylesheet" href="https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.css">
 <link rel="preload" as="image" href="../assets/images/pictures/readingcorner.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Availability & book direct: chalet in Eben | Gipfel Lodge">
@@ -65,32 +66,8 @@
         <p class="booking-note">Prefer to ask a question first? Email <a href="mailto:info@gipfellodge.at">info@gipfellodge.at</a>.</p>
       </div>
       <div class="booking-card">
-        <div class="booking-calendar" id="bookingCalendar">
-          <div class="cal-head">
-            <p class="cal-hint" id="calHint" aria-live="polite"></p>
-            <span class="cal-nav">
-              <button type="button" id="calPrev" aria-label="Previous months">&lsaquo;</button>
-              <button type="button" id="calNext" aria-label="Next months">&rsaquo;</button>
-            </span>
-          </div>
-          <div class="cal-months" id="calMonths"></div>
-          <p class="cal-legend">
-            <span><span class="cal-swatch" aria-hidden="true"></span>Available</span>
-            <span><span class="cal-swatch is-unavailable" aria-hidden="true"></span>Not available</span>
-            <span><span class="cal-swatch is-selected" aria-hidden="true"></span>Your selection</span>
-          </p>
-          <div class="cal-footer">
-            <div class="cal-persons">
-              <span class="cal-persons-label" id="calPersonsLabel">Guests</span>
-              <span class="cal-stepper" role="group" aria-labelledby="calPersonsLabel">
-                <button type="button" id="calPersonsMinus" aria-label="One guest fewer">&minus;</button>
-                <output id="calPersonsCount" aria-live="polite">2</output>
-                <button type="button" id="calPersonsPlus" aria-label="One guest more">+</button>
-              </span>
-            </div>
-            <p class="cal-summary" id="calSummary"></p>
-            <a class="cal-continue is-disabled" id="calContinue" href="#" aria-disabled="true">View your stay</a>
-          </div>
+        <div class="booking-widget" id="bookingWidget" style="background:#FBF9F4;border:1px solid #D7CABB;border-radius:8px;padding:12px">
+          <div widget="07370-78937-24081" language="en"></div>
           <noscript><p class="booking-fallback">Online booking requires JavaScript. Feel free to email us at <a href="mailto:info@gipfellodge.at">info@gipfellodge.at</a> and we will be happy to help you personally.</p></noscript>
         </div>
         <p class="booking-fallback" id="contact">Trouble booking? Email <a href="mailto:info@gipfellodge.at?subject=Booking%20Gipfel%20Lodge">info@gipfellodge.at</a> and we will reply personally.</p>
@@ -179,7 +156,6 @@
 </footer></div>
 <script src="../assets/js/i18n.js?v=20261231-taaluitrol" defer></script>
 <script src="../assets/js/home.js?v=20261230-menu-zonder-plus" defer></script>
-<script src="../assets/js/calendar.js?v=20261230-calendar-two-months-mobile" defer></script>
 <div class="booking-bar" id="bookingBar" role="region" aria-label="Quick booking or enquiry">
   <label class="bar-action bar-date" for="barArrival"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="barArrivalLabel">Arrival</span><input type="date" id="barArrival" aria-label="Arrival"></label>
   <label class="bar-action bar-date" for="barDeparture"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="barDepartureLabel">Departure</span><input type="date" id="barDeparture" aria-label="Departure"></label>
@@ -188,4 +164,5 @@
 </div>
 <script src="../assets/js/chrome.js?v=20261231-aanvraag" defer></script>
 <script src="../assets/js/lang.js?v=20261231-taalbol" defer></script>
+<script src="https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.js"></script>
 </body></html>

@@ -495,3 +495,8 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [x] Correctie: 4 slaapkamers & 3 badkamers site-breed (KPI, schema, meta, FAQ, llms.txt); DE-verdiepingnamen Erdgeschoss/Obergeschoss/Dachgeschoss.
 - [x] Verdiepinglabel begane grond: Ontspanning/Entspannung/Relaxation -> Entree/Entrée/Entrance (Der-pagina NL/DE/EN + i18n).
 - [x] Verder-ontdekken-blok gestyled via chrome.css (act-section/act-head basisstijl; Der laadt geen activiteiten.css).
+
+## Update 2027-01-01 — Boeken via MyTourist-widget (ook GitHub)
+- [x] `boeken.html` (root + nl/de/en) toont de MyTourist-widget (07370-78937-24081, language per taal) in de huisstijl-kaart, zelfde als het widget go-live pakket. Buchen/Boeken overal naar boeken.html, geen redirect naar beschikbaarheid.
+- Eigen flow (beschikbaarheid/boeking/bedankt, api/, calendar.js) blijft in de repo staan, geparkeerd tot Mollie de eigen website verifieert; alleen niet meer gelinkt vanuit boeken/bodembar.
+- Let op bij i18n-regeneratie: widget `language`-attribuut per taalmap handmatig controleren (nl/de/en).
