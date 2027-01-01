@@ -1617,3 +1617,15 @@ body.booking-page .booking-fallback{margin-top:10px;padding-top:10px}
   body.booking-page .booking-card{padding:12px 10px}
   body.booking-page .booking-widget .mt-datepicker{padding:8px 6px}
 }
+
+/* Boekpagina widget mobiel (2027-01-02): twee maanden onder elkaar.
+   Widget toont <700px één maand; maanden stapelen verticaal, JS
+   (widget-mobile-months.js) schuift verticaal per maand. Compact
+   zodat beide maanden + keuze in beeld passen. Desktop ongewijzigd. */
+@media(max-width:699px){
+  body.booking-page .booking-widget .mytourist-carousel{flex-direction:column}
+  body.booking-page .booking-widget .mt-month{flex-basis:100%;width:100%;margin-left:0!important;margin-bottom:10px}
+  body.booking-page .booking-widget .mt-datepicker .mt-month .mt-calendar .mt-row .mt-monthname{height:26px;line-height:26px}
+  body.booking-page .booking-widget .mt-datepicker .mt-month .mt-calendar .mt-row .day_of_week{height:20px;line-height:20px;margin-bottom:2px}
+  body.booking-page .booking-widget .mt-datepicker .mt-month .mt-calendar .mt-row .mt-day{height:32px;line-height:32px;margin-bottom:3px}
+}
