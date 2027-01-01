@@ -1597,3 +1597,23 @@ body.lodge-gallery-scroll-locked{position:fixed!important;width:100%;left:0;righ
 
 .lodge-photo-dialog-stage .lodge-photo-dialog-image{cursor:zoom-in;transition:transform .35s ease}
 .lodge-photo-dialog-stage .lodge-photo-dialog-image.is-zoomed{transform:scale(1.8);cursor:zoom-out}
+
+/* Boekpagina widget compact (2027-01-01): witkaders weg, hele widget
+   (kalender + datumkeuze + knop) in één scherm op desktop. */
+body.booking-page .booking-page-section{padding-top:118px}
+body.booking-page .booking-card{padding:16px;border:0}
+body.booking-page .booking-widget{min-height:0}
+body.booking-page .booking-widget .mt-datepicker{padding:10px 12px;border:0}
+body.booking-page .booking-widget .mt-datepicker .mt-roomtypepicker{padding:0;border:0;margin-bottom:2px}
+body.booking-page .booking-widget .mt-datepicker .mt-nav{height:32px;margin-bottom:6px}
+body.booking-page .booking-widget .mt-datepicker .mt-month .mt-calendar .mt-row .mt-monthname{height:30px;line-height:30px}
+body.booking-page .booking-widget .mt-datepicker .mt-month .mt-calendar .mt-row .day_of_week{height:22px;margin-bottom:3px}
+body.booking-page .booking-widget .mt-datepicker .mt-month .mt-calendar .mt-row .mt-day{height:35px;line-height:35px;margin-bottom:4px}
+body.booking-page .booking-widget .mt-datepicker .mt-footer{padding:10px 12px;margin-bottom:8px}
+body.booking-page .booking-widget .mt-datepicker .mt-legend{gap:6px 14px;row-gap:4px}
+body.booking-page .booking-fallback{margin-top:10px;padding-top:10px}
+@media(max-width:900px){
+  body.booking-page .booking-page-section{padding-top:104px}
+  body.booking-page .booking-card{padding:12px 10px}
+  body.booking-page .booking-widget .mt-datepicker{padding:8px 6px}
+}
