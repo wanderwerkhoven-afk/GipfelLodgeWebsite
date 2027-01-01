@@ -388,7 +388,7 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [x] Menu reduced to real links only; unavailable languages/future pages no longer shown; Dutch labels on homepage.
 - [x] Gallery captions, facilities and reviews visually quietened; review content unchanged.
 - [ ] Owner review of the local proof screenshots, then decide on commit/PR/publish.
-- [ ] Confirm what "vanaf € 620" covers (per night/week, conditions) before clarifying the label.
+- [x] "vanaf € 620" KPI verwijderd (geen vaste prijzen, geen prijzenpagina); vervangen door Privé sauna KPI (2027-01-01).
 - [ ] Apply the same treatment to `der-gipfel-lodge.html` and decide booking route (mail vs. PMS) separately.
 
 ### MyTourist booking widget — 2026-12-29 [LOCAL PROOF, UNPUBLISHED]
