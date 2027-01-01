@@ -450,3 +450,17 @@ a.btn.booking-cta-button{
   .footer-desktop-ontdek a:hover{color:#fff}
   .footer-main{grid-template-columns:1.2fr 1fr 1fr 1fr .8fr}
 }
+
+/* ---------- Menu als smal paneel rechts 2027-01-01 ----------
+   Niet meer over de gehele breedte: donker afgerond paneel rechts
+   onder de glazen pil (~30% desktop), één kolom items. */
+.topbar .nav.chrome-nav{left:auto;right:clamp(16px,4vw,64px);top:96px;width:min(440px,34vw);height:auto;max-height:calc(100dvh - 116px);padding:34px 38px 28px;border-radius:24px;border:1px solid rgba(251,249,244,.10);box-shadow:0 30px 70px rgba(0,0,0,.38);transform:translateY(-14px);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .4s}
+.topbar .nav.chrome-nav.open{transform:translateY(0);opacity:1}
+.chrome-nav .nav-menu-items{display:flex;flex-direction:column;gap:0;max-width:none}
+.chrome-nav .nav-group{padding:10px 0}
+.chrome-nav .nav-primary-link,.chrome-nav .nav-primary-label{font-size:clamp(24px,2vw,29px)}
+.chrome-nav .nav-footnote{max-width:none;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.10);font-size:13px;color:#D5CFCA}
+@media(max-width:760px){
+  .topbar .nav.chrome-nav{right:12px;top:84px;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 100px);padding:26px 28px 22px;border-radius:20px}
+  .chrome-nav .nav-primary-link,.chrome-nav .nav-primary-label{font-size:24px}
+}
