@@ -478,7 +478,8 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
   wintersport Flachau, DE Chalet mit Sauna voorop, Snow Space
   Salzburg in wintersporttekst, Ferienhaus als DE-synoniem,
   Flachau zwaarder dan Ski amadé/Alpen bij 10 personen/groep).
-- [ ] GEO-gidsen proof (niet gemerged): beste restaurants &
+- [x] GEO-gidsen (PR #55): beste restaurants &
   berghutten Eben/Flachau + skiën in Flachau/Snow Space Salzburg
   vanuit Eben, NL/DE/EN met eigen slugs, tabellen, FAQ,
-  Article+FAQPage+Breadcrumb-schema, footer Ontdek + sitemap (52).
+  Article+FAQPage+Breadcrumb-schema, footer Ontdek + sitemap (52). CTA-vertaling DE/EN
+  daarna gefixt (woordenboeken gids-restaurants/gids-skien).
