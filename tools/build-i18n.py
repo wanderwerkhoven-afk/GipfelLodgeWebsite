@@ -11,7 +11,8 @@ Root blijft NL/x-default; /nl/ is canoniek. Juridische pagina's blijven
 import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = "https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite"
+import os
+BASE = os.environ.get("SITE_BASE", "https://wanderwerkhoven-afk.github.io/GipfelLodgeWebsite").rstrip("/")  # go-live: SITE_BASE=https://gipfellodge.at
 LANGS = {"nl": ("nl", "nl_NL"), "de": ("de", "de_AT"), "en": ("en", "en_GB")}
 LEGAL = ["allgemeine-bedingungen.html", "datenschutz-cookies.html",
          "impressum.html", "hausordnung.html"]
