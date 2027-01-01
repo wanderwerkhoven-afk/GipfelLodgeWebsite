@@ -117,3 +117,42 @@
     });
   });
 })();
+
+/* Footer-overloop: kleur van het laatste blok boven de footer als
+   achtergrond van de houten berg-divider, zodat de overloop vanuit
+   dat blok gebeurt en niet vanuit vast ivory. */
+(() => {
+  'use strict';
+  function opaque(color) {
+    if (!color || color === 'transparent') return false;
+    const m = color.match(/rgba?\(([^)]+)\)/);
+    if (!m) return true;
+    const parts = m[1].split(',').map((v) => parseFloat(v));
+    return parts.length < 4 || parts[3] > 0.05;
+  }
+  function edgeColor(region) {
+    const top = region.getBoundingClientRect().top + window.scrollY;
+    const candidates = [];
+    document.querySelectorAll('main, section, article, div').forEach((el) => {
+      if (region.contains(el) || el.closest('.footer-wood-region, .chrome-nav, .booking-bar, dialog')) return;
+      const r = el.getBoundingClientRect();
+      const bottom = r.bottom + window.scrollY;
+      if (r.width < window.innerWidth * 0.8 || r.height < 24) return;
+      if (bottom > top + 2 || bottom < top - 600) return;
+      const bg = getComputedStyle(el).backgroundColor;
+      if (!opaque(bg)) return;
+      candidates.push({ bottom, area: r.width * r.height, bg });
+    });
+    candidates.sort((a, b) => (b.bottom - a.bottom) || (a.area - b.area));
+    return candidates.length ? candidates[0].bg : null;
+  }
+  function apply() {
+    document.querySelectorAll('.footer-wood-region').forEach((region) => {
+      const bg = edgeColor(region);
+      if (bg) region.style.setProperty('--footer-edge-bg', bg);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
+  window.addEventListener('load', apply);
+})();
