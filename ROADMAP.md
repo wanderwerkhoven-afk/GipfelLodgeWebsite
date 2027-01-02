@@ -501,3 +501,9 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - Eigen flow (beschikbaarheid/boeking/bedankt, api/, calendar.js) blijft in de repo staan, geparkeerd tot Mollie de eigen website verifieert; alleen niet meer gelinkt vanuit boeken/bodembar.
 - Let op bij i18n-regeneratie: widget `language`-attribuut per taalmap handmatig controleren (nl/de/en).
 - [x] Boekpagina-layout hersteld (2027-01-01): leeshoek-fotoachtergrond, links terug-link/eyebrow/grote Cormorant-titel/tekst+mail, rechts ivory kaart met widget. calendar.css (eigen-flow overrides) van boeken.html (root + nl/de/en) gehaald; topbar/glazen pil/bodembar ongewijzigd.
+
+## Update 2027-01-02 — Aanvraag backend-mail + bevestiging
+- [x] Aanvraagformulier verstuurt via `aanvraag-mail.php` (root) direct naar info@gipfellodge.at met Reply-To = gast; geen sleutels/config nodig. Honeypot, minimale invultijd en max. 5 aanvragen/uur/IP tegen spam.
+- [x] Automatische bevestigingsmail naar de gast in NL/DE/EN met de aanvraaggegevens, vanaf info@gipfellodge.at.
+- Waar geen PHP draait (GitHub Pages) valt aanvraag.js automatisch terug op de mailto-route.
+- [ ] PHP-mailtest op test.gipfellodge.at na uitpakken van de zip: aanvraag + bevestiging ontvangen, niet in spam (anders DKIM aanzetten in Site Tools).

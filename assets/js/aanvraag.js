@@ -1,5 +1,5 @@
-/* Aanvraagformulier (proof): validatie + mailto met ingevulde tekst.
-   Nog geen backend-mail; versturen opent het eigen e-mailprogramma. */
+/* Aanvraagformulier: validatie + backend-mail via /aanvraag-mail.php.
+   Waar geen PHP draait (GitHub Pages) valt versturen terug op mailto. */
 (() => {
   'use strict';
   const I18N = window.GipfelI18n || { t: (k, f) => f || k, format: (k, v, f) => f || k };
@@ -72,7 +72,25 @@
   [arrival, departure, persons, name, email].forEach((el) =>
     el.addEventListener('input', () => setError(el, '')));
 
-  form.addEventListener('submit', (e) => {
+  // Honeypot (onzichtbaar, alleen bots vullen hem) + starttijd.
+  const startedAt = Math.floor(Date.now() / 1000);
+  const honeypot = document.createElement('input');
+  honeypot.type = 'text';
+  honeypot.name = 'website';
+  honeypot.tabIndex = -1;
+  honeypot.autocomplete = 'off';
+  honeypot.setAttribute('aria-hidden', 'true');
+  honeypot.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+  form.appendChild(honeypot);
+
+  const lang = (document.documentElement.lang || 'nl').slice(0, 2);
+  const TXT = {
+    nl: { sending: 'Versturen…', sent: 'Bedankt! Uw aanvraag is verstuurd. U ontvangt een bevestiging per e-mail; wij reageren zo snel mogelijk.', failed: 'Versturen lukte niet. Uw e-mailprogramma wordt geopend als alternatief.' },
+    de: { sending: 'Wird gesendet…', sent: 'Vielen Dank! Ihre Anfrage wurde gesendet. Sie erhalten eine Bestätigung per E-Mail; wir antworten so schnell wie möglich.', failed: 'Senden fehlgeschlagen. Ihr E-Mail-Programm wird als Alternative geöffnet.' },
+    en: { sending: 'Sending…', sent: 'Thank you! Your enquiry has been sent. You will receive a confirmation by email; we will reply as soon as possible.', failed: 'Sending failed. Your email app will open as an alternative.' },
+  }[lang] || { sending: 'Sending…', sent: 'Thank you!', failed: 'Sending failed.' };
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     status.textContent = '';
     if (!validate()) {
@@ -95,7 +113,40 @@
     if (message.value.trim()) lines.push('', I18N.t('mailWishes'), message.value.trim());
     const subject = I18N.format('mailSubject', { arrival: fmt(arrival.value), departure: fmt(departure.value) });
     const href = `mailto:info@gipfellodge.at?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-    status.textContent = I18N.t('mailOpening');
-    window.location.href = href;
+
+    status.textContent = TXT.sending;
+    try {
+      const res = await fetch('/aanvraag-mail.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          arrival: arrival.value,
+          departure: departure.value,
+          persons: Number(persons.value),
+          flexible: flexible.checked,
+          name: name.value.trim(),
+          email: email.value.trim(),
+          phone: phone.value.trim(),
+          callback: callback.value.trim(),
+          message: message.value.trim(),
+          lang,
+          website: honeypot.value,
+          started: startedAt,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data && data.ok) {
+        status.textContent = TXT.sent;
+        form.reset();
+        syncDates();
+        return;
+      }
+      throw new Error('backend');
+    } catch (err) {
+      // Geen PHP (GitHub Pages) of serverfout: mailto als vangnet,
+      // zodat een aanvraag nooit verloren gaat.
+      status.textContent = TXT.failed;
+      window.location.href = href;
+    }
   });
 })();
