@@ -88,6 +88,8 @@ def build(page, dictname, lang):
     s = s.replace(f'content="{BASE}/"', f'content="{BASE}/{lang}/"')
     # assets + manifest één niveau omhoog
     s = s.replace('href="assets/', 'href="../assets/').replace('src="assets/', 'src="../assets/')
+    # JSON-datablokken (o.a. lodgeGalleryData): "src":"assets/..." ook omhoog
+    s = s.replace('"src":"assets/', '"src":"../assets/').replace('"src": "assets/', '"src": "../assets/')
     s = s.replace('href="site_manifest/', 'href="../site_manifest/')
     s = s.replace('url(assets/', 'url(../assets/')
     # juridische pagina's: één Duitse versie in de root
