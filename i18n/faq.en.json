@@ -1,31 +1,15 @@
 [
  [
-  "&copy; 2026 Gipfel Lodge &middot; Eben im Pongau &middot; Salzburgerland &middot; Oostenrijk",
-  "&copy; 2026 Gipfel Lodge &middot; Eben im Pongau &middot; Salzburger Land &middot; Austria"
+  "&copy; 2026 Gipfel Lodge &middot; Gipfel Invest GmbH &middot; Eben im Pongau &middot; Salzburgerland &middot; Oostenrijk",
+  "&copy; 2026 Gipfel Lodge &middot; Gipfel Invest GmbH &middot; Eben im Pongau &middot; Salzburger Land &middot; Austria"
  ],
  [
   "760 km pistes",
   "760 km of slopes"
  ],
  [
-  ">Abreise<",
-  ">Departure<"
- ],
- [
-  ">Anfragen<",
-  ">Enquire<"
- ],
- [
-  ">Anreise<",
-  ">Arrival<"
- ],
- [
   ">Berghutten<",
   ">Mountain huts<"
- ],
- [
-  ">Buchen<",
-  ">Book<"
  ],
  [
   ">De Lodge</a>",
@@ -190,14 +174,6 @@
  [
   "Woonkamer van Gipfel Lodge",
   "Living room of Gipfel Lodge"
- ],
- [
-  "aria-label=\"Abreise\"",
-  "aria-label=\"Departure\""
- ],
- [
-  "aria-label=\"Anreise\"",
-  "aria-label=\"Arrival\""
  ],
  [
   "aria-label=\"Taal kiezen: Nederlands\"",

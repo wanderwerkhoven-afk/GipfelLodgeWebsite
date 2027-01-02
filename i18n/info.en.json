@@ -1,7 +1,7 @@
 [
  [
-  "&copy; 2026 Gipfel Lodge &middot; Eben im Pongau &middot; Salzburgerland &middot; Oostenrijk",
-  "&copy; 2026 Gipfel Lodge &middot; Eben im Pongau &middot; Salzburger Land &middot; Austria"
+  "&copy; 2026 Gipfel Lodge &middot; Gipfel Invest GmbH &middot; Eben im Pongau &middot; Salzburgerland &middot; Oostenrijk",
+  "&copy; 2026 Gipfel Lodge &middot; Gipfel Invest GmbH &middot; Eben im Pongau &middot; Salzburger Land &middot; Austria"
  ],
  [
   "10–30 min rijden",
@@ -16,24 +16,8 @@
   ">Enquire<"
  ],
  [
-  ">Abreise<",
-  ">Departure<"
- ],
- [
-  ">Anfragen<",
-  ">Enquire<"
- ],
- [
-  ">Anreise<",
-  ">Arrival<"
- ],
- [
   ">Berghutten<",
   ">Mountain huts<"
- ],
- [
-  ">Buchen<",
-  ">Book<"
  ],
  [
   ">De Lodge</a>",
@@ -270,14 +254,6 @@
  [
   "Wandelen en fietsen kan direct vanaf de lodge; voor de Badesee en de alpaca's bent u zo in het dorp. Het adres van de lodge is Niedernfritzerstraße 24d, 5531 Eben im Pongau.",
   "Hiking and cycling start right from the lodge; the bathing lake and the alpacas are just a short trip into the village. The lodge address is Niedernfritzerstraße 24d, 5531 Eben im Pongau."
- ],
- [
-  "aria-label=\"Abreise\"",
-  "aria-label=\"Departure\""
- ],
- [
-  "aria-label=\"Anreise\"",
-  "aria-label=\"Arrival\""
  ],
  [
   "aria-label=\"Taal kiezen: Nederlands\"",

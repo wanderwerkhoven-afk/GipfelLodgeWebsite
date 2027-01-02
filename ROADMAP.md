@@ -507,3 +507,10 @@ A task is DONE only if committed, linked to the affected files/identifiers, test
 - [x] Automatische bevestigingsmail naar de gast in NL/DE/EN met de aanvraaggegevens, vanaf info@gipfellodge.at.
 - Waar geen PHP draait (GitHub Pages) valt aanvraag.js automatisch terug op de mailto-route.
 - [ ] PHP-mailtest op test.gipfellodge.at na uitpakken van de zip: aanvraag + bevestiging ontvangen, niet in spam (anders DKIM aanzetten in Site Tools).
+
+## Update 2027-01-02 — Homepage-aanpassingen + bodembar/footer
+- [x] Homepage tekstblok 1: midden in het Ski amadé, 8 minuten rijden naar Flachau; nieuwe intro-tekst (open living, privésauna, panoramisch uitzicht, 760 km pistes / wandelroutes en bergmeren), NL/DE/EN.
+- [x] Fotocollage-preview homepage: geen titeltekstjes meer onder de foto's in de preview (Der-galerij ongewijzigd).
+- [x] Voorzieningen homepage: Open living / ruime woonkamer met sfeerhaard; 4 stijlvolle slaapkamers; 3 luxe badkamers (aparte KPI's, geen dubbele badkamer-vermelding meer), NL/DE/EN.
+- [x] Sticky bodembar site-breed: Beschikbaarheid | Aanvragen | Boeken, mee vertaald (DE Verfügbarkeit/Anfragen/Buchen, EN Availability/Enquire/Book); Anreise/Abreise-datumvelden vervallen.
+- [x] Footer site-breed: Gipfel Invest GmbH in de copyright-regel; footer-adres is het lodge-adres (Niedernfritzerstraße 24d, 5531 Eben im Pongau) en opent Google Maps-navigatie (directions) bij klik.

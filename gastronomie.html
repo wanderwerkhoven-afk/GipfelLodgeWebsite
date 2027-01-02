@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
 <link rel="stylesheet" href="assets/css/home.css?v=20261117-divider-seam">
-<link rel="stylesheet" href="assets/css/chrome.css?v=20270101-menu-smal">
+<link rel="stylesheet" href="assets/css/chrome.css?v=20270102-homepage">
 <link rel="stylesheet" href="assets/css/lodge-page.css?v=20261118-close-inset">
 <link rel="stylesheet" href="assets/css/activiteiten.css?v=20261231-glueckskind-weinstube">
 <link rel="stylesheet" href="assets/css/gastronomie.css?v=20261231-broodjesservice-croissant-hover">
@@ -115,8 +115,7 @@
 <footer class="footer" aria-label="Voettekst">
   <div class="footer-desktop">
     <a class="footer-logo footer-desktop-logo" href="index.html" aria-label="Gipfel Lodge — naar de homepage"><span>Gipfel</span><img src="assets/images/logo-sneeuwvlok.svg" alt="" loading="lazy"><span>Lodge</span></a>
-    <p class="footer-desktop-company">Gipfel Invest GmbH</p>
-    <p class="footer-desktop-address">Ober-Reinbach 23/13 &middot; 5600 St. Johann im Pongau &middot; &Ouml;sterreich</p>
+    <p class="footer-desktop-address"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Niedernfritzerstra%C3%9Fe+24d%2C+5531+Eben+im+Pongau" target="_blank" rel="noopener noreferrer">Niedernfritzerstraße 24d &middot; 5531 Eben im Pongau &middot; &Ouml;sterreich</a></p>
     <p class="footer-desktop-contact">
       <a href="tel:+31624642393"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+31 6 2464 2393</a>
       <a href="mailto:info@gipfellodge.at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@gipfellodge.at</a>
@@ -144,7 +143,7 @@
       <a href="hausordnung.html">Hausordnung</a>
       <a href="faq.html">FAQ</a>
     </nav>
-    <p class="footer-desktop-copy">&copy; 2026 Gipfel Lodge &middot; Eben im Pongau &middot; Salzburgerland &middot; Oostenrijk</p>
+    <p class="footer-desktop-copy">&copy; 2026 Gipfel Lodge &middot; Gipfel Invest GmbH &middot; Eben im Pongau &middot; Salzburgerland &middot; Oostenrijk</p>
   </div>
   <div class="footer-main">
     <div class="footer-col">
@@ -153,7 +152,7 @@
     </div>
     <div class="footer-col">
       <h3>Contact</h3>
-      <p>Gipfel Invest GmbH<br>Ober-Reinbach 23/13<br>5600 St. Johann im Pongau · Österreich</p>
+      <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Niedernfritzerstra%C3%9Fe+24d%2C+5531+Eben+im+Pongau" target="_blank" rel="noopener noreferrer">Niedernfritzerstraße 24d<br>5531 Eben im Pongau · Österreich</a></p>
       <p><a href="tel:+31624642393">+31 6 2464 2393</a></p>
       <a href="mailto:info@gipfellodge.at">info@gipfellodge.at</a>
     </div>
@@ -185,7 +184,7 @@
     </div>
   </div>
   <div class="footer-bottombar">
-    <span>&copy; <span id="year">2026</span> Gipfel Lodge</span>
+    <span>&copy; <span id="year">2026</span> Gipfel Lodge · Gipfel Invest GmbH</span>
     <span>Eben im Pongau · Salzburgerland · Oostenrijk</span>
   </div>
 </footer></div>
@@ -193,12 +192,11 @@
 <script src="assets/js/home.js?v=20261230-menu-zonder-plus" defer></script>
 <script src="assets/js/splash.js?v=20261116-vertical-wood" defer></script>
 <div class="booking-bar" id="bookingBar" role="region" aria-label="Snel boeken of aanvragen">
-  <label class="bar-action bar-date" for="barArrival"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="barArrivalLabel">Anreise</span><input type="date" id="barArrival" aria-label="Anreise"></label>
-  <label class="bar-action bar-date" for="barDeparture"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="barDepartureLabel">Abreise</span><input type="date" id="barDeparture" aria-label="Abreise"></label>
-  <a class="bar-action bar-anfragen" id="barAnfragen" href="aanvraag.html">Anfragen</a>
-  <a class="bar-action bar-buchen" id="barBuchen" href="boeken.html">Buchen</a>
+  <a class="bar-action bar-beschikbaarheid" id="barBeschikbaarheid" href="boeken.html"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Beschikbaarheid</span></a>
+  <a class="bar-action bar-anfragen" id="barAnfragen" href="aanvraag.html">Aanvragen</a>
+  <a class="bar-action bar-buchen" id="barBuchen" href="boeken.html">Boeken</a>
 </div>
-<script src="assets/js/chrome.js?v=20261231-aanvraag" defer></script>
+<script src="assets/js/chrome.js?v=20270102-homepage" defer></script>
 <script src="assets/js/gastronomie.js?v=20261231-gast-ladi-philu" defer></script>
 <script src="assets/js/lang.js?v=20261231-taalbol" defer></script>
 </body></html>

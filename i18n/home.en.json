@@ -136,12 +136,12 @@
     "Timeless charm.<br>Modern comfort."
   ],
   [
-    "Gipfel Lodge is een luxe vakantiehuis in Eben im Pongau, in het Salzburgerland. Een sfeervolle plek voor families en vrienden, vlak bij Flachau en Ski amadé.",
-    "Gipfel Lodge is a luxury holiday home in Eben im Pongau, in Salzburger Land. A welcoming place for families and friends, close to Flachau and Ski amadé."
+    "Gipfel Lodge is een luxe vakantiehuis in Eben im Pongau, in het Salzburgerland. Een sfeervolle plek voor families en vrienden, midden in het Ski amadé en slechts 8 minuten rijden naar Flachau.",
+    "Gipfel Lodge is a luxury holiday home in Eben im Pongau, in Salzburgerland. A welcoming place for families and friends, in the heart of Ski amadé and just an 8-minute drive from Flachau."
   ],
   [
-    "Geniet van de privé sauna, de volledig uitgeruste keuken en de bergomgeving. In de winter lonken de pistes, in de zomer de wandelroutes en bergmeren.",
-    "Enjoy the private sauna, the fully equipped kitchen and the mountain surroundings. In winter the slopes beckon; in summer, hiking trails and mountain lakes."
+    "Geniet van de ruime open living, volledig uitgeruste keuken en de heerlijke privésauna. Met een panoramisch uitzicht op de mooie bergomgeving word je iedere dag heerlijk wakker. In de winter lonken de 760 km pistes van het Ski amadé, en in de zomer de wandelroutes en bergmeren van het Salzburgerland.",
+    "Enjoy the spacious open-plan living area, fully equipped kitchen and wonderful private sauna. With panoramic views of the beautiful mountains, you wake up refreshed every day. In winter, the 760 km of Ski amadé pistes beckon, and in summer the hiking trails and mountain lakes of Salzburgerland."
   ],
   [
     "Kenmerken van Gipfel Lodge",
@@ -272,20 +272,20 @@
     "Key amenities"
   ],
   [
-    "Open haard",
-    "Open fireplace"
+    "Open living",
+    "Open-plan living"
   ],
   [
-    "Sfeervolle woonkamer",
-    "Cosy living room"
+    "Ruime woonkamer met sfeerhaard",
+    "Spacious living room with fireplace"
   ],
   [
-    "Slaapkamers",
-    "Bedrooms"
+    "Stijlvolle slaapkamers",
+    "Stylish bedrooms"
   ],
   [
-    "Badkamers",
-    "Bathrooms"
+    "Luxe badkamers",
+    "Luxury bathrooms"
   ],
   [
     "privé in huis",
@@ -402,30 +402,6 @@
   [
     "Snel boeken of aanvragen",
     "Quick booking or enquiry"
-  ],
-  [
-    ">Anreise<",
-    ">Arrival<"
-  ],
-  [
-    ">Abreise<",
-    ">Departure<"
-  ],
-  [
-    ">Anfragen<",
-    ">Enquire<"
-  ],
-  [
-    ">Buchen<",
-    ">Book<"
-  ],
-  [
-    "aria-label=\"Anreise\"",
-    "aria-label=\"Arrival\""
-  ],
-  [
-    "aria-label=\"Abreise\"",
-    "aria-label=\"Departure\""
   ],
   [
     "Salzburgerland &middot; Oostenrijk",
@@ -582,5 +558,17 @@
   [
     "Detail bij Gipfel Lodge",
     "Detail at Gipfel Lodge"
+  ],
+  [
+    ">Beschikbaarheid<",
+    ">Availability<"
+  ],
+  [
+    ">Aanvragen<",
+    ">Enquire<"
+  ],
+  [
+    ">Boeken<",
+    ">Book<"
   ]
 ]

@@ -18,7 +18,7 @@
   updateTopbar();
 })();
 
-/* Fase-1 proof: sticky bodembar (Anfragen/Buchen). */
+/* Sticky bodembar (Beschikbaarheid/Aanvragen/Boeken). */
 (() => {
   'use strict';
   const bar = document.getElementById('bookingBar');
@@ -38,37 +38,6 @@
   document.getElementById('menuToggle')?.addEventListener('click', () => setTimeout(updateBar, 60));
   updateBar();
 
-})();
-
-/* Bodembar-datums (desktop): labels + links bijwerken. */
-(() => {
-  'use strict';
-  const arrival = document.getElementById('barArrival');
-  const departure = document.getElementById('barDeparture');
-  const anfragen = document.getElementById('barAnfragen');
-  const buchen = document.getElementById('barBuchen');
-  if (!arrival || !departure || !anfragen || !buchen) return;
-  const fmt = (v) => { const [y,m,d] = v.split('-'); return `${d}.${m}.${y}`; };
-  function update() {
-    if (arrival.value) {
-      const min = new Date(arrival.value + 'T12:00:00'); min.setDate(min.getDate() + 1);
-      departure.min = min.toISOString().slice(0,10);
-      if (departure.value && departure.value <= arrival.value) departure.value = '';
-    }
-    document.getElementById('barArrivalLabel').textContent = arrival.value ? fmt(arrival.value) : (window.GipfelI18n?window.GipfelI18n.t('barArrival'):'Anreise');
-    document.getElementById('barDepartureLabel').textContent = departure.value ? fmt(departure.value) : (window.GipfelI18n?window.GipfelI18n.t('barDeparture'):'Abreise');
-    buchen.href = (arrival.value && departure.value)
-      ? `boeken.html?arrival=${arrival.value}&departure=${departure.value}` : 'boeken.html';
-    const q = new URLSearchParams();
-    if (arrival.value) q.set('arrival', arrival.value);
-    if (departure.value) q.set('departure', departure.value);
-    anfragen.href = 'aanvraag.html' + (q.toString() ? `?${q}` : '');
-  }
-  [arrival, departure].forEach((el) => {
-    el.addEventListener('change', update);
-    el.addEventListener('click', () => { try { el.showPicker?.(); } catch(e) {} });
-  });
-  update();
 })();
 
 /* Standalone menu-toggle voor flow-pagina's zonder home.js. */
