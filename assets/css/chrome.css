@@ -485,3 +485,11 @@ a.btn.booking-cta-button{
 @media(max-width:640px){.act-section{padding:72px 0}.act-cta{padding:80px 0}}
 
 /* Footer-overloop: berg-divider neemt kleur van laatste blok erboven over (JS zet --footer-edge-bg) */
+
+/* Bodembar: Beschikbaarheid i.p.v. Anreise/Abreise-datumvelden */
+.booking-bar .bar-beschikbaarheid{background:var(--color-limestone);color:var(--color-stone-charcoal);border-right:1px solid var(--color-travertine)}
+.booking-bar .bar-beschikbaarheid svg{color:var(--color-natural-oak);flex:none}
+.booking-bar .bar-beschikbaarheid:hover{background:var(--color-section-taupe)}
+@media(max-width:760px){.booking-bar .bar-action{font-size:13px;padding:0 6px;gap:5px}}
+/* Footer-adres is een Google Maps-navigatielink */
+.footer-desktop-address a,.footer-col p a[href*="google.com/maps"]{color:inherit;text-decoration:underline;text-underline-offset:3px}

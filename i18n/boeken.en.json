@@ -208,30 +208,6 @@
   "Quick booking or enquiry"
  ],
  [
-  ">Anreise<",
-  ">Arrival<"
- ],
- [
-  ">Abreise<",
-  ">Departure<"
- ],
- [
-  ">Anfragen<",
-  ">Enquire<"
- ],
- [
-  ">Buchen<",
-  ">Book<"
- ],
- [
-  "aria-label=\"Anreise\"",
-  "aria-label=\"Arrival\""
- ],
- [
-  "aria-label=\"Abreise\"",
-  "aria-label=\"Departure\""
- ],
- [
   "Beschikbaarheid & direct boeken: chalet Eben | Gipfel Lodge",
   "Availability & book direct: chalet in Eben | Gipfel Lodge"
  ],

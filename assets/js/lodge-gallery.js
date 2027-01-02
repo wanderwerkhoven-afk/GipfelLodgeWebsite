@@ -69,7 +69,7 @@ function display(index){
   image.classList.remove('is-zoomed');
   current=(index+photos.length)%photos.length;
   const item=photos[current];
-  image.src=item.src;image.alt=item.alt;caption.textContent=item.caption;
+  image.src=item.src;image.alt=item.alt;caption.textContent=galleryData?'':item.caption;caption.hidden=!!galleryData;
   counter.textContent=`${current+1} / ${photos.length}`;
 }
 async function open(button){
